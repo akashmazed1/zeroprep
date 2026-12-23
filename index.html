@@ -180,7 +180,7 @@ body.exam-mode-on main{padding-bottom:110px}
 
 <style>
 /* BCS-Prostuti-style dark layout (app-download parts excluded) */
-:root,[data-theme="dark"]{--bg:#070707;--surface:#111;--surface2:#161616;--text:#fff;--muted:#a8a8a8;
+[data-theme="dark"]{--bg:#070707;--surface:#111;--surface2:#161616;--text:#fff;--muted:#a8a8a8;
  --brand:#2196f3;--brand2:#1e88e5;--accent:#f5c518;--border:#2c2c2c;--ok:#4ade80;--ok-bg:#0f2a18;
  --bad:#f87171;--bad-bg:#2b1111;--sel-bg:#0d2a44;--shadow:none;--radius:16px}
 body{background:#070707}
@@ -273,6 +273,31 @@ footer a{color:#7db9f5}
 .qb-modal-box .big{font-size:2.6rem;font-weight:700;margin:8px 0}
 .qb-modal-box p{color:#bdbdbd;margin:6px 0}
 .qb-modal-box button{margin-top:20px;background:#2196f3;color:#fff;border:0;border-radius:999px;padding:12px 52px;font:inherit;font-weight:700;font-size:1.05rem;cursor:pointer}
+</style>
+
+<style>
+[data-theme="light"] body{background:#f6f8f7}
+[data-theme="light"] .topbar{background:#fff;border-bottom-color:#e2e8e5}
+[data-theme="light"] .head-search{background:#fff;color:#666}
+[data-theme="light"] .profile-pill{color:#14201d}
+[data-theme="light"] .hero h1,[data-theme="light"] .section-title,[data-theme="light"] .stat b,
+[data-theme="light"] .live-card h3,[data-theme="light"] .qb-cat,[data-theme="light"] .qb-set,
+[data-theme="light"] .qb-q h4,[data-theme="light"] .practice-row a{color:#14201d}
+[data-theme="light"] .hero p,[data-theme="light"] .center-head p{color:#5b6b66}
+[data-theme="light"] .stat,[data-theme="light"] .live-card,[data-theme="light"] .banner-card,
+[data-theme="light"] .subject-card,[data-theme="light"] .practice-row a,[data-theme="light"] .faq details,
+[data-theme="light"] .card,[data-theme="light"] .qb-cat,[data-theme="light"] .qb-set,
+[data-theme="light"] .qb-q,[data-theme="light"] .phone,[data-theme="light"] .phone .mini{background:#fff;border-color:#dce6e2}
+[data-theme="light"] .phone h4,[data-theme="light"] .phone .mini{color:#14201d}
+[data-theme="light"] .qb-opt{color:#14201d}
+[data-theme="light"] .qb-opt.right{color:#15803d}
+[data-theme="light"] .qb-opt.wrongpick{color:#b91c1c}
+[data-theme="light"] select,[data-theme="light"] input[type=search]{background:#fff;color:#14201d;border-color:#cbd5d1}
+[data-theme="light"] footer{background:#fff;border-top-color:#e2e8e5;color:#5b6b66}
+[data-theme="light"] .eyebrow{color:#444;border-color:#cbd5d1}
+[data-theme="light"] .qb-pager button{background:#fff;color:#14201d;border-color:#cbd5d1}
+[data-theme="light"] .qb-pager button.active{background:#2196f3;color:#fff}
+[data-theme="light"] .crumb b{color:#14201d}
 </style>
 </head>
 <body>
@@ -7926,7 +7951,7 @@ window.ZP_QUESTIONS = [
     const el = document.createElement("article");
     el.className = "card";
     const repeatChip = q.repeat >= 2
-      ? `<span class="chip repeat">🔁 ${bn(q.repeat)} বার এসেছে</span>` : "";
+      ? `<button class="chip repeat repeat-btn" title="কোথায় কোথায় এসেছে দেখো">🔁 ${bn(q.repeat)} বার এসেছে ▾</button>` : "";
     el.innerHTML = `
       <div class="q-meta"><span class="chip">${esc(subjName(q.subject))}</span>
         <span class="chip">${esc(q.topic)}</span>${repeatChip}</div>
@@ -7934,6 +7959,7 @@ window.ZP_QUESTIONS = [
       <div class="options">${q.options.map((o, i) =>
         `<button class="opt" data-i="${i}"><span class="key">${KEYS[i]}.</span><span>${esc(o)}</span></button>`).join("")}
       </div>
+      <div class="repeat-where" hidden></div>
       <div class="explain" hidden></div>
       <div class="q-actions">
         <button class="small-btn bm ${bookmarks.has(q.id) ? "on" : ""}">🔖 বুকমার্ক</button>
@@ -7962,6 +7988,17 @@ window.ZP_QUESTIONS = [
       if (b) b.classList.add("selected");
     }
     if (opts.revealed) markRevealed(el, q, opts.selected);
+    const rbtn = el.querySelector(".repeat-btn");
+    if (rbtn) rbtn.onclick = () => {
+      const box = el.querySelector(".repeat-where");
+      if (!box.innerHTML) {
+        const places = String(q.source || "").split(",").map(s => s.trim()).filter(Boolean);
+        box.innerHTML = `<p style="margin:8px 0 4px"><b>📌 কোথায় কোথায় এসেছে (${bn(places.length)}টি পরীক্ষায়):</b></p>
+          <ul style="margin:4px 0 10px;padding-left:22px;color:#cfcfcf">
+          ${places.map(p => `<li>${esc(p.includes("—") ? p : "প্রাথমিক সহকারী শিক্ষক নিয়োগ — " + p)}</li>`).join("")}</ul>`;
+      }
+      box.hidden = !box.hidden;
+    };
     const bm = el.querySelector(".bm");
     bm.onclick = () => {
       bookmarks.has(q.id) ? bookmarks.delete(q.id) : bookmarks.add(q.id);
@@ -8112,10 +8149,20 @@ window.ZP_QUESTIONS = [
   $("#loadMore").onclick = () => { shown += PAGE; renderPractice(false); };
 
   /* ---------- repeated ---------- */
+  let repeatFilter = 0;
   function renderRepeated() {
-    const list = QS.filter(q => q.repeat >= 2)
-      .sort((a, b) => b.repeat - a.repeat);
-    renderInto($("#repeatedList"), list);
+    const all = QS.filter(q => q.repeat >= 2).sort((a, b) => b.repeat - a.repeat);
+    const counts = [...new Set(all.map(q => q.repeat))].sort((a, b) => b - a);
+    const list = repeatFilter ? all.filter(q => q.repeat === repeatFilter) : all;
+    const box = $("#repeatedList");
+    box.innerHTML = `<div style="display:flex;gap:8px;flex-wrap:wrap;margin:14px 0">
+      <button class="chip repeat-f" data-n="0" style="${!repeatFilter ? "background:#2196f3;color:#fff" : ""}">সব (${bn(all.length)}টি)</button>
+      ${counts.map(n => `<button class="chip repeat-f" data-n="${n}" style="${repeatFilter === n ? "background:#2196f3;color:#fff" : ""}">🔁 ${bn(n)} বার (${bn(all.filter(q => q.repeat === n).length)}টি)</button>`).join("")}
+      </div><p class="muted">প্রতিটি প্রশ্নে “🔁 কত বার এসেছে” বাটনে ক্লিক করলেই কোথায় কোথায় এসেছে দেখা যাবে।</p><div id="repeatedCards"></div>`;
+    box.querySelectorAll(".repeat-f").forEach(b => b.onclick = () => {
+      repeatFilter = +b.dataset.n; renderRepeated();
+    });
+    renderInto($("#repeatedCards"), list);
   }
 
   /* ---------- notebook ---------- */
@@ -8249,7 +8296,9 @@ window.ZP_QUESTIONS = [
       match: s => !/বিসিএস|প্রাথমিক|ব্যাংক|এনটিআরসিএ/.test(s) }
   ];
   function qbSets(cat) {
-    if (cat.id === "bcs" && window.ZP_BCS) return window.ZP_BCS;
+    const ext = { bcs: window.ZP_BCS, primary: window.ZP_PRIMARY,
+      ntrca: window.ZP_NTRCA, bank: window.ZP_BANK }[cat.id];
+    if (ext) return ext;
     const map = new Map();
     QS.filter(q => cat.match(q.source || "")).forEach(q => {
       if (!map.has(q.source)) map.set(q.source, []);
@@ -8261,12 +8310,19 @@ window.ZP_QUESTIONS = [
   let qbPage = 1;
   function renderQBank() {
     const body = $("#qbBody");
-    if (!window.ZP_BCS) {
+    const need = [["ZP_BCS","bcs-data.js"],["ZP_PRIMARY","primary-data.js"],
+      ["ZP_NTRCA","ntrca-data.js"],["ZP_BANK","bank-data.js"]]
+      .filter(([v]) => !window[v]);
+    if (need.length) {
       body.innerHTML = '<p class="muted" style="margin:40px 0">প্রশ্নব্যাংক লোড হচ্ছে…</p>';
-      const s = document.createElement("script");
-      s.src = "bcs-data.js"; s.onload = renderQBank;
-      s.onerror = () => { window.ZP_BCS = []; renderQBank(); };
-      document.head.appendChild(s); return;
+      let left = need.length;
+      need.forEach(([v, f]) => {
+        const s = document.createElement("script");
+        s.src = f;
+        s.onload = s.onerror = () => { if (!window[v]) window[v] = []; if (--left === 0) renderQBank(); };
+        document.head.appendChild(s);
+      });
+      return;
     }
     body.innerHTML = `<p class="crumb"><a href="#home">হোম</a> &gt; <b>প্রশ্নব্যাংক</b></p>
       <div class="qb-grid">${QB_CATS.map(c => {
