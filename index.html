@@ -1,0 +1,8131 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZeroPrep জিরোপ্রেপ — বিসিএস ও চাকরি পরীক্ষার ফ্রি প্রস্তুতি</title>
+<meta name="description" content="বিগত বছরের আসল প্রশ্ন দিয়ে বিসিএস, প্রাইমারি ও সরকারি চাকরির পরীক্ষার ফ্রি অনুশীলন, মডেল টেস্ট আর ভুল খাতা।">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* ZeroPrep — original design */
+:root{
+  --bg:#f6f8f7; --surface:#ffffff; --surface2:#eef4f2; --text:#14201d; --muted:#5b6b66;
+  --brand:#0f766e; --brand2:#0b5a54; --accent:#f59e0b; --border:#dce6e2;
+  --ok:#15803d; --ok-bg:#e7f6ec; --bad:#b91c1c; --bad-bg:#fdecec; --sel-bg:#d9efe9;
+  --shadow:0 2px 10px rgba(15,60,55,.08); --radius:14px;
+}
+[data-theme="dark"]{
+  --bg:#0d1514; --surface:#16201e; --surface2:#1d2a27; --text:#e8f0ee; --muted:#9db3ad;
+  --brand:#2dd4bf; --brand2:#5eead4; --accent:#fbbf24; --border:#273a36;
+  --ok:#4ade80; --ok-bg:#123524; --bad:#f87171; --bad-bg:#3a1717; --sel-bg:#134e45;
+  --shadow:0 2px 10px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Hind Siliguri","Inter",system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.65}
+a{color:var(--brand);text-decoration:none}
+main{max-width:980px;margin:0 auto;padding:16px 16px 48px}
+.center{text-align:center}
+.muted{color:var(--muted)}
+code{background:var(--surface2);padding:1px 6px;border-radius:6px;font-size:.9em}
+
+/* header */
+.topbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:16px;
+  padding:10px 16px;background:var(--surface);border-bottom:1px solid var(--border)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.15rem;color:var(--text)}
+.brand small{color:var(--muted);font-weight:500}
+.brand-mark{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;
+  background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;font-family:Inter,sans-serif}
+.nav{display:flex;gap:4px;margin-left:auto}
+.nav a{padding:7px 12px;border-radius:999px;color:var(--text);font-weight:500}
+.nav a:hover{background:var(--surface2)}
+.nav a.active{background:var(--brand);color:#fff}
+.badge{background:var(--accent);color:#1a1205;border-radius:999px;padding:0 7px;font-size:.8rem;font-weight:700}
+.top-actions{display:flex;gap:6px}
+.icon-btn{border:1px solid var(--border);background:var(--surface);color:var(--text);
+  width:38px;height:38px;border-radius:10px;cursor:pointer;font-size:1rem}
+.menu-btn{display:none}
+
+/* hero */
+.hero{text-align:center;padding:44px 12px 26px}
+.hero h1{font-size:clamp(1.9rem,6vw,3rem);line-height:1.25;margin:0 0 12px}
+.hero h1 span{color:var(--brand)}
+.hero p{color:var(--muted);max-width:560px;margin:0 auto 22px;font-size:1.05rem}
+.hero-cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-block;border:1px solid var(--brand);border-radius:999px;padding:9px 22px;
+  font:inherit;font-weight:600;cursor:pointer;background:transparent;color:var(--brand)}
+.btn.primary{background:var(--brand);color:#fff}
+.btn.primary:hover{background:var(--brand2)}
+.btn.ghost:hover{background:var(--surface2)}
+.btn.big{font-size:1.05rem;padding:12px 30px;width:100%}
+.stats{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:30px}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+  padding:14px 22px;min-width:130px;box-shadow:var(--shadow)}
+.stat b{display:block;font-size:1.5rem;color:var(--brand)}
+.stat span{color:var(--muted);font-size:.9rem}
+
+.section-title{margin:36px 0 6px;font-size:1.45rem}
+.section-sub{color:var(--muted);margin:0 0 16px}
+
+/* subjects */
+.subject-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.subject-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+  padding:18px 14px;cursor:pointer;box-shadow:var(--shadow);text-align:left;font:inherit;color:var(--text)}
+.subject-card:hover{border-color:var(--brand);transform:translateY(-2px)}
+.subject-card .ic{font-size:1.7rem}
+.subject-card h3{margin:8px 0 2px;font-size:1.02rem}
+.subject-card p{margin:0;color:var(--muted);font-size:.88rem}
+
+/* question cards */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+  padding:18px;margin:0 0 14px;box-shadow:var(--shadow)}
+.q-meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:.82rem;color:var(--muted);margin-bottom:8px}
+.chip{background:var(--surface2);border-radius:999px;padding:1px 10px}
+.chip.repeat{background:var(--accent);color:#1a1205;font-weight:700}
+.q-text{font-size:1.08rem;font-weight:600;margin:0 0 12px}
+.options{display:grid;gap:8px}
+@media(min-width:640px){.options{grid-template-columns:1fr 1fr}}
+.opt{display:flex;gap:10px;align-items:flex-start;text-align:left;font:inherit;color:var(--text);
+  background:var(--surface2);border:1.5px solid var(--border);border-radius:10px;padding:10px 12px;cursor:pointer}
+.opt:hover{border-color:var(--brand)}
+.opt .key{font-weight:700;color:var(--brand);flex:none}
+.opt.correct{background:var(--ok-bg);border-color:var(--ok)}
+.opt.wrong{background:var(--bad-bg);border-color:var(--bad)}
+.opt:disabled{cursor:default;opacity:.92}
+.opt.selected{border-color:var(--brand);background:var(--sel-bg);box-shadow:inset 0 0 0 1px var(--brand);font-weight:600}
+.explain{margin-top:12px;border-top:1px dashed var(--border);padding-top:10px}
+.explain .verdict{font-weight:700}
+.explain .verdict.ok{color:var(--ok)} .explain .verdict.bad{color:var(--bad)}
+.explain p{margin:4px 0}
+.source{color:var(--muted);font-size:.86rem}
+.q-actions{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.small-btn{border:1px solid var(--border);background:var(--surface);color:var(--text);
+  border-radius:999px;padding:4px 14px;font:inherit;font-size:.88rem;cursor:pointer}
+.small-btn.on{background:var(--accent);border-color:var(--accent);color:#1a1205;font-weight:700}
+.note-box{width:100%;margin-top:10px;border:1px solid var(--border);border-radius:10px;
+  background:var(--surface2);color:var(--text);font:inherit;padding:9px 12px;resize:vertical}
+
+/* filters / forms */
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+select,input[type="search"]{font:inherit;color:var(--text);background:var(--surface);
+  border:1px solid var(--border);border-radius:10px;padding:9px 12px}
+#searchBox{flex:1;min-width:200px}
+.setup{display:grid;gap:14px;max-width:480px}
+.setup label{display:grid;gap:5px;font-weight:600}
+.setup label.check{display:flex;align-items:center;gap:9px;font-weight:500}
+.test-bar{position:sticky;top:58px;z-index:20;display:flex;align-items:center;gap:14px;
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+  padding:10px 16px;margin-bottom:14px;box-shadow:var(--shadow)}
+.timer{margin-left:auto;font-family:Inter,sans-serif;font-weight:700;font-size:1.15rem;color:var(--brand)}
+.timer.low{color:var(--bad)}
+.result-hero{text-align:center;padding:26px}
+.result-hero .score{font-size:2.6rem;font-weight:700;color:var(--brand)}
+
+/* faq / tabs / footer */
+.faq details{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+  padding:13px 18px;margin-bottom:10px}
+.faq summary{cursor:pointer;font-weight:600}
+.tabs{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+.tab{border:1px solid var(--border);background:var(--surface);color:var(--text);
+  border-radius:999px;padding:7px 18px;font:inherit;font-weight:600;cursor:pointer}
+.tab.active{background:var(--brand);color:#fff;border-color:var(--brand)}
+.empty{text-align:center;color:var(--muted);padding:36px 12px}
+footer{border-top:1px solid var(--border);padding:26px 16px;text-align:center;color:var(--muted)}
+footer p{margin:4px 0}
+
+@media(max-width:760px){
+  .menu-btn{display:block}
+  .nav{display:none;position:absolute;top:58px;left:0;right:0;flex-direction:column;
+    background:var(--surface);border-bottom:1px solid var(--border);padding:10px 16px}
+  .nav.open{display:flex}
+  .top-actions{margin-left:auto}
+}
+
+/* exam mode (answers hidden until ✓) */
+.mode-toggle{display:flex;align-items:center;gap:9px;font-weight:600;cursor:pointer;
+  background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:7px 14px 7px 9px}
+.mode-toggle small{color:var(--muted);font-weight:500}
+.mode-toggle input{position:absolute;opacity:0;width:0;height:0}
+.mode-toggle .switch{flex:none;width:42px;height:24px;border-radius:999px;background:var(--surface2);
+  border:1.5px solid var(--border);position:relative;transition:background .2s}
+.mode-toggle .switch::after{content:"";position:absolute;top:2px;left:2px;width:17px;height:17px;
+  border-radius:50%;background:var(--muted);transition:left .2s,background .2s}
+.mode-toggle input:checked + .switch{background:var(--brand);border-color:var(--brand)}
+.mode-toggle input:checked + .switch::after{left:20px;background:#fff}
+.mode-toggle input:focus-visible + .switch{outline:2px solid var(--accent);outline-offset:2px}
+.exam-bar{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:60;
+  width:min(720px,calc(100% - 24px));display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  justify-content:center;background:var(--surface);border:1.5px solid var(--brand);
+  border-radius:999px;padding:9px 14px;box-shadow:0 6px 24px rgba(0,0,0,.22)}
+.exam-bar[hidden]{display:none}
+.exam-progress{font-weight:600}
+body.exam-mode-on main{padding-bottom:110px}
+.btn.tick-btn{display:inline-flex;align-items:center;gap:9px;background:var(--brand);
+  color:#fff;border-color:var(--brand);font-size:1rem}
+.btn.tick-btn:hover{background:var(--brand2)}
+.btn.tick-btn .tick{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;
+  background:#fff;color:var(--brand);font-weight:800;font-size:1.05rem;line-height:1}
+.btn.big-tick{font-size:1.12rem;padding:13px 32px;margin:10px 0 4px}
+.explain .your-answer{font-weight:600}
+@media(max-width:560px){
+  .exam-bar{border-radius:20px}
+  .exam-progress{width:100%;text-align:center}
+  .btn.tick-btn{flex:1;justify-content:center}
+}
+
+</style>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230f766e'/><text x='50' y='68' font-size='58' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'>0</text></svg>">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#home"><span class="brand-mark">0</span><span>ZeroPrep <small>জিরোপ্রেপ</small></span></a>
+  <nav class="nav" id="mainNav">
+    <a href="#home" data-view="home">হোম</a>
+    <a href="#practice" data-view="practice">অনুশীলন</a>
+    <a href="#test" data-view="test">মডেল টেস্ট</a>
+    <a href="#repeated" data-view="repeated">বারবার আসা</a>
+    <a href="#notebook" data-view="notebook">ভুল খাতা <span class="badge" id="wrongBadge" hidden>0</span></a>
+  </nav>
+  <div class="top-actions">
+    <button class="icon-btn" id="themeToggle" title="ডার্ক/লাইট মোড" aria-label="থিম বদলান">🌙</button>
+    <button class="icon-btn menu-btn" id="menuBtn" aria-label="মেনু">☰</button>
+  </div>
+</header>
+
+<main>
+  <!-- HOME -->
+  <section class="view" id="view-home">
+    <div class="hero">
+      <h1>শূন্য থেকে শুরু,<br><span>সরকারি চাকরির প্রস্তুতি</span></h1>
+      <p>বিগত বছরের আসল প্রশ্ন, ব্যাখ্যাসহ উত্তর, মডেল টেস্ট আর নিজের ভুল খাতা — সব এক জায়গায়, সম্পূর্ণ ফ্রি।</p>
+      <div class="hero-cta">
+        <a class="btn primary" href="#practice">অনুশীলন শুরু করো</a>
+        <a class="btn ghost" href="#test">মডেল টেস্ট দাও</a>
+      </div>
+      <div class="stats" id="heroStats"></div>
+    </div>
+
+    <h2 class="section-title">বিষয় বেছে নাও</h2>
+    <div class="subject-grid" id="subjectGrid"></div>
+
+    <h2 class="section-title">🔥 বারবার আসা প্রশ্ন</h2>
+    <p class="section-sub">যে প্রশ্নগুলো একাধিক বছরের পরীক্ষায় ফিরে এসেছে — এগুলো আগে শেষ করো।</p>
+    <div id="homeCommon"></div>
+    <p class="center"><a class="btn ghost" href="#repeated">সব বারবার আসা প্রশ্ন দেখো →</a></p>
+
+    <h2 class="section-title">সাধারণ জিজ্ঞাসা</h2>
+    <div class="faq">
+      <details><summary>ZeroPrep কি সম্পূর্ণ ফ্রি?</summary><p>হ্যাঁ। কোনো অ্যাকাউন্ট বা পেমেন্ট লাগে না। তোমার নোট, বুকমার্ক আর ভুল খাতা তোমার নিজের ব্রাউজারেই (localStorage) সেভ থাকে।</p></details>
+      <details><summary>প্রশ্নগুলো কোথা থেকে নেওয়া?</summary><p>প্রাথমিক সহকারী শিক্ষক নিয়োগসহ বিগত সরকারি পরীক্ষার প্রকাশিত প্রশ্ন থেকে সংকলিত। প্রতিটি প্রশ্নের নিচে উৎস পরীক্ষা ও সাল দেওয়া আছে।</p></details>
+      <details><summary>ভুল খাতা কীভাবে কাজ করে?</summary><p>অনুশীলনে কোনো প্রশ্ন ভুল করলেই সেটি নিজে থেকে ভুল খাতায় জমা হয়। পরে শুধু ভুলগুলো আবার অনুশীলন করে দুর্বলতা কাটাতে পারবে।</p></details>
+      <details><summary>পরীক্ষা মোড কী?</summary><p>অনুশীলনে “পরীক্ষা মোড” চালু করলে অপশনে ক্লিক করলেও উত্তর দেখা যাবে না। সব প্রশ্নের উত্তর দিয়ে নিচের ✓ “জমা দিন / উত্তর দেখুন” বাটনে ক্লিক করলেই একসঙ্গে সব সঠিক উত্তর ও ব্যাখ্যা দেখা যাবে। মডেল টেস্টেও একই নিয়ম।</p></details>
+      <details><summary>মডেল টেস্টে নেগেটিভ মার্কিং আছে?</summary><p>চাইলে চালু করতে পারো — ভুল উত্তরে ০.২৫ নম্বর কাটা যাবে, আসল পরীক্ষার মতোই।</p></details>
+      <details><summary>নিজের প্রশ্ন যোগ করতে পারি?</summary><p>হ্যাঁ, রিপোজিটরির <code>data/questions.js</code> ফাইলে একই ফরম্যাটে প্রশ্ন যোগ করলেই সাইটে দেখা যাবে। বিস্তারিত README-তে আছে।</p></details>
+    </div>
+  </section>
+
+  <!-- PRACTICE -->
+  <section class="view" id="view-practice" hidden>
+    <h2 class="section-title">অনুশীলন</h2>
+    <div class="filters">
+      <select id="filterSubject" aria-label="বিষয়"></select>
+      <select id="filterTopic" aria-label="টপিক"></select>
+      <input type="search" id="searchBox" placeholder="🔍 প্রশ্ন খুঁজুন… (যেমন: সন্ধি, Shakespeare, নদী)">
+      <label class="mode-toggle" title="চালু করলে উত্তর লুকানো থাকবে; শেষে ✓ বাটনে ক্লিক করলেই সব উত্তর একসঙ্গে দেখা যাবে">
+        <input type="checkbox" id="examModeToggle">
+        <span class="switch" aria-hidden="true"></span>
+        <span>📝 পরীক্ষা মোড <small>(উত্তর লুকানো)</small></span>
+      </label>
+    </div>
+    <p class="section-sub" id="practiceCount"></p>
+    <div id="examResult" hidden></div>
+    <div id="practiceList"></div>
+    <p class="center"><button class="btn ghost" id="loadMore">আরও প্রশ্ন দেখাও</button></p>
+    <div class="exam-bar" id="examBar" hidden>
+      <span class="exam-progress" id="examProgress"></span>
+      <button class="small-btn" id="examReset" type="button">↺ আবার শুরু</button>
+      <button class="btn tick-btn" id="examReveal" type="button"><span class="tick">✓</span> জমা দিন / উত্তর দেখুন</button>
+    </div>
+  </section>
+
+  <!-- MODEL TEST -->
+  <section class="view" id="view-test" hidden>
+    <h2 class="section-title">মডেল টেস্ট</h2>
+    <div id="testSetup" class="card setup">
+      <label>বিষয়
+        <select id="testSubject"></select>
+      </label>
+      <label>প্রশ্নের সংখ্যা
+        <select id="testCount">
+          <option>10</option><option selected>20</option><option>30</option><option>50</option>
+        </select>
+      </label>
+      <label>সময় (মিনিট)
+        <select id="testMinutes">
+          <option>10</option><option selected>20</option><option>30</option><option>60</option>
+        </select>
+      </label>
+      <label class="check"><input type="checkbox" id="testNegative" checked> নেগেটিভ মার্কিং (ভুলে −০.২৫)</label>
+      <button class="btn primary big" id="startTest">পরীক্ষা শুরু করো</button>
+    </div>
+    <div id="testRun" hidden>
+      <div class="test-bar">
+        <span id="testProgress"></span>
+        <span class="timer" id="testTimer">--:--</span>
+        <button class="btn tick-btn" id="submitTest" type="button"><span class="tick">✓</span> জমা দিন / উত্তর দেখুন</button>
+      </div>
+      <p class="section-sub">পরীক্ষা চলাকালে উত্তর দেখা যাবে না। সব প্রশ্নের উত্তর দিয়ে ✓ বাটনে ক্লিক করলেই একসঙ্গে সব উত্তর ও ব্যাখ্যা দেখা যাবে।</p>
+      <div id="testList"></div>
+      <p class="center"><button class="btn tick-btn big-tick" id="submitTestBottom" type="button"><span class="tick">✓</span> জমা দিন / উত্তর দেখুন</button></p>
+    </div>
+    <div id="testResult" hidden></div>
+  </section>
+
+  <!-- REPEATED -->
+  <section class="view" id="view-repeated" hidden>
+    <h2 class="section-title">🔁 বারবার আসা প্রশ্ন</h2>
+    <p class="section-sub">একাধিক পরীক্ষায় ফিরে আসা প্রশ্ন, সবচেয়ে বেশি বার আসাগুলো আগে।</p>
+    <div id="repeatedList"></div>
+  </section>
+
+  <!-- NOTEBOOK -->
+  <section class="view" id="view-notebook" hidden>
+    <h2 class="section-title">📒 আমার খাতা</h2>
+    <div class="tabs">
+      <button class="tab active" data-tab="wrong">ভুল খাতা</button>
+      <button class="tab" data-tab="bookmarks">বুকমার্ক</button>
+      <button class="tab" data-tab="notes">আমার নোট</button>
+    </div>
+    <div id="notebookList"></div>
+  </section>
+</main>
+
+<footer>
+  <p><strong>ZeroPrep জিরোপ্রেপ</strong> — বিগত পরীক্ষার প্রকাশিত প্রশ্নের ভিত্তিতে তৈরি ফ্রি প্রস্তুতি সাইট।</p>
+  <p class="muted">প্রশ্নের উত্তর যাচাই করে পড়ুন; সময়-নির্ভর তথ্য বদলাতে পারে। তৈরি করেছেন Mazedur।</p>
+</footer>
+
+<script>
+// ZeroPrep question bank — generated by tools/build_questions.py
+// Questions are from public past exams (primary assistant teacher / BCS style);
+// distractors sampled from same-subject answers. See README for data format.
+window.ZP_SUBJECTS = [
+ {
+  "id": "bangla-grammar",
+  "name": "বাংলা ব্যাকরণ"
+ },
+ {
+  "id": "bangla-literature",
+  "name": "বাংলা সাহিত্য"
+ },
+ {
+  "id": "english",
+  "name": "English"
+ },
+ {
+  "id": "math",
+  "name": "গণিত"
+ },
+ {
+  "id": "bangladesh",
+  "name": "বাংলাদেশ বিষয়াবলি"
+ },
+ {
+  "id": "international",
+  "name": "আন্তর্জাতিক বিষয়াবলি"
+ },
+ {
+  "id": "science",
+  "name": "সাধারণ বিজ্ঞান"
+ },
+ {
+  "id": "ict",
+  "name": "কম্পিউটার ও ICT"
+ },
+ {
+  "id": "mental",
+  "name": "মানসিক দক্ষতা"
+ },
+ {
+  "id": "geography",
+  "name": "ভূগোল ও পরিবেশ"
+ },
+ {
+  "id": "ethics",
+  "name": "নৈতিকতা ও সুশাসন"
+ }
+];
+window.ZP_QUESTIONS = [
+ {
+  "id": 1,
+  "subject": "english",
+  "topic": "Synonym",
+  "question": "Calm synonym — কোনটি সঠিক?",
+  "options": [
+   "Quiet",
+   "a law",
+   "in case",
+   "relevant"
+  ],
+  "answer": 0,
+  "explanation": "সঠিক উত্তর: Quiet।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১০-হেমন্ত, ২০১১-শিউলি, ২০১১-টগর",
+  "years": [
+   "২০১০-হেমন্ত",
+   "২০১১-শিউলি",
+   "২০১১-টগর"
+  ],
+  "repeat": 3
+ },
+ {
+  "id": 2,
+  "subject": "english",
+  "topic": "Voice",
+  "question": "Passive: I shall do the work — কোনটি সঠিক?",
+  "options": [
+   "Have you ever been to Kuakata?",
+   "laugh",
+   "The Padma is the longest river in Bangladesh",
+   "The work will be done by me"
+  ],
+  "answer": 3,
+  "explanation": "সঠিক উত্তর: The work will be done by me।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১০-বসন্ত, ২০১০-হেমন্ত, ২০১০-সুরমা",
+  "years": [
+   "২০১০-বসন্ত",
+   "২০১০-হেমন্ত",
+   "২০১০-সুরমা"
+  ],
+  "repeat": 3
+ },
+ {
+  "id": 3,
+  "subject": "science",
+  "topic": "বিজ্ঞান",
+  "question": "পানিতে কোন রাসায়নিকের আধিক্যে শ্যাওলা জন্মে?",
+  "options": [
+   "হিমোগ্লোবিন কমে যাওয়া",
+   "ঈশ্বরদী, পাবনা",
+   "বেগুনি",
+   "ফসফেট ও নাইট্রোজেন"
+  ],
+  "answer": 3,
+  "explanation": "সঠিক উত্তর: ফসফেট ও নাইট্রোজেন।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০২২-১ম ধাপ",
+  "years": [
+   "২০২২-১ম ধাপ"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 4,
+  "subject": "math",
+  "topic": "পাটিগণিত/বীজগণিত",
+  "question": "x+1/x=2 হলে x=?",
+  "options": [
+   "0.5",
+   "1.5",
+   "1",
+   "2"
+  ],
+  "answer": 2,
+  "explanation": "সঠিক উত্তর: 1।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১৯-৪র্থ ধাপ সেট ১, ২০১৯-৪র্থ ধাপ সেট ২",
+  "years": [
+   "২০১৯-৪র্থ ধাপ সেট ১",
+   "২০১৯-৪র্থ ধাপ সেট ২"
+  ],
+  "repeat": 2
+ },
+ {
+  "id": 5,
+  "subject": "math",
+  "topic": "অনুপাত",
+  "question": "গোলকের আয়তনের অনুপাত ৮:২৭, ক্ষেত্রফলের অনুপাত — কোনটি সঠিক?",
+  "options": [
+   "৪:৯",
+   "২ :৯",
+   "৬ :৯",
+   "৮ :৯"
+  ],
+  "answer": 0,
+  "explanation": "সঠিক উত্তর: ৪:৯।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১০-করতোয়া, ২০১০-সুরমা, ২০১৩-দানিয়ুব",
+  "years": [
+   "২০১০-করতোয়া",
+   "২০১০-সুরমা",
+   "২০১৩-দানিয়ুব"
+  ],
+  "repeat": 3
+ },
+ {
+  "id": 6,
+  "subject": "ethics",
+  "topic": "সুশাসন",
+  "question": "সুশাসনের প্রধান বৈশিষ্ট্য কোনটি?",
+  "options": [
+   "গোপনীয়তা",
+   "জবাবদিহিতা ও স্বচ্ছতা",
+   "কেন্দ্রীকরণ",
+   "আমলাতান্ত্রিক জটিলতা"
+  ],
+  "answer": 1,
+  "explanation": "জবাবদিহিতা, স্বচ্ছতা ও আইনের শাসন সুশাসনের ভিত্তি।",
+  "source": "বিসিএস ধাঁচের অনুশীলনী প্রশ্ন",
+  "years": [],
+  "repeat": 1
+ },
+ {
+  "id": 7,
+  "subject": "science",
+  "topic": "বিজ্ঞান",
+  "question": "পানিবাহিত রোগ — কোনটি সঠিক?",
+  "options": [
+   "সাঙ্গু",
+   "টাইফয়েড",
+   "ভিটামিন",
+   "সোডা ওয়াটার"
+  ],
+  "answer": 1,
+  "explanation": "সঠিক উত্তর: টাইফয়েড।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১৩-দজলা",
+  "years": [
+   "২০১৩-দজলা"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 8,
+  "subject": "ict",
+  "topic": "ICT",
+  "question": "বাংলা লেখার সফটওয়্যার — কোনটি সঠিক?",
+  "options": [
+   "সফটওয়্যারের অন্তর্নিহিত ভুল",
+   "বিজয়",
+   "হিসাবকারী যন্ত্র",
+   "লেখা ও ছবি দেখানো"
+  ],
+  "answer": 1,
+  "explanation": "সঠিক উত্তর: বিজয়।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১৮-১ম ধাপ/সেট ৮১৬১",
+  "years": [
+   "২০১৮-১ম ধাপ/সেট ৮১৬১"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 9,
+  "subject": "math",
+  "topic": "কাজ ও সময়",
+  "question": "৫৬ শ্রমিক ২১ দিনে, ১৪ দিনে শেষে নতুন শ্রমিক — কোনটি সঠিক?",
+  "options": [
+   "১৪ জন",
+   "৪২ জন",
+   "৫৬ জন",
+   "২৮ জন"
+  ],
+  "answer": 3,
+  "explanation": "সঠিক উত্তর: ২৮ জন।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১১-শাপলা",
+  "years": [
+   "২০১১-শাপলা"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 10,
+  "subject": "bangladesh",
+  "topic": "বাংলাদেশ",
+  "question": "ইরানের ইসলামি বিপ্লবের নায়ক — কোনটি সঠিক?",
+  "options": [
+   "সেরিব্রাম",
+   "মির্জা আহমদ জান",
+   "পদ্মা",
+   "আয়াতুল্লাহ খোমেনি"
+  ],
+  "answer": 3,
+  "explanation": "সঠিক উত্তর: আয়াতুল্লাহ খোমেনি।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১২-করতোয়া",
+  "years": [
+   "২০১২-করতোয়া"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 11,
+  "subject": "math",
+  "topic": "ধারা",
+  "question": "১,২,৩,৫,৮,১৩,২১,৩৪ ধারার পরবর্তী — কোনটি সঠিক?",
+  "options": [
+   "২৭.৫",
+   "১১০",
+   "৫৫",
+   "৮২.৫"
+  ],
+  "answer": 2,
+  "explanation": "সঠিক উত্তর: ৫৫।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১২-যমুনা, ২০১৩-দানিয়ুব, ২০১৩-পদ্মা",
+  "years": [
+   "২০১২-যমুনা",
+   "২০১৩-দানিয়ুব",
+   "২০১৩-পদ্মা"
+  ],
+  "repeat": 3
+ },
+ {
+  "id": 12,
+  "subject": "ict",
+  "topic": "ICT",
+  "question": "কম্পিউটারের দুটি প্রধান অঙ্গ — কোনটি সঠিক?",
+  "options": [
+   "হার্ডওয়্যার ও সফটওয়্যার",
+   "বাইট",
+   "মনিটর",
+   "টেলিমেডিসিন"
+  ],
+  "answer": 0,
+  "explanation": "সঠিক উত্তর: হার্ডওয়্যার ও সফটওয়্যার।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১০-তিস্তা",
+  "years": [
+   "২০১০-তিস্তা"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 13,
+  "subject": "international",
+  "topic": "আন্তর্জাতিক",
+  "question": "বান্দুং কোন দেশে — কোনটি সঠিক?",
+  "options": [
+   "পর্তুগিজরা",
+   "ইতালি",
+   "ইন্দোনেশিয়া",
+   "কর্কটক্রান্তি"
+  ],
+  "answer": 2,
+  "explanation": "সঠিক উত্তর: ইন্দোনেশিয়া।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১৩-রাইন",
+  "years": [
+   "২০১৩-রাইন"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 14,
+  "subject": "english",
+  "topic": "Number",
+  "question": "Plural of nucleus — কোনটি সঠিক?",
+  "options": [
+   "one clause",
+   "nuclei",
+   "Mouth",
+   "expression of good wishes"
+  ],
+  "answer": 1,
+  "explanation": "সঠিক উত্তর: nuclei।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১৬-মুক্তিযোদ্ধা কোটা",
+  "years": [
+   "২০১৬-মুক্তিযোদ্ধা কোটা"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 15,
+  "subject": "ict",
+  "topic": "ICT",
+  "question": "কম্পিউটারে কোনটি নেই — কোনটি সঠিক?",
+  "options": [
+   "লেখা ও ছবি দেখানো",
+   "হার্ডওয়্যার ও সফটওয়্যার",
+   "কম্পিউটার ও যান্ত্রিক সরঞ্জাম",
+   "বুদ্ধি"
+  ],
+  "answer": 3,
+  "explanation": "সঠিক উত্তর: বুদ্ধি।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১৬-মুক্তিযোদ্ধা কোটা",
+  "years": [
+   "২০১৬-মুক্তিযোদ্ধা কোটা"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 16,
+  "subject": "bangladesh",
+  "topic": "বাংলাদেশ",
+  "question": "মোগল বংশের প্রতিষ্ঠাতা — কোনটি সঠিক?",
+  "options": [
+   "ডলি",
+   "বাবর",
+   "বেগুনি ও লাল",
+   "সুইজারল্যান্ডে"
+  ],
+  "answer": 1,
+  "explanation": "সঠিক উত্তর: বাবর।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১২-করতোয়া",
+  "years": [
+   "২০১২-করতোয়া"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 17,
+  "subject": "math",
+  "topic": "ল.সা.গু/গ.সা.গু",
+  "question": "a, a², a(a+b)-এর লসাগু — কোনটি সঠিক?",
+  "options": [
+   "a²(a+b)",
+   "চারগুণ",
+   "পূরক কোণ",
+   "সদৃশ ত্রিভুজ"
+  ],
+  "answer": 0,
+  "explanation": "সঠিক উত্তর: a²(a+b)।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১৯-৪র্থ ধাপ সেট ১, ২০১৯-৪র্থ ধাপ সেট ৪",
+  "years": [
+   "২০১৯-৪র্থ ধাপ সেট ১",
+   "২০১৯-৪র্থ ধাপ সেট ৪"
+  ],
+  "repeat": 2
+ },
+ {
+  "id": 18,
+  "subject": "english",
+  "topic": "Narration",
+  "question": "Indirect: Come in my friend — কোনটি সঠিক?",
+  "options": [
+   "told him to go in",
+   "a law",
+   "He said, “I did the work.”",
+   "Kamal asked me what my name was"
+  ],
+  "answer": 0,
+  "explanation": "সঠিক উত্তর: told him to go in।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১০-করতোয়া",
+  "years": [
+   "২০১০-করতোয়া"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 19,
+  "subject": "ethics",
+  "topic": "দুর্নীতি দমন",
+  "question": "বাংলাদেশে দুর্নীতি দমন কমিশন (দুদক) গঠিত হয় কত সালে?",
+  "options": [
+   "২০০১",
+   "২০০৪",
+   "২০০৮",
+   "২০১২"
+  ],
+  "answer": 1,
+  "explanation": "দুর্নীতি দমন কমিশন আইন, ২০০৪ অনুযায়ী দুদক গঠিত।",
+  "source": "বিসিএস ধাঁচের অনুশীলনী প্রশ্ন",
+  "years": [],
+  "repeat": 1
+ },
+ {
+  "id": 20,
+  "subject": "bangladesh",
+  "topic": "বাংলাদেশ",
+  "question": "কচুশাক মূল্যবান উপাদান — কোনটি সঠিক?",
+  "options": [
+   "মহাস্থানগড়",
+   "বিচারপতি আব্দুস সাত্তার",
+   "ভারত",
+   "লৌহ"
+  ],
+  "answer": 3,
+  "explanation": "সঠিক উত্তর: লৌহ।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১০-হেমন্ত, ২০১১-শাপলা",
+  "years": [
+   "২০১০-হেমন্ত",
+   "২০১১-শাপলা"
+  ],
+  "repeat": 2
+ },
+ {
+  "id": 21,
+  "subject": "ethics",
+  "topic": "সংবিধান",
+  "question": "বাংলাদেশের সংবিধানের কোন অনুচ্ছেদে মৌলিক অধিকারের কথা বলা হয়েছে?",
+  "options": [
+   "দ্বিতীয় ভাগে",
+   "তৃতীয় ভাগে (অনুচ্ছেদ ২৬–৪৭)",
+   "চতুর্থ ভাগে",
+   "পঞ্চম ভাগে"
+  ],
+  "answer": 1,
+  "explanation": "তৃতীয় ভাগে (২৬–৪৭ অনুচ্ছেদ) মৌলিক অধিকার।",
+  "source": "বিসিএস ধাঁচের অনুশীলনী প্রশ্ন",
+  "years": [],
+  "repeat": 1
+ },
+ {
+  "id": 22,
+  "subject": "bangla-literature",
+  "topic": "সাহিত্য",
+  "question": "'অনীল বাগচীর একদিন' রচয়িতা — কোনটি সঠিক?",
+  "options": [
+   "সুনীতিকুমার চট্টোপাধ্যায়",
+   "কায়কোবাদ",
+   "হুমায়ূন আহমেদ",
+   "রক্তকরবী"
+  ],
+  "answer": 2,
+  "explanation": "সঠিক উত্তর: হুমায়ূন আহমেদ।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১৮-২য় ধাপ/সেট ৯৫৭৩",
+  "years": [
+   "২০১৮-২য় ধাপ/সেট ৯৫৭৩"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 23,
+  "subject": "bangla-literature",
+  "topic": "সাহিত্য",
+  "question": "সুন্দর হে দাও সুন্দর জীবন - কবি — কোনটি সঠিক?",
+  "options": [
+   "মুক্তিযুদ্ধ",
+   "শাহাদাৎ হোসেন",
+   "চণ্ডীদাস",
+   "কাজী নজরুল ইসলাম"
+  ],
+  "answer": 3,
+  "explanation": "সঠিক উত্তর: কাজী নজরুল ইসলাম।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১০-সুরমা",
+  "years": [
+   "২০১০-সুরমা"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 24,
+  "subject": "science",
+  "topic": "বিজ্ঞান",
+  "question": "পরীক্ষার সময় বাংলাদেশের সর্বশেষ আদমশুমারি কত সালে হয়েছিল?",
+  "options": [
+   "২০১১",
+   "৩০১৬.৫",
+   "৪০২২",
+   "১০০৫.৫"
+  ],
+  "answer": 0,
+  "explanation": "সঠিক উত্তর: ২০১১।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০২২-২য় ধাপ",
+  "years": [
+   "২০২২-২য় ধাপ"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 25,
+  "subject": "math",
+  "topic": "পাটিগণিত/বীজগণিত",
+  "question": "a-1/a=3, a³-1/a³ — কোনটি সঠিক?",
+  "options": [
+   "36",
+   "72",
+   "18",
+   "54"
+  ],
+  "answer": 0,
+  "explanation": "সঠিক উত্তর: 36।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১২-সুরমা, ২০১৩-মেঘনা",
+  "years": [
+   "২০১২-সুরমা",
+   "২০১৩-মেঘনা"
+  ],
+  "repeat": 2
+ },
+ {
+  "id": 26,
+  "subject": "english",
+  "topic": "Synonym",
+  "question": "Benefit synonym — কোনটি সঠিক?",
+  "options": [
+   "short",
+   "Kingship",
+   "for a walk",
+   "Favour"
+  ],
+  "answer": 3,
+  "explanation": "সঠিক উত্তর: Favour।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১০-শরৎ, ২০১১-হাসনাহেনা",
+  "years": [
+   "২০১০-শরৎ",
+   "২০১১-হাসনাহেনা"
+  ],
+  "repeat": 2
+ },
+ {
+  "id": 27,
+  "subject": "mental",
+  "topic": "অভিন্নতা",
+  "question": "কোনটি অন্যগুলোর থেকে আলাদা?",
+  "options": [
+   "আপেল",
+   "আম",
+   "আলু",
+   "কমলা"
+  ],
+  "answer": 2,
+  "explanation": "বাকিগুলো ফল, আলু সবজি।",
+  "source": "বিসিএস ধাঁচের অনুশীলনী প্রশ্ন",
+  "years": [],
+  "repeat": 1
+ },
+ {
+  "id": 28,
+  "subject": "math",
+  "topic": "শতকরা",
+  "question": "চালের দাম ২০% বাড়ায় ৭৫০ টাকায় ৫ কেজি কম, পূর্বমূল্য/কেজি — কোনটি সঠিক?",
+  "options": [
+   "১২.৫ টাকা",
+   "৩৭.৫ টাকা",
+   "৫০ টাকা",
+   "২৫ টাকা"
+  ],
+  "answer": 3,
+  "explanation": "সঠিক উত্তর: ২৫ টাকা।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১৮-২য় ধাপ/সেট ৯৫৭৩",
+  "years": [
+   "২০১৮-২য় ধাপ/সেট ৯৫৭৩"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 29,
+  "subject": "math",
+  "topic": "শতকরা",
+  "question": "০.৪ শতকরায় — কোনটি সঠিক?",
+  "options": [
+   "২০ %",
+   "৮০ %",
+   "৬০ %",
+   "৪০%"
+  ],
+  "answer": 3,
+  "explanation": "সঠিক উত্তর: ৪০%।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১০-কপোতাক্ষ",
+  "years": [
+   "২০১০-কপোতাক্ষ"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 30,
+  "subject": "english",
+  "topic": "Spelling",
+  "question": "Identify the correct spelling- — কোনটি সঠিক?",
+  "options": [
+   "Handle",
+   "Parliament",
+   "arrange",
+   "Agree"
+  ],
+  "answer": 1,
+  "explanation": "সঠিক উত্তর: Parliament।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০২৪-১ম ধাপ",
+  "years": [
+   "২০২৪-১ম ধাপ"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 31,
+  "subject": "bangla-literature",
+  "topic": "সাহিত্য",
+  "question": "ভাষা-প্রকাশ বাঙ্গালা ব্যাকরণ রচয়িতা — কোনটি সঠিক?",
+  "options": [
+   "শওকত ওসমান",
+   "আল মাহমুদ",
+   "নক্সী কাঁথার মাঠ",
+   "সুনীতিকুমার চট্টোপাধ্যায়"
+  ],
+  "answer": 3,
+  "explanation": "সঠিক উত্তর: সুনীতিকুমার চট্টোপাধ্যায়।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১৫-৪র্থ ধাপ",
+  "years": [
+   "২০১৫-৪র্থ ধাপ"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 32,
+  "subject": "bangla-grammar",
+  "topic": "বিপরীত শব্দ",
+  "question": "চপল বিপরীত — কোনটি সঠিক?",
+  "options": [
+   "ব্যতিহার বহুব্রীহি",
+   "প্রযোজক ক্রিয়া",
+   "শিলা",
+   "গম্ভীর"
+  ],
+  "answer": 3,
+  "explanation": "সঠিক উত্তর: গম্ভীর।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১০-করতোয়া, ২০১০-তিতাস, ২০১১-গোলাপ, ২০১৩-ভলগা",
+  "years": [
+   "২০১০-করতোয়া",
+   "২০১০-তিতাস",
+   "২০১১-গোলাপ",
+   "২০১৩-ভলগা"
+  ],
+  "repeat": 4
+ },
+ {
+  "id": 33,
+  "subject": "bangladesh",
+  "topic": "বাংলাদেশ",
+  "question": "ওয়াল স্ট্রীট কোন শহরে — কোনটি সঠিক?",
+  "options": [
+   "নিউইয়র্কে",
+   "জানুয়ারি",
+   "মেঘনা",
+   "ষোড়শ লুই"
+  ],
+  "answer": 0,
+  "explanation": "সঠিক উত্তর: নিউইয়র্কে।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১১-জবা",
+  "years": [
+   "২০১১-জবা"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 34,
+  "subject": "english",
+  "topic": "Spelling",
+  "question": "Correct spelling (Diarrhoea) — কোনটি সঠিক?",
+  "options": [
+   "Diarrhoea",
+   "a long poem",
+   "He said, “I did the work.”",
+   "Denial"
+  ],
+  "answer": 0,
+  "explanation": "সঠিক উত্তর: Diarrhoea।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১৮-২য় ধাপ/সেট ৯৫৭৩",
+  "years": [
+   "২০১৮-২য় ধাপ/সেট ৯৫৭৩"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 35,
+  "subject": "math",
+  "topic": "জ্যামিতি",
+  "question": "বৃত্তের পরিধি ও ব্যাসের অনুপাত — কোনটি সঠিক?",
+  "options": [
+   "৩৩ /৭",
+   "৪৪ /৭",
+   "২২/৭",
+   "১১ /৭"
+  ],
+  "answer": 2,
+  "explanation": "সঠিক উত্তর: ২২/৭।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১৩-পদ্মা, ২০১৪-আলফা, ২০১৪-বিটা",
+  "years": [
+   "২০১৩-পদ্মা",
+   "২০১৪-আলফা",
+   "২০১৪-বিটা"
+  ],
+  "repeat": 3
+ },
+ {
+  "id": 36,
+  "subject": "bangla-grammar",
+  "topic": "কারক ও বিভক্তি",
+  "question": "আষাঢ়ে বৃষ্টি নামে - আষাঢ়ে কারক — কোনটি সঠিক?",
+  "options": [
+   "অধিকরণে ৭মী",
+   "দূষণ",
+   "উদ্ভাসিত",
+   "বসন্ত"
+  ],
+  "answer": 0,
+  "explanation": "সঠিক উত্তর: অধিকরণে ৭মী।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১০-সুরমা, ২০১১-শিউলি",
+  "years": [
+   "২০১০-সুরমা",
+   "২০১১-শিউলি"
+  ],
+  "repeat": 2
+ },
+ {
+  "id": 37,
+  "subject": "bangladesh",
+  "topic": "বাংলাদেশ",
+  "question": "প্রাচীন জনপদের নাম নয় — কোনটি সঠিক?",
+  "options": [
+   "তাপ শোষণ করে না",
+   "কাগজ",
+   "সূর্যগ্রহণ",
+   "মৌর্য"
+  ],
+  "answer": 3,
+  "explanation": "সঠিক উত্তর: মৌর্য।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১৮-১ম ধাপ/সেট ৮১৬১",
+  "years": [
+   "২০১৮-১ম ধাপ/সেট ৮১৬১"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 38,
+  "subject": "bangladesh",
+  "topic": "বাংলাদেশ",
+  "question": "নাইট্রোজেনের প্রধান উৎস — কোনটি সঠিক?",
+  "options": [
+   "বায়ুমণ্ডল",
+   "বাসস্থান",
+   "গোয়ালন্দে",
+   "নিউইয়র্ক"
+  ],
+  "answer": 0,
+  "explanation": "সঠিক উত্তর: বায়ুমণ্ডল।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১৩-বুড়িগঙ্গা, ২০১৪-আলফা",
+  "years": [
+   "২০১৩-বুড়িগঙ্গা",
+   "২০১৪-আলফা"
+  ],
+  "repeat": 2
+ },
+ {
+  "id": 39,
+  "subject": "international",
+  "topic": "আন্তর্জাতিক",
+  "question": "জাতিসংঘ প্রতিষ্ঠিত — কোনটি সঠিক?",
+  "options": [
+   "৯৭২.৫ সালে",
+   "১৯৪৫ সালে",
+   "২৯১৭.৫ সালে",
+   "৩৮৯০ সালে"
+  ],
+  "answer": 1,
+  "explanation": "সঠিক উত্তর: ১৯৪৫ সালে।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১০-তিস্তা, ২০১১-জবা, ২০১৩-যমুনা",
+  "years": [
+   "২০১০-তিস্তা",
+   "২০১১-জবা",
+   "২০১৩-যমুনা"
+  ],
+  "repeat": 3
+ },
+ {
+  "id": 40,
+  "subject": "bangla-grammar",
+  "topic": "বিপরীত শব্দ",
+  "question": "কুটিল বিপরীত — কোনটি সঠিক?",
+  "options": [
+   "অজানা",
+   "অতৎসম",
+   "সরল",
+   "মাছের মা"
+  ],
+  "answer": 2,
+  "explanation": "সঠিক উত্তর: সরল।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১২-করতোয়া, ২০১৩-ঝিলাম",
+  "years": [
+   "২০১২-করতোয়া",
+   "২০১৩-ঝিলাম"
+  ],
+  "repeat": 2
+ },
+ {
+  "id": 41,
+  "subject": "bangladesh",
+  "topic": "বাংলাদেশ",
+  "question": "সংবিধান কার্যকর হয় — কোনটি সঠিক?",
+  "options": [
+   "২৪ ডিসেম্বর ১৯৭২",
+   "৩২ ডিসেম্বর ১৯৭২",
+   "৮ ডিসেম্বর ১৯৭২",
+   "১৬ ডিসেম্বর ১৯৭২"
+  ],
+  "answer": 3,
+  "explanation": "সঠিক উত্তর: ১৬ ডিসেম্বর ১৯৭২।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১০-কপোতাক্ষ, ২০১২-পদ্মা",
+  "years": [
+   "২০১০-কপোতাক্ষ",
+   "২০১২-পদ্মা"
+  ],
+  "repeat": 2
+ },
+ {
+  "id": 42,
+  "subject": "math",
+  "topic": "শতকরা",
+  "question": "২৭০ টাকায় ১০% ক্ষতি, ক্রয়মূল্য — কোনটি সঠিক?",
+  "options": [
+   "৩০০ টাকা",
+   "৪৫০ টাকা",
+   "৬০০ টাকা",
+   "১৫০ টাকা"
+  ],
+  "answer": 0,
+  "explanation": "সঠিক উত্তর: ৩০০ টাকা।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১৩-সুরমা",
+  "years": [
+   "২০১৩-সুরমা"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 43,
+  "subject": "bangladesh",
+  "topic": "বাংলাদেশ",
+  "question": "প্রথম অস্থায়ী প্রেসিডেন্ট — কোনটি সঠিক?",
+  "options": [
+   "এম এ হান্নান",
+   "নিরক্ষরেখা",
+   "সৈয়দ নজরুল ইসলাম",
+   "ইনপুট ডিভাইস"
+  ],
+  "answer": 2,
+  "explanation": "সঠিক উত্তর: সৈয়দ নজরুল ইসলাম।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১০-তিতাস",
+  "years": [
+   "২০১০-তিতাস"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 44,
+  "subject": "science",
+  "topic": "বিজ্ঞান",
+  "question": "ভাইরাসজনিত রোগ নয় — কোনটি সঠিক?",
+  "options": [
+   "ডিপথেরিয়া",
+   "জুল",
+   "বায়বীয় পদার্থ",
+   "ফিউশন পদ্ধতিতে"
+  ],
+  "answer": 0,
+  "explanation": "সঠিক উত্তর: ডিপথেরিয়া।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১৩-করতোয়া",
+  "years": [
+   "২০১৩-করতোয়া"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 45,
+  "subject": "bangla-grammar",
+  "topic": "বাক্য",
+  "question": "'রাজর্ষি' ব্যাসবাক্য — কোনটি সঠিক?",
+  "options": [
+   "অপাদানে শূন্য",
+   "যিনি রাজা তিনিই ঋষি",
+   "দ্বিগু",
+   "অযত্নসম্ভূত"
+  ],
+  "answer": 1,
+  "explanation": "সঠিক উত্তর: যিনি রাজা তিনিই ঋষি।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১৬-মুক্তিযোদ্ধা কোটা",
+  "years": [
+   "২০১৬-মুক্তিযোদ্ধা কোটা"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 46,
+  "subject": "geography",
+  "topic": "ভূগোল ও পরিবেশ",
+  "question": "টিউমার সংক্রান্ত চর্চা — কোনটি সঠিক?",
+  "options": [
+   "রায়মঙ্গল",
+   "গ্রীনল্যান্ড",
+   "অঙ্কোলজি",
+   "রাঙ্গামাটি"
+  ],
+  "answer": 2,
+  "explanation": "সঠিক উত্তর: অঙ্কোলজি।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১৩-করতোয়া, ২০১৩-মিসিসিপি",
+  "years": [
+   "২০১৩-করতোয়া",
+   "২০১৩-মিসিসিপি"
+  ],
+  "repeat": 2
+ },
+ {
+  "id": 47,
+  "subject": "math",
+  "topic": "পাটিগণিত/বীজগণিত",
+  "question": "(০.০১)² কোন ভগ্নাংশের সমান — কোনটি সঠিক?",
+  "options": [
+   "০.৫ /১০০০০",
+   "২ /১০০০০",
+   "১/১০০০০",
+   "১.৫ /১০০০০"
+  ],
+  "answer": 2,
+  "explanation": "সঠিক উত্তর: ১/১০০০০।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১৩-শীতলক্ষ্যা, ২০১৯-৪র্থ ধাপ সেট ৩",
+  "years": [
+   "২০১৩-শীতলক্ষ্যা",
+   "২০১৯-৪র্থ ধাপ সেট ৩"
+  ],
+  "repeat": 2
+ },
+ {
+  "id": 48,
+  "subject": "ict",
+  "topic": "ICT",
+  "question": "কম্পিউটারের গ্রহণমুখ নয় — কোনটি সঠিক?",
+  "options": [
+   "ENIAC",
+   "মনিটর",
+   "Carbon Copy",
+   "বাইনারি"
+  ],
+  "answer": 1,
+  "explanation": "সঠিক উত্তর: মনিটর।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১৫-১ম ধাপ",
+  "years": [
+   "২০১৫-১ম ধাপ"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 49,
+  "subject": "science",
+  "topic": "বিজ্ঞান",
+  "question": "উড়োজাহাজের গতি নির্ণায়ক যন্ত্র — কোনটি সঠিক?",
+  "options": [
+   "কোষহীন জীব",
+   "কমে যাবে",
+   "ট্যাকোমিটার",
+   "Fortran"
+  ],
+  "answer": 2,
+  "explanation": "সঠিক উত্তর: ট্যাকোমিটার।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১১-শিউলি, ২০১৩-শীতলক্ষ্যা",
+  "years": [
+   "২০১১-শিউলি",
+   "২০১৩-শীতলক্ষ্যা"
+  ],
+  "repeat": 2
+ },
+ {
+  "id": 50,
+  "subject": "bangladesh",
+  "topic": "বাংলাদেশ",
+  "question": "MS Word-এ কপির কমান্ড — কোনটি সঠিক?",
+  "options": [
+   "আলাস্কা",
+   "Ctrl+C",
+   "ওজোন স্তর ধ্বংস",
+   "মুজিব: একটি জাতির রূপকার"
+  ],
+  "answer": 1,
+  "explanation": "সঠিক উত্তর: Ctrl+C।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১১-গোলাপ",
+  "years": [
+   "২০১১-গোলাপ"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 51,
+  "subject": "english",
+  "topic": "Preposition/Grammar",
+  "question": "Conduct admits ___ no excuse — কোনটি সঠিক?",
+  "options": [
+   "slavery",
+   "of",
+   "have",
+   "Deathless"
+  ],
+  "answer": 1,
+  "explanation": "সঠিক উত্তর: of।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১২-পদ্মা, ২০১৩-পদ্মা",
+  "years": [
+   "২০১২-পদ্মা",
+   "২০১৩-পদ্মা"
+  ],
+  "repeat": 2
+ },
+ {
+  "id": 52,
+  "subject": "geography",
+  "topic": "ভূগোল ও পরিবেশ",
+  "question": "বৃহত্তম মহাসাগর — কোনটি সঠিক?",
+  "options": [
+   "প্রশান্ত মহাসাগর",
+   "জাপান ও ফিলিপাইন",
+   "উত্তর আমেরিকা",
+   "মৌলভীবাজার"
+  ],
+  "answer": 0,
+  "explanation": "সঠিক উত্তর: প্রশান্ত মহাসাগর।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১০-হেমন্ত",
+  "years": [
+   "২০১০-হেমন্ত"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 53,
+  "subject": "science",
+  "topic": "বিজ্ঞান",
+  "question": "রূপপুর পারমাণবিক বিদ্যুৎকেন্দ্র কোথায়?",
+  "options": [
+   "ভিটামিন ডি",
+   "ঈশ্বরদী, পাবনা",
+   "চন্দ্র",
+   "লাল"
+  ],
+  "answer": 1,
+  "explanation": "সঠিক উত্তর: ঈশ্বরদী, পাবনা।",
+  "source": "প্রাথমিক সহকারী শিক্ষক (কমন প্রশ্ন)",
+  "years": [],
+  "repeat": 1
+ },
+ {
+  "id": 54,
+  "subject": "english",
+  "topic": "Narration",
+  "question": "Indirect: Which book do you want — কোনটি সঠিক?",
+  "options": [
+   "bread",
+   "asked me which book I wanted",
+   "worthless man",
+   "while he was walking"
+  ],
+  "answer": 1,
+  "explanation": "সঠিক উত্তর: asked me which book I wanted।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১১-টগর",
+  "years": [
+   "২০১১-টগর"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 55,
+  "subject": "math",
+  "topic": "শতকরা",
+  "question": "৮% ক্ষতিতে ছাগল, ৮০০ টাকা বেশি পেলে ৮% লাভ, ক্রয়মূল্য — কোনটি সঠিক?",
+  "options": [
+   "১০০০০ টাকা",
+   "৭৫০০ টাকা",
+   "৫০০০ টাকা",
+   "২৫০০ টাকা"
+  ],
+  "answer": 2,
+  "explanation": "সঠিক উত্তর: ৫০০০ টাকা।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১৩-হোয়াংহো",
+  "years": [
+   "২০১৩-হোয়াংহো"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 56,
+  "subject": "bangladesh",
+  "topic": "বাংলাদেশ",
+  "question": "কাচ তৈরির প্রধান কাঁচামাল — কোনটি সঠিক?",
+  "options": [
+   "বালি",
+   "জয়পুর",
+   "ক্রোমোজোম",
+   "বিদ্যুৎ"
+  ],
+  "answer": 0,
+  "explanation": "সঠিক উত্তর: বালি।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১৩-যমুনা, ২০১৩-রাইন",
+  "years": [
+   "২০১৩-যমুনা",
+   "২০১৩-রাইন"
+  ],
+  "repeat": 2
+ },
+ {
+  "id": 57,
+  "subject": "english",
+  "topic": "Narration",
+  "question": "Indirect: Will you follow me — কোনটি সঠিক?",
+  "options": [
+   "imperative",
+   "asked if he would follow me",
+   "he was well",
+   "Passionate"
+  ],
+  "answer": 1,
+  "explanation": "সঠিক উত্তর: asked if he would follow me।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১০-কপোতাক্ষ",
+  "years": [
+   "২০১০-কপোতাক্ষ"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 58,
+  "subject": "science",
+  "topic": "বিজ্ঞান",
+  "question": "পৃথিবীর নিকটতম গ্রহ — কোনটি সঠিক?",
+  "options": [
+   "শুক্র",
+   "মা",
+   "সোডিয়াম গ্লুটামেট",
+   "বায়ুর চাপ কম"
+  ],
+  "answer": 0,
+  "explanation": "সঠিক উত্তর: শুক্র।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১০-বসন্ত, ২০১০-শরৎ, ২০১০-তিতাস, ২০১১-শাপলা, ২০১৩-মেঘনা, ২০১৮-৪র্থ ধাপ/সেট ৭২৭৭",
+  "years": [
+   "২০১০-বসন্ত",
+   "২০১০-শরৎ",
+   "২০১০-তিতাস",
+   "২০১১-শাপলা",
+   "২০১৩-মেঘনা",
+   "২০১৮-৪র্থ ধাপ/সেট ৭২৭৭"
+  ],
+  "repeat": 6
+ },
+ {
+  "id": 59,
+  "subject": "bangla-grammar",
+  "topic": "সমাস",
+  "question": "'শশব্যস্ত' কোন সমাস — কোনটি সঠিক?",
+  "options": [
+   "প্রিয়জন সমাগম / আনন্দের জায়গা",
+   "অজ্ঞাত",
+   "ললাট",
+   "কর্মধারয়"
+  ],
+  "answer": 3,
+  "explanation": "সঠিক উত্তর: কর্মধারয়।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১৬-মুক্তিযোদ্ধা কোটা, ২০১৯-৩য় ধাপ সেট ৩",
+  "years": [
+   "২০১৬-মুক্তিযোদ্ধা কোটা",
+   "২০১৯-৩য় ধাপ সেট ৩"
+  ],
+  "repeat": 2
+ },
+ {
+  "id": 60,
+  "subject": "science",
+  "topic": "বিজ্ঞান",
+  "question": "প্রোটিনের অভাবে কী রোগ হয়?",
+  "options": [
+   "কোয়াশিয়রকর",
+   "বায়ুর চাপ কম",
+   "ম্যানোমিটার",
+   "তরঙ্গদৈর্ঘ্য"
+  ],
+  "answer": 0,
+  "explanation": "সঠিক উত্তর: কোয়াশিয়রকর।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১৯-৩য় ধাপ সেট ১",
+  "years": [
+   "২০১৯-৩য় ধাপ সেট ১"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 61,
+  "subject": "mental",
+  "topic": "ভেন চিত্র",
+  "question": "যারা ক্রিকেট ও ফুটবল দুটোই খেলে, তারা ভেন চিত্রের কোন অংশে পড়ে?",
+  "options": [
+   "শুধু ক্রিকেটের বৃত্তে",
+   "দুই বৃত্তের ছেদ অংশে",
+   "বৃত্তের বাইরে",
+   "শুধু ফুটবলের বৃত্তে"
+  ],
+  "answer": 1,
+  "explanation": "দুটোতেই থাকা সদস্যরা ছেদ (intersection) অংশে থাকে।",
+  "source": "বিসিএস ধাঁচের অনুশীলনী প্রশ্ন",
+  "years": [],
+  "repeat": 1
+ },
+ {
+  "id": 62,
+  "subject": "math",
+  "topic": "শতকরা",
+  "question": "১৮০ আমের ৯টি পচলে শতকরা ভালো আছে?",
+  "options": [
+   "৪৭.৫ %",
+   "১৪২.৫ %",
+   "১৯০ %",
+   "৯৫%"
+  ],
+  "answer": 3,
+  "explanation": "সঠিক উত্তর: ৯৫%।",
+  "source": "প্রাথমিক সহকারী শিক্ষক (কমন প্রশ্ন) — ২০২২, ২য় ধাপ",
+  "years": [
+   "২০২২, ২য় ধাপ"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 63,
+  "subject": "bangladesh",
+  "topic": "বাংলাদেশ",
+  "question": "পিতলের উপাদান — কোনটি সঠিক?",
+  "options": [
+   "ভাইরাস",
+   "তামা ও দস্তা",
+   "web documents/resources এর ঠিকানা",
+   "অসমাপ্ত আত্মজীবনী"
+  ],
+  "answer": 1,
+  "explanation": "সঠিক উত্তর: তামা ও দস্তা।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১৩-যমুনা, ২০১৪-বিটা",
+  "years": [
+   "২০১৩-যমুনা",
+   "২০১৪-বিটা"
+  ],
+  "repeat": 2
+ },
+ {
+  "id": 64,
+  "subject": "english",
+  "topic": "Idiom/Phrase",
+  "question": "'Out and out' means — কোনটি সঠিক?",
+  "options": [
+   "thoroughly",
+   "There is no room for doubt in it",
+   "through",
+   "with"
+  ],
+  "answer": 0,
+  "explanation": "সঠিক উত্তর: thoroughly।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১৮-৩য় ধাপ/সেট ৭১৪২, ২০২২-৩য় ধাপ",
+  "years": [
+   "২০১৮-৩য় ধাপ/সেট ৭১৪২",
+   "২০২২-৩য় ধাপ"
+  ],
+  "repeat": 2
+ },
+ {
+  "id": 65,
+  "subject": "science",
+  "topic": "বিজ্ঞান",
+  "question": "সালোকসংশ্লেষণ সবচেয়ে বেশি হয় — কোনটি সঠিক?",
+  "options": [
+   "রঞ্জন রশ্মি",
+   "চীন",
+   "সৌর প্যানেল",
+   "লাল আলোতে"
+  ],
+  "answer": 3,
+  "explanation": "সঠিক উত্তর: লাল আলোতে।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১০-সুরমা, ২০১১-শিউলি, ২০১১-টগর",
+  "years": [
+   "২০১০-সুরমা",
+   "২০১১-শিউলি",
+   "২০১১-টগর"
+  ],
+  "repeat": 3
+ },
+ {
+  "id": 66,
+  "subject": "bangladesh",
+  "topic": "বাংলাদেশ",
+  "question": "মিষ্টি আলু কোন ধরনের খাদ্য — কোনটি সঠিক?",
+  "options": [
+   "ভিটামিন",
+   "মেসোপটেমিয়ায়",
+   "শ্বেতসার",
+   "মৎস্য চাষ"
+  ],
+  "answer": 2,
+  "explanation": "সঠিক উত্তর: শ্বেতসার।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১২-করতোয়া",
+  "years": [
+   "২০১২-করতোয়া"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 67,
+  "subject": "bangla-grammar",
+  "topic": "বাগধারা",
+  "question": "সৌভাগ্যের বিষয় বাগধারা — কোনটি সঠিক?",
+  "options": [
+   "করণ কারক",
+   "নিন্দিত",
+   "একাদশে বৃহস্পতি",
+   "ছেদ চিহ্ন"
+  ],
+  "answer": 2,
+  "explanation": "সঠিক উত্তর: একাদশে বৃহস্পতি।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১২-পদ্মা, ২০১৩-হোয়াংহো, ২০১৪-ডেল্টা",
+  "years": [
+   "২০১২-পদ্মা",
+   "২০১৩-হোয়াংহো",
+   "২০১৪-ডেল্টা"
+  ],
+  "repeat": 3
+ },
+ {
+  "id": 68,
+  "subject": "science",
+  "topic": "বিজ্ঞান",
+  "question": "আলোর বর্ণ নির্ধারণ করে — কোনটি সঠিক?",
+  "options": [
+   "ডিপথেরিয়া",
+   "তরঙ্গদৈর্ঘ্য",
+   "ক্যান্সার ও স্ট্রোক",
+   "ইলেকট্রন ও প্রোটন সমান"
+  ],
+  "answer": 1,
+  "explanation": "সঠিক উত্তর: তরঙ্গদৈর্ঘ্য।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১০-শরৎ, ২০১৩-যমুনা",
+  "years": [
+   "২০১০-শরৎ",
+   "২০১৩-যমুনা"
+  ],
+  "repeat": 2
+ },
+ {
+  "id": 69,
+  "subject": "english",
+  "topic": "Synonym",
+  "question": "Abolish synonym — কোনটি সঠিক?",
+  "options": [
+   "capable",
+   "able",
+   "exclaimed sight was very charming",
+   "Cancel"
+  ],
+  "answer": 3,
+  "explanation": "সঠিক উত্তর: Cancel।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১০-বসন্ত, ২০১০-কপোতাক্ষ, ২০১১-শিউলি",
+  "years": [
+   "২০১০-বসন্ত",
+   "২০১০-কপোতাক্ষ",
+   "২০১১-শিউলি"
+  ],
+  "repeat": 3
+ },
+ {
+  "id": 70,
+  "subject": "math",
+  "topic": "পাটিগণিত/বীজগণিত",
+  "question": "x²+y²=8, xy=7, (x+y)² — কোনটি সঠিক?",
+  "options": [
+   "33",
+   "22",
+   "44",
+   "11"
+  ],
+  "answer": 1,
+  "explanation": "সঠিক উত্তর: 22।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১৩-দজলা, ২০১৩-সুরমা, ২০১৩-ভলগা",
+  "years": [
+   "২০১৩-দজলা",
+   "২০১৩-সুরমা",
+   "২০১৩-ভলগা"
+  ],
+  "repeat": 3
+ },
+ {
+  "id": 71,
+  "subject": "ethics",
+  "topic": "মানবাধিকার",
+  "question": "সর্বজনীন মানবাধিকার ঘোষণা (UDHR) গৃহীত হয় কবে?",
+  "options": [
+   "১৯৪৫",
+   "১৯৪৮",
+   "১৯৫২",
+   "১৯৬৬"
+  ],
+  "answer": 1,
+  "explanation": "১০ ডিসেম্বর ১৯৪৮, জাতিসংঘ সাধারণ পরিষদে।",
+  "source": "বিসিএস ধাঁচের অনুশীলনী প্রশ্ন",
+  "years": [],
+  "repeat": 1
+ },
+ {
+  "id": 72,
+  "subject": "bangladesh",
+  "topic": "বাংলাদেশ",
+  "question": "ওআইসির সদর দপ্তর — কোনটি সঠিক?",
+  "options": [
+   "গাজীপুরে",
+   "জেদ্দা",
+   "বখতিয়ার খলজী",
+   "সুবর্ণগ্রাম"
+  ],
+  "answer": 1,
+  "explanation": "সঠিক উত্তর: জেদ্দা।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১৩-ভলগা",
+  "years": [
+   "২০১৩-ভলগা"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 73,
+  "subject": "bangladesh",
+  "topic": "বাংলাদেশ",
+  "question": "পদ্মা-যমুনা মিলিত হয়েছে — কোনটি সঠিক?",
+  "options": [
+   "পদ্মা",
+   "গোয়ালন্দে",
+   "একই ভরবেগে পিছিয়ে আসে",
+   "সেরিব্রাম"
+  ],
+  "answer": 1,
+  "explanation": "সঠিক উত্তর: গোয়ালন্দে।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১০-সুরমা, ২০১১-শিউলি",
+  "years": [
+   "২০১০-সুরমা",
+   "২০১১-শিউলি"
+  ],
+  "repeat": 2
+ },
+ {
+  "id": 74,
+  "subject": "math",
+  "topic": "পাটিগণিত/বীজগণিত",
+  "question": "(x-5)(a+x)=x²-25, a — কোনটি সঠিক?",
+  "options": [
+   "10",
+   "5",
+   "2.5",
+   "7.5"
+  ],
+  "answer": 1,
+  "explanation": "সঠিক উত্তর: 5।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১৩-শীতলক্ষ্যা, ২০১৪-আলফা, ২০১৪-ডেল্টা",
+  "years": [
+   "২০১৩-শীতলক্ষ্যা",
+   "২০১৪-আলফা",
+   "২০১৪-ডেল্টা"
+  ],
+  "repeat": 3
+ },
+ {
+  "id": 75,
+  "subject": "english",
+  "topic": "Narration",
+  "question": "Indirect: What a pity! — কোনটি সঠিক?",
+  "options": [
+   "Punishment",
+   "Accelerate",
+   "Rahim lives",
+   "He exclaimed it was great pity"
+  ],
+  "answer": 3,
+  "explanation": "সঠিক উত্তর: He exclaimed it was great pity।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১৩-ভলগা",
+  "years": [
+   "২০১৩-ভলগা"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 76,
+  "subject": "science",
+  "topic": "বিজ্ঞান",
+  "question": "তাপ শোষণ ক্ষমতা বেশি — কোনটি সঠিক?",
+  "options": [
+   "কালো বস্তুর",
+   "শ্বসন প্রক্রিয়ায়",
+   "সাদা",
+   "বরফকে পানিতে পরিণত করা"
+  ],
+  "answer": 0,
+  "explanation": "সঠিক উত্তর: কালো বস্তুর।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১০-বসন্ত",
+  "years": [
+   "২০১০-বসন্ত"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 77,
+  "subject": "geography",
+  "topic": "ভূগোল ও পরিবেশ",
+  "question": "একমাত্র প্রবাল দ্বীপ — কোনটি সঠিক?",
+  "options": [
+   "প্রতিধ্বনির সাহায্যে",
+   "বগুড়া",
+   "বিক্ষেপণ",
+   "সেন্টমার্টিন"
+  ],
+  "answer": 3,
+  "explanation": "সঠিক উত্তর: সেন্টমার্টিন।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১৩-সুরমা",
+  "years": [
+   "২০১৩-সুরমা"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 78,
+  "subject": "bangla-literature",
+  "topic": "সাহিত্য",
+  "question": "কোদাল ধরিয়া মাটির তলে পঙ্‌ক্তির কবি — কোনটি সঠিক?",
+  "options": [
+   "জসীমউদ্দীন",
+   "জরাসন্ধ",
+   "নেপালের রাজদরবারের গ্রন্থাগার",
+   "পদ্মগোখরা"
+  ],
+  "answer": 0,
+  "explanation": "সঠিক উত্তর: জসীমউদ্দীন।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১৩-শীতলক্ষ্যা",
+  "years": [
+   "২০১৩-শীতলক্ষ্যা"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 79,
+  "subject": "bangladesh",
+  "topic": "বাংলাদেশ",
+  "question": "সামাজিক পরিবর্তনের উপাদান নয় — কোনটি সঠিক?",
+  "options": [
+   "বাসস্থান",
+   "সংকুচিত প্রাকৃতিক গ্যাস",
+   "দ্বাদশ",
+   "অসমাপ্ত আত্মজীবনী"
+  ],
+  "answer": 0,
+  "explanation": "সঠিক উত্তর: বাসস্থান।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১৩-মেঘনা, ২০১৪-গামা",
+  "years": [
+   "২০১৩-মেঘনা",
+   "২০১৪-গামা"
+  ],
+  "repeat": 2
+ },
+ {
+  "id": 80,
+  "subject": "math",
+  "topic": "পাটিগণিত/বীজগণিত",
+  "question": "p+1/p=5, p³+1/p³ — কোনটি সঠিক?",
+  "options": [
+   "110",
+   "165",
+   "55",
+   "220"
+  ],
+  "answer": 0,
+  "explanation": "সঠিক উত্তর: 110।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১১-টগর, ২০১৩-দানিয়ুব",
+  "years": [
+   "২০১১-টগর",
+   "২০১৩-দানিয়ুব"
+  ],
+  "repeat": 2
+ },
+ {
+  "id": 81,
+  "subject": "geography",
+  "topic": "ভূগোল ও পরিবেশ",
+  "question": "বাংলাদেশের প্রশস্ততম নদী — কোনটি সঠিক?",
+  "options": [
+   "মেঘনা",
+   "নাটোরে",
+   "হাড়িয়াভাঙ্গা",
+   "লালমনিরহাট"
+  ],
+  "answer": 0,
+  "explanation": "সঠিক উত্তর: মেঘনা।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১১-হাসনাহেনা, ২০১১-টগর",
+  "years": [
+   "২০১১-হাসনাহেনা",
+   "২০১১-টগর"
+  ],
+  "repeat": 2
+ },
+ {
+  "id": 82,
+  "subject": "bangla-grammar",
+  "topic": "শব্দ",
+  "question": "ব্যাকরণ শব্দটি — কোনটি সঠিক?",
+  "options": [
+   "চতুরঙ্গ",
+   "হাত গুটানো",
+   "নারিকেল",
+   "তৎসম"
+  ],
+  "answer": 3,
+  "explanation": "সঠিক উত্তর: তৎসম।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১৫-৪র্থ ধাপ",
+  "years": [
+   "২০১৫-৪র্থ ধাপ"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 83,
+  "subject": "english",
+  "topic": "Idiom/Phrase",
+  "question": "At home অর্থ — কোনটি সঠিক?",
+  "options": [
+   "Refusal",
+   "examine closely",
+   "By whom were you taught English?",
+   "Familiar with"
+  ],
+  "answer": 3,
+  "explanation": "সঠিক উত্তর: Familiar with।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১০-ইছামতী, ২০১১-শাপলা, ২০১৩-শীতলক্ষ্যা",
+  "years": [
+   "২০১০-ইছামতী",
+   "২০১১-শাপলা",
+   "২০১৩-শীতলক্ষ্যা"
+  ],
+  "repeat": 3
+ },
+ {
+  "id": 84,
+  "subject": "science",
+  "topic": "বিজ্ঞান",
+  "question": "হাড় ও দাঁত মজবুত করে — কোনটি সঠিক?",
+  "options": [
+   "ছত্রাক",
+   "বায়ুর চাপ কম",
+   "ফসফরাস",
+   "ভিটামিন সি"
+  ],
+  "answer": 2,
+  "explanation": "সঠিক উত্তর: ফসফরাস।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১০-বসন্ত, ২০১১-হাসনাহেনা, ২০১৩-সুরমা",
+  "years": [
+   "২০১০-বসন্ত",
+   "২০১১-হাসনাহেনা",
+   "২০১৩-সুরমা"
+  ],
+  "repeat": 3
+ },
+ {
+  "id": 85,
+  "subject": "english",
+  "topic": "Number",
+  "question": "Which is in the plural form?",
+  "options": [
+   "media",
+   "Humanity",
+   "advice",
+   "is spoken"
+  ],
+  "answer": 0,
+  "explanation": "সঠিক উত্তর: media।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০২২-২য় ধাপ",
+  "years": [
+   "২০২২-২য় ধাপ"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 86,
+  "subject": "bangladesh",
+  "topic": "বাংলাদেশ",
+  "question": "মহামুনি বিহার কোথায় — কোনটি সঠিক?",
+  "options": [
+   "প্রায় ১২ ঘণ্টা",
+   "ইউরিয়া সার",
+   "সাত জন",
+   "চট্টগ্রামের রাউজানে"
+  ],
+  "answer": 3,
+  "explanation": "সঠিক উত্তর: চট্টগ্রামের রাউজানে।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১০-তিস্তা, ২০১১-শাপলা, ২০১৩-বুড়িগঙ্গা",
+  "years": [
+   "২০১০-তিস্তা",
+   "২০১১-শাপলা",
+   "২০১৩-বুড়িগঙ্গা"
+  ],
+  "repeat": 3
+ },
+ {
+  "id": 87,
+  "subject": "science",
+  "topic": "বিজ্ঞান",
+  "question": "হার্ডডিস্ক মাপার একক — কোনটি সঠিক?",
+  "options": [
+   "ব্রোমিন",
+   "স্বভোজী",
+   "কার্বন মনোক্সাইড",
+   "গিগাবাইট"
+  ],
+  "answer": 3,
+  "explanation": "সঠিক উত্তর: গিগাবাইট।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১২-সুরমা",
+  "years": [
+   "২০১২-সুরমা"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 88,
+  "subject": "international",
+  "topic": "আন্তর্জাতিক",
+  "question": "ঢাকায় রাজধানী স্থাপনের সময় সুবেদার — কোনটি সঠিক?",
+  "options": [
+   "ইসলাম খান",
+   "মোনাকো",
+   "পেরু",
+   "রাঙামাটি"
+  ],
+  "answer": 0,
+  "explanation": "সঠিক উত্তর: ইসলাম খান।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১৩-হোয়াংহো",
+  "years": [
+   "২০১৩-হোয়াংহো"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 89,
+  "subject": "geography",
+  "topic": "ভূগোল ও পরিবেশ",
+  "question": "ধলেশ্বরীর শাখানদী — কোনটি সঠিক?",
+  "options": [
+   "গ্রীনল্যান্ড",
+   "ডোভার প্রণালি",
+   "সিরিয়া",
+   "বুড়িগঙ্গা"
+  ],
+  "answer": 3,
+  "explanation": "সঠিক উত্তর: বুড়িগঙ্গা।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১১-হাসনাহেনা, ২০১৩-যমুনা",
+  "years": [
+   "২০১১-হাসনাহেনা",
+   "২০১৩-যমুনা"
+  ],
+  "repeat": 2
+ },
+ {
+  "id": 90,
+  "subject": "math",
+  "topic": "পাটিগণিত/বীজগণিত",
+  "question": "a+b=5, a-b=3, ab — কোনটি সঠিক?",
+  "options": [
+   "6",
+   "2",
+   "8",
+   "4"
+  ],
+  "answer": 3,
+  "explanation": "সঠিক উত্তর: 4।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১০-শরৎ, ২০১৩-মিসিসিপি, ২০১৪-আলফা, ২০১৫-৪র্থ ধাপ",
+  "years": [
+   "২০১০-শরৎ",
+   "২০১৩-মিসিসিপি",
+   "২০১৪-আলফা",
+   "২০১৫-৪র্থ ধাপ"
+  ],
+  "repeat": 4
+ },
+ {
+  "id": 91,
+  "subject": "english",
+  "topic": "Parts of Speech",
+  "question": "Collective noun কোনটি — কোনটি সঠিক?",
+  "options": [
+   "library",
+   "Library",
+   "ভাড়া",
+   "He talks as if he knew everything"
+  ],
+  "answer": 0,
+  "explanation": "সঠিক উত্তর: library।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১৩-শীতলক্ষ্যা, ২০১৯-৪র্থ ধাপ সেট ৪",
+  "years": [
+   "২০১৩-শীতলক্ষ্যা",
+   "২০১৯-৪র্থ ধাপ সেট ৪"
+  ],
+  "repeat": 2
+ },
+ {
+  "id": 92,
+  "subject": "bangla-grammar",
+  "topic": "বাক্য",
+  "question": "শুদ্ধ বাক্য কোনটি (সৌজন্যে)?",
+  "options": [
+   "অর্বাচীন",
+   "করণে ৭মী",
+   "তার সৌজন্যে আমি সুযোগটি পেয়েছি",
+   "ঊষর"
+  ],
+  "answer": 2,
+  "explanation": "সঠিক উত্তর: তার সৌজন্যে আমি সুযোগটি পেয়েছি।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১৯-৪র্থ ধাপ সেট ২",
+  "years": [
+   "২০১৯-৪র্থ ধাপ সেট ২"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 93,
+  "subject": "international",
+  "topic": "আন্তর্জাতিক",
+  "question": "বিশ্বকাপ ফুটবল কত বছর পর — কোনটি সঠিক?",
+  "options": [
+   "৬ বছর",
+   "৪ বছর",
+   "৮ বছর",
+   "২ বছর"
+  ],
+  "answer": 1,
+  "explanation": "সঠিক উত্তর: ৪ বছর।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১০-বসন্ত, ২০১৩-করতোয়া",
+  "years": [
+   "২০১০-বসন্ত",
+   "২০১৩-করতোয়া"
+  ],
+  "repeat": 2
+ },
+ {
+  "id": 94,
+  "subject": "science",
+  "topic": "বিজ্ঞান",
+  "question": "রক্ত পড়া বন্ধে সাহায্য করে — কোনটি সঠিক?",
+  "options": [
+   "হাইড্রোফোন",
+   "ভিটামিন কে",
+   "পাঁচড়া",
+   "অষ্টম"
+  ],
+  "answer": 1,
+  "explanation": "সঠিক উত্তর: ভিটামিন কে।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১২-মেঘনা, ২০১৩-বুড়িগঙ্গা, ২০১৩-ঝিলাম",
+  "years": [
+   "২০১২-মেঘনা",
+   "২০১৩-বুড়িগঙ্গা",
+   "২০১৩-ঝিলাম"
+  ],
+  "repeat": 3
+ },
+ {
+  "id": 95,
+  "subject": "international",
+  "topic": "আন্তর্জাতিক",
+  "question": "ক্রিকেটার উইলিয়ামসন কোন দেশের?",
+  "options": [
+   "মন্ত্রিপরিষদ শাসিত",
+   "নাগাল্যান্ড",
+   "সংবিধান",
+   "নিউজিল্যান্ড"
+  ],
+  "answer": 3,
+  "explanation": "সঠিক উত্তর: নিউজিল্যান্ড।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১৯-৩য় ধাপ সেট ১, ২০১৯-৩য় ধাপ সেট ২",
+  "years": [
+   "২০১৯-৩য় ধাপ সেট ১",
+   "২০১৯-৩য় ধাপ সেট ২"
+  ],
+  "repeat": 2
+ },
+ {
+  "id": 96,
+  "subject": "english",
+  "topic": "Voice",
+  "question": "Passive: They elected him captain — কোনটি সঠিক?",
+  "options": [
+   "He is a lecturer in English",
+   "Law not in force",
+   "He was elected captain by them",
+   "sell"
+  ],
+  "answer": 2,
+  "explanation": "সঠিক উত্তর: He was elected captain by them।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১০-শরৎ, ২০১২-পদ্মা, ২০১৩-দজলা",
+  "years": [
+   "২০১০-শরৎ",
+   "২০১২-পদ্মা",
+   "২০১৩-দজলা"
+  ],
+  "repeat": 3
+ },
+ {
+  "id": 97,
+  "subject": "bangladesh",
+  "topic": "বাংলাদেশ",
+  "question": "আইফেল টাওয়ার কোথায় — কোনটি সঠিক?",
+  "options": [
+   "প্রদাহের ফল",
+   "CFC",
+   "প্যারিসে",
+   "জহির রায়হান"
+  ],
+  "answer": 2,
+  "explanation": "সঠিক উত্তর: প্যারিসে।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১০-করতোয়া, ২০১২-যমুনা",
+  "years": [
+   "২০১০-করতোয়া",
+   "২০১২-যমুনা"
+  ],
+  "repeat": 2
+ },
+ {
+  "id": 98,
+  "subject": "english",
+  "topic": "Idiom/Phrase",
+  "question": "In black and white অর্থ — কোনটি সঠিক?",
+  "options": [
+   "chat",
+   "or",
+   "In writing",
+   "Quiet"
+  ],
+  "answer": 2,
+  "explanation": "সঠিক উত্তর: In writing।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১০-হেমন্ত, ২০১০-ইছামতী, ২০১২-সুরমা",
+  "years": [
+   "২০১০-হেমন্ত",
+   "২০১০-ইছামতী",
+   "২০১২-সুরমা"
+  ],
+  "repeat": 3
+ },
+ {
+  "id": 99,
+  "subject": "ict",
+  "topic": "ICT",
+  "question": "বিশেষ অনুক্রমে সাজানো কম্পিউটার নির্দেশ — কোনটি সঠিক?",
+  "options": [
+   "বাইনারি",
+   "টেলিমেডিসিন",
+   "প্রোগ্রাম",
+   "বিজয়"
+  ],
+  "answer": 2,
+  "explanation": "সঠিক উত্তর: প্রোগ্রাম।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১১-হাসনাহেনা",
+  "years": [
+   "২০১১-হাসনাহেনা"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 100,
+  "subject": "bangla-grammar",
+  "topic": "এক কথায় প্রকাশ",
+  "question": "যিনি অধিক কথা বলেন না এককথায় — কোনটি সঠিক?",
+  "options": [
+   "মিতভাষী",
+   "অহিনকুল সম্বন্ধ, আদায় কাঁচকলায়",
+   "অগ্নি + ষ্ণেয়",
+   "অধিকরণে ৭মী"
+  ],
+  "answer": 0,
+  "explanation": "সঠিক উত্তর: মিতভাষী।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১২-যমুনা, ২০১২-করতোয়া, ২০১৩-হোয়াংহো",
+  "years": [
+   "২০১২-যমুনা",
+   "২০১২-করতোয়া",
+   "২০১৩-হোয়াংহো"
+  ],
+  "repeat": 3
+ },
+ {
+  "id": 101,
+  "subject": "ict",
+  "topic": "ICT",
+  "question": "কোন ওয়েবসাইটটি অন্য তিনটি থেকে আলাদা (ফেসবুক/ইউটিউব/টুইটার/ইনস্টাগ্রাম)?",
+  "options": [
+   "ইউটিউব",
+   "বুদ্ধি",
+   "বাইনারী",
+   "ENIAC"
+  ],
+  "answer": 0,
+  "explanation": "সঠিক উত্তর: ইউটিউব।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১৯-৩য় ধাপ সেট ২",
+  "years": [
+   "২০১৯-৩য় ধাপ সেট ২"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 102,
+  "subject": "bangla-literature",
+  "topic": "সাহিত্য",
+  "question": "বরফগলা নদী উপন্যাসের রচয়িতা — কোনটি সঠিক?",
+  "options": [
+   "পদ্মগোখরা",
+   "জহির রায়হান",
+   "দায়িত্ববোধ",
+   "পায়ের আওয়াজ পাওয়া যায়"
+  ],
+  "answer": 1,
+  "explanation": "সঠিক উত্তর: জহির রায়হান।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১০-তিস্তা, ২০১২-কর্ণফুলী",
+  "years": [
+   "২০১০-তিস্তা",
+   "২০১২-কর্ণফুলী"
+  ],
+  "repeat": 2
+ },
+ {
+  "id": 103,
+  "subject": "bangla-literature",
+  "topic": "সাহিত্য",
+  "question": "শেষের কবিতা উপন্যাসের রচয়িতা — কোনটি সঠিক?",
+  "options": [
+   "রবীন্দ্রনাথ ঠাকুর",
+   "শামসুর রাহমান",
+   "নারায়ণ গঙ্গোপাধ্যায়",
+   "মোহাম্মদ মাহফুজউল্লাহ"
+  ],
+  "answer": 0,
+  "explanation": "সঠিক উত্তর: রবীন্দ্রনাথ ঠাকুর।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১০-সুরমা",
+  "years": [
+   "২০১০-সুরমা"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 104,
+  "subject": "bangladesh",
+  "topic": "বাংলাদেশ",
+  "question": "আনন্দ বিহার কোথায় — কোনটি সঠিক?",
+  "options": [
+   "নজরুল ইসলাম বাবু",
+   "ভালো আবহাওয়ার",
+   "ভিটামিন",
+   "ময়নামতিতে"
+  ],
+  "answer": 3,
+  "explanation": "সঠিক উত্তর: ময়নামতিতে।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১৩-মিসিসিপি, ২০১৩-শীতলক্ষ্যা",
+  "years": [
+   "২০১৩-মিসিসিপি",
+   "২০১৩-শীতলক্ষ্যা"
+  ],
+  "repeat": 2
+ },
+ {
+  "id": 105,
+  "subject": "math",
+  "topic": "শতকরা",
+  "question": "৪.৫% লাভে ৪ বছরে ৮২৬ টাকা, বিনিয়োগ — কোনটি সঠিক?",
+  "options": [
+   "৭০০ টাকা",
+   "১৪০০ টাকা",
+   "১০৫০ টাকা",
+   "৩৫০ টাকা"
+  ],
+  "answer": 0,
+  "explanation": "সঠিক উত্তর: ৭০০ টাকা।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১৩-ভলগা",
+  "years": [
+   "২০১৩-ভলগা"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 106,
+  "subject": "international",
+  "topic": "আন্তর্জাতিক",
+  "question": "দক্ষিণ আমেরিকায় নয় কোন দেশ — কোনটি সঠিক?",
+  "options": [
+   "কর্কট রেখা",
+   "আলবেনিয়া",
+   "অরুণাচল ও মণিপুর",
+   "বাহামা"
+  ],
+  "answer": 1,
+  "explanation": "সঠিক উত্তর: আলবেনিয়া।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১৩-বুড়িগঙ্গা",
+  "years": [
+   "২০১৩-বুড়িগঙ্গা"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 107,
+  "subject": "math",
+  "topic": "কাজ ও সময়",
+  "question": "৩৫ শ্রমিকে ১৬ দিনে রাস্তা মেরামত, ২৮ শ্রমিকে — কোনটি সঠিক?",
+  "options": [
+   "২০ দিনে",
+   "১০ দিনে",
+   "৪০ দিনে",
+   "৩০ দিনে"
+  ],
+  "answer": 0,
+  "explanation": "সঠিক উত্তর: ২০ দিনে।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১১-হাসনাহেনা",
+  "years": [
+   "২০১১-হাসনাহেনা"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 108,
+  "subject": "bangladesh",
+  "topic": "বাংলাদেশ",
+  "question": "বাউল গানকে ‘হেরিটেজ অব হিউম্যানিটি’ স্বীকৃতি দিয়েছে কে?",
+  "options": [
+   "কেন্দ্রীয় সরকার",
+   "বীর উত্তম",
+   "টেলিফোন",
+   "ইউনেস্কো"
+  ],
+  "answer": 3,
+  "explanation": "সঠিক উত্তর: ইউনেস্কো।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০২২-৩য় ধাপ",
+  "years": [
+   "২০২২-৩য় ধাপ"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 109,
+  "subject": "science",
+  "topic": "বিজ্ঞান",
+  "question": "SDG-র কোন অভীষ্ট প্রাথমিক শিক্ষার সঙ্গে সম্পর্কিত?",
+  "options": [
+   "৪ নম্বর",
+   "৮ নম্বর",
+   "২ নম্বর",
+   "৬ নম্বর"
+  ],
+  "answer": 0,
+  "explanation": "সঠিক উত্তর: ৪ নম্বর।",
+  "source": "প্রাথমিক সহকারী শিক্ষক (কমন প্রশ্ন) — মানসম্মত শিক্ষা) (২০২২, ১ম ধাপ",
+  "years": [
+   "মানসম্মত শিক্ষা) (২০২২, ১ম ধাপ"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 110,
+  "subject": "ict",
+  "topic": "ICT",
+  "question": "কম্পিউটারের মস্তিষ্ক — কোনটি সঠিক?",
+  "options": [
+   "বাইনারী",
+   "কেন্দ্রীয় প্রক্রিয়াকরণ",
+   "MS Windows",
+   "বুদ্ধি"
+  ],
+  "answer": 1,
+  "explanation": "সঠিক উত্তর: কেন্দ্রীয় প্রক্রিয়াকরণ।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১০-শরৎ",
+  "years": [
+   "২০১০-শরৎ"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 111,
+  "subject": "bangla-literature",
+  "topic": "সাহিত্য",
+  "question": "কবর নাটকের নাট্যকার — কোনটি সঠিক?",
+  "options": [
+   "সুনীল গঙ্গোপাধ্যায়",
+   "আবু ইসহাক",
+   "মুনীর চৌধুরী",
+   "হুমায়ূন আহমেদ"
+  ],
+  "answer": 2,
+  "explanation": "সঠিক উত্তর: মুনীর চৌধুরী।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১১-জবা",
+  "years": [
+   "২০১১-জবা"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 112,
+  "subject": "math",
+  "topic": "পাটিগণিত/বীজগণিত",
+  "question": "a+1/a=3, a³+1/a³ — কোনটি সঠিক?",
+  "options": [
+   "9",
+   "18",
+   "36",
+   "27"
+  ],
+  "answer": 1,
+  "explanation": "সঠিক উত্তর: 18।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১১-জবা, ২০১২-করতোয়া",
+  "years": [
+   "২০১১-জবা",
+   "২০১২-করতোয়া"
+  ],
+  "repeat": 2
+ },
+ {
+  "id": 113,
+  "subject": "math",
+  "topic": "শতকরা",
+  "question": "১২০০ টাকায় কিনে ১৫% লাভে, ক্রেতা ৫% ক্ষতিতে বিক্রি, শেষ মূল্য — কোনটি সঠিক?",
+  "options": [
+   "১৩১১ টাকা",
+   "৬৫৫.৫ টাকা",
+   "১৯৬৬.৫ টাকা",
+   "২৬২২ টাকা"
+  ],
+  "answer": 0,
+  "explanation": "সঠিক উত্তর: ১৩১১ টাকা।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১৩-দানিয়ুব",
+  "years": [
+   "২০১৩-দানিয়ুব"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 114,
+  "subject": "international",
+  "topic": "আন্তর্জাতিক",
+  "question": "জাতিসংঘের সদর দপ্তর কোথায়?",
+  "options": [
+   "রাঙামাটি",
+   "চীন",
+   "তিউনিসিয়া",
+   "নিউইয়র্ক"
+  ],
+  "answer": 3,
+  "explanation": "সঠিক উত্তর: নিউইয়র্ক।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১৯-৪র্থ ধাপ সেট ১, ২০১৯-৪র্থ ধাপ সেট ২",
+  "years": [
+   "২০১৯-৪র্থ ধাপ সেট ১",
+   "২০১৯-৪র্থ ধাপ সেট ২"
+  ],
+  "repeat": 2
+ },
+ {
+  "id": 115,
+  "subject": "mental",
+  "topic": "সম্পর্ক",
+  "question": "বাবার বোনকে কী বলে?",
+  "options": [
+   "খালা",
+   "মামি",
+   "ফুফু",
+   "চাচি"
+  ],
+  "answer": 2,
+  "explanation": "বাবার বোন = ফুফু।",
+  "source": "বিসিএস ধাঁচের অনুশীলনী প্রশ্ন",
+  "years": [],
+  "repeat": 1
+ },
+ {
+  "id": 116,
+  "subject": "science",
+  "topic": "বিজ্ঞান",
+  "question": "ক্ষমতার একক — কোনটি সঠিক?",
+  "options": [
+   "ডিএনএ",
+   "জন্ডিস",
+   "টেরাবাইট",
+   "ওয়াট"
+  ],
+  "answer": 3,
+  "explanation": "সঠিক উত্তর: ওয়াট।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১০-কপোতাক্ষ, ২০১০-শরৎ, ২০১১-জবা",
+  "years": [
+   "২০১০-কপোতাক্ষ",
+   "২০১০-শরৎ",
+   "২০১১-জবা"
+  ],
+  "repeat": 3
+ },
+ {
+  "id": 117,
+  "subject": "bangla-grammar",
+  "topic": "সন্ধি",
+  "question": "পদ্ধতি সন্ধি বিচ্ছেদ — কোনটি সঠিক?",
+  "options": [
+   "ইমাম হোসেন",
+   "মনঃ + হর",
+   "পদ্+হতি",
+   "অব্যয়ীভাব"
+  ],
+  "answer": 2,
+  "explanation": "সঠিক উত্তর: পদ্+হতি।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১১-জবা, ২০১২-সুরমা, ২০১৪-বিটা",
+  "years": [
+   "২০১১-জবা",
+   "২০১২-সুরমা",
+   "২০১৪-বিটা"
+  ],
+  "repeat": 3
+ },
+ {
+  "id": 118,
+  "subject": "english",
+  "topic": "Parts of Speech",
+  "question": "Adjective of joy — কোনটি সঠিক?",
+  "options": [
+   "Joyous",
+   "Suddenly",
+   "exhaust",
+   "definition"
+  ],
+  "answer": 0,
+  "explanation": "সঠিক উত্তর: Joyous।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১০-করতোয়া, ২০১৩-মেঘনা",
+  "years": [
+   "২০১০-করতোয়া",
+   "২০১৩-মেঘনা"
+  ],
+  "repeat": 2
+ },
+ {
+  "id": 119,
+  "subject": "science",
+  "topic": "বিজ্ঞান",
+  "question": "উদ্ভিদের বৃদ্ধি সবচেয়ে বেশি হয় — কোনটি সঠিক?",
+  "options": [
+   "ডিটারজেন্ট",
+   "পারমাণবিক প্রক্রিয়ায়",
+   "বেগুনি",
+   "মূল ও কাণ্ডের অগ্রভাগে"
+  ],
+  "answer": 3,
+  "explanation": "সঠিক উত্তর: মূল ও কাণ্ডের অগ্রভাগে।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১০-হেমন্ত, ২০১০-শরৎ",
+  "years": [
+   "২০১০-হেমন্ত",
+   "২০১০-শরৎ"
+  ],
+  "repeat": 2
+ },
+ {
+  "id": 120,
+  "subject": "bangla-literature",
+  "topic": "সাহিত্য",
+  "question": "শিবমন্দির কাব্যগ্রন্থের রচয়িতা — কোনটি সঠিক?",
+  "options": [
+   "আল মাহমুদ",
+   "কায়কোবাদ",
+   "মোহাম্মদ মাহফুজউল্লাহ",
+   "শামসুর রাহমান"
+  ],
+  "answer": 1,
+  "explanation": "সঠিক উত্তর: কায়কোবাদ।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১০-কপোতাক্ষ, ২০১২-মেঘনা",
+  "years": [
+   "২০১০-কপোতাক্ষ",
+   "২০১২-মেঘনা"
+  ],
+  "repeat": 2
+ },
+ {
+  "id": 121,
+  "subject": "international",
+  "topic": "আন্তর্জাতিক",
+  "question": "'মোরা একটি ফুলকে বাঁচাব বলে যুদ্ধ করি' গানের গীতিকার কে?",
+  "options": [
+   "তিউনিসিয়া",
+   "গোবিন্দ হালদার",
+   "পোল্যান্ড",
+   "তিন ভাগ"
+  ],
+  "answer": 1,
+  "explanation": "সঠিক উত্তর: গোবিন্দ হালদার।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০২৪-২য় ধাপ",
+  "years": [
+   "২০২৪-২য় ধাপ"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 122,
+  "subject": "math",
+  "topic": "পাটিগণিত/বীজগণিত",
+  "question": "4x²-mx+9 পূর্ণবর্গ, m — কোনটি সঠিক?",
+  "options": [
+   "24",
+   "18",
+   "6",
+   "12"
+  ],
+  "answer": 3,
+  "explanation": "সঠিক উত্তর: 12।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১৩-পদ্মা, ২০১৪-আলফা",
+  "years": [
+   "২০১৩-পদ্মা",
+   "২০১৪-আলফা"
+  ],
+  "repeat": 2
+ },
+ {
+  "id": 123,
+  "subject": "math",
+  "topic": "শতকরা",
+  "question": "চালের দাম ২৫% বাড়লে ব্যবহার কমাতে হবে — কোনটি সঠিক?",
+  "options": [
+   "৪০ %",
+   "৩০ %",
+   "২০%",
+   "১০ %"
+  ],
+  "answer": 2,
+  "explanation": "সঠিক উত্তর: ২০%।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১৩-যমুনা",
+  "years": [
+   "২০১৩-যমুনা"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 124,
+  "subject": "bangla-grammar",
+  "topic": "বানান শুদ্ধি",
+  "question": "শুদ্ধ বানান কোনটি (মুমূর্ষু)?",
+  "options": [
+   "গীতাঞ্জলি ও অগ্নিবীণা",
+   "মুহর্মুহূ",
+   "উপমিত",
+   "মুমূর্ষু"
+  ],
+  "answer": 3,
+  "explanation": "সঠিক উত্তর: মুমূর্ষু।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১৯-১ম ধাপ",
+  "years": [
+   "২০১৯-১ম ধাপ"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 125,
+  "subject": "math",
+  "topic": "শতকরা",
+  "question": "বার্ষিক ১৫% মুনাফায় এক বছরে মুনাফা ১৬৮০ টাকা হলে আসল — কোনটি সঠিক?",
+  "options": [
+   "২২৪০০ টাকা",
+   "১১২০০ টাকা",
+   "৫৬০০ টাকা",
+   "১৬৮০০ টাকা"
+  ],
+  "answer": 1,
+  "explanation": "সঠিক উত্তর: ১১২০০ টাকা।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১৯-৪র্থ ধাপ সেট ১",
+  "years": [
+   "২০১৯-৪র্থ ধাপ সেট ১"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 126,
+  "subject": "math",
+  "topic": "শতকরা",
+  "question": "১৫% সুদে ৮০০০ টাকার ৬ মাসের সুদ — কোনটি সঠিক?",
+  "options": [
+   "৬০০ টাকা",
+   "১২০০ টাকা",
+   "৩০০ টাকা",
+   "৯০০ টাকা"
+  ],
+  "answer": 0,
+  "explanation": "সঠিক উত্তর: ৬০০ টাকা।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১৫-১ম ধাপ",
+  "years": [
+   "২০১৫-১ম ধাপ"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 127,
+  "subject": "math",
+  "topic": "বীজগণিত",
+  "question": "x²-y²-2y-1 উৎপাদক — কোনটি সঠিক?",
+  "options": [
+   "কোনোটিই নয়",
+   "x-y-1",
+   "অনির্ণেয়",
+   "(x+3)(2x-5)"
+  ],
+  "answer": 1,
+  "explanation": "সঠিক উত্তর: x-y-1।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১২-কর্ণফুলী, ২০১২-সুরমা, ২০১৩-দজলা",
+  "years": [
+   "২০১২-কর্ণফুলী",
+   "২০১২-সুরমা",
+   "২০১৩-দজলা"
+  ],
+  "repeat": 3
+ },
+ {
+  "id": 128,
+  "subject": "bangla-literature",
+  "topic": "সাহিত্য",
+  "question": "বিশ শতকের মেয়ে উপন্যাসের রচয়িতা — কোনটি সঠিক?",
+  "options": [
+   "লালন শাহ",
+   "হুমায়ূন আহমেদ",
+   "নীলিমা ইব্রাহিম",
+   "লালসালু"
+  ],
+  "answer": 2,
+  "explanation": "সঠিক উত্তর: নীলিমা ইব্রাহিম।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১০-করতোয়া",
+  "years": [
+   "২০১০-করতোয়া"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 129,
+  "subject": "bangla-grammar",
+  "topic": "বাক্য",
+  "question": "‘তার টাকা আছে কিন্তু তিনি দান করেন না’ কোন বাক্য?",
+  "options": [
+   "বাহুল্য দোষ",
+   "মহাপ্রাণ ধ্বনি",
+   "যৌগিক বাক্য",
+   "কর্মঠ"
+  ],
+  "answer": 2,
+  "explanation": "সঠিক উত্তর: যৌগিক বাক্য।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১৯-৪র্থ ধাপ সেট ২",
+  "years": [
+   "২০১৯-৪র্থ ধাপ সেট ২"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 130,
+  "subject": "ict",
+  "topic": "ICT",
+  "question": "ইন্টারনেটে উন্নত চিকিৎসা — কোনটি সঠিক?",
+  "options": [
+   "বিজয়",
+   "মনিটর",
+   "Carbon Copy",
+   "টেলিমেডিসিন"
+  ],
+  "answer": 3,
+  "explanation": "সঠিক উত্তর: টেলিমেডিসিন।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১৪-ডেল্টা, ২০১৮-৪র্থ ধাপ/সেট ৭২৭৭",
+  "years": [
+   "২০১৪-ডেল্টা",
+   "২০১৮-৪র্থ ধাপ/সেট ৭২৭৭"
+  ],
+  "repeat": 2
+ },
+ {
+  "id": 131,
+  "subject": "english",
+  "topic": "Narration",
+  "question": "Indirect: Abid was ill — কোনটি সঠিক?",
+  "options": [
+   "Familiar with",
+   "by",
+   "told me he had been ill",
+   "common noun"
+  ],
+  "answer": 2,
+  "explanation": "সঠিক উত্তর: told me he had been ill।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১৩-ঝিলাম",
+  "years": [
+   "২০১৩-ঝিলাম"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 132,
+  "subject": "science",
+  "topic": "বিজ্ঞান",
+  "question": "দুধ পরীক্ষার যন্ত্র — কোনটি সঠিক?",
+  "options": [
+   "Fortran",
+   "ল্যাকটোমিটার",
+   "ম্যানোমিটার",
+   "স্পেনে"
+  ],
+  "answer": 1,
+  "explanation": "সঠিক উত্তর: ল্যাকটোমিটার।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১০-বসন্ত",
+  "years": [
+   "২০১০-বসন্ত"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 133,
+  "subject": "bangla-grammar",
+  "topic": "পদ প্রকরণ",
+  "question": "সাধুরীতি ও চলিতরীতির পার্থক্য কোন পদে বেশি?",
+  "options": [
+   "মধুমাখা",
+   "অপাদানে শূন্য",
+   "ক্রিয়া ও সর্বনাম",
+   "বক্তব্য"
+  ],
+  "answer": 2,
+  "explanation": "সঠিক উত্তর: ক্রিয়া ও সর্বনাম।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০২২-২য় ধাপ",
+  "years": [
+   "২০২২-২য় ধাপ"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 134,
+  "subject": "geography",
+  "topic": "ভূগোল ও পরিবেশ",
+  "question": "আন্দামান ও নিকোবর দ্বীপপুঞ্জের রাজধানী কোনটি?",
+  "options": [
+   "ভোলা",
+   "পোর্ট ব্লেয়ার",
+   "বুড়িগঙ্গা",
+   "রাঙ্গামাটি"
+  ],
+  "answer": 1,
+  "explanation": "সঠিক উত্তর: পোর্ট ব্লেয়ার।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০২৪-৩য় ধাপ",
+  "years": [
+   "২০২৪-৩য় ধাপ"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 135,
+  "subject": "math",
+  "topic": "শতকরা",
+  "question": "১৯০ টাকায় ৫% ক্ষতি, ক্রয়মূল্য — কোনটি সঠিক?",
+  "options": [
+   "২০০ টাকা",
+   "৪০০ টাকা",
+   "৩০০ টাকা",
+   "১০০ টাকা"
+  ],
+  "answer": 0,
+  "explanation": "সঠিক উত্তর: ২০০ টাকা।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১৩-শীতলক্ষ্যা",
+  "years": [
+   "২০১৩-শীতলক্ষ্যা"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 136,
+  "subject": "bangladesh",
+  "topic": "বাংলাদেশ",
+  "question": "তারা মসজিদ তৈরি করেন — কোনটি সঠিক?",
+  "options": [
+   "ওয়াশিংটন ডিসি",
+   "মির্জা আহমেদ জান",
+   "পাকিস্তানে",
+   "সালফিউরিক এসিড"
+  ],
+  "answer": 1,
+  "explanation": "সঠিক উত্তর: মির্জা আহমেদ জান।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১১-টগর",
+  "years": [
+   "২০১১-টগর"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 137,
+  "subject": "bangla-grammar",
+  "topic": "বিপরীত শব্দ",
+  "question": "তিমির বিপরীত — কোনটি সঠিক?",
+  "options": [
+   "ভুবন",
+   "আলো",
+   "স্থানাধিকরণ",
+   "কৃৎ প্রত্যয়"
+  ],
+  "answer": 1,
+  "explanation": "সঠিক উত্তর: আলো।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১০-কপোতাক্ষ, ২০১০-তিতাস, ২০১২-যমুনা",
+  "years": [
+   "২০১০-কপোতাক্ষ",
+   "২০১০-তিতাস",
+   "২০১২-যমুনা"
+  ],
+  "repeat": 3
+ },
+ {
+  "id": 138,
+  "subject": "international",
+  "topic": "আন্তর্জাতিক",
+  "question": "রাজশাহী বিশ্ববিদ্যালয় প্রতিষ্ঠিত — কোনটি সঠিক?",
+  "options": [
+   "৩৯০৬ সালে",
+   "১৯৫৩ সালে",
+   "২৯২৯.৫ সালে",
+   "৯৭৬.৫ সালে"
+  ],
+  "answer": 1,
+  "explanation": "সঠিক উত্তর: ১৯৫৩ সালে।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১২-সুরমা, ২০১৩-পদ্মা",
+  "years": [
+   "২০১২-সুরমা",
+   "২০১৩-পদ্মা"
+  ],
+  "repeat": 2
+ },
+ {
+  "id": 139,
+  "subject": "bangla-grammar",
+  "topic": "বিপরীত শব্দ",
+  "question": "অনুগ্রহ বিপরীত — কোনটি সঠিক?",
+  "options": [
+   "অন্ধ অনুকরণ",
+   "কাব্য",
+   "কর",
+   "নিগ্রহ"
+  ],
+  "answer": 3,
+  "explanation": "সঠিক উত্তর: নিগ্রহ।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১০-ইছামতী, ২০১৩-যমুনা",
+  "years": [
+   "২০১০-ইছামতী",
+   "২০১৩-যমুনা"
+  ],
+  "repeat": 2
+ },
+ {
+  "id": 140,
+  "subject": "international",
+  "topic": "আন্তর্জাতিক",
+  "question": "শান্তিতে নোবেল প্রত্যাখ্যানকারী — কোনটি সঠিক?",
+  "options": [
+   "লি ডাক থো",
+   "নেদারল্যান্ডস",
+   "চতুর্দশ শতকে",
+   "পর্তুগিজরা"
+  ],
+  "answer": 0,
+  "explanation": "সঠিক উত্তর: লি ডাক থো।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১৩-ভলগা",
+  "years": [
+   "২০১৩-ভলগা"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 141,
+  "subject": "english",
+  "topic": "Spelling",
+  "question": "Correct spelling (Supersede) — কোনটি সঠিক?",
+  "options": [
+   "inform",
+   "for a walk",
+   "Supersede",
+   "exclaimed it was a great pity"
+  ],
+  "answer": 2,
+  "explanation": "সঠিক উত্তর: Supersede।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১৫-৪র্থ ধাপ, ২০১৯-২য় ধাপ",
+  "years": [
+   "২০১৫-৪র্থ ধাপ",
+   "২০১৯-২য় ধাপ"
+  ],
+  "repeat": 2
+ },
+ {
+  "id": 142,
+  "subject": "bangla-grammar",
+  "topic": "বাক্য",
+  "question": "শুদ্ধ বাক্য কোনটি (প্রমাণিত)?",
+  "options": [
+   "নারিকেল",
+   "ব্যক্তিবাচক",
+   "আমার কথাই প্রমাণিত হলো",
+   "দিবস"
+  ],
+  "answer": 2,
+  "explanation": "সঠিক উত্তর: আমার কথাই প্রমাণিত হলো।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১৯-৪র্থ ধাপ সেট ৩",
+  "years": [
+   "২০১৯-৪র্থ ধাপ সেট ৩"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 143,
+  "subject": "bangla-grammar",
+  "topic": "ধ্বনি ও বর্ণ",
+  "question": "‘পক্ষী’-র সংযুক্ত বর্ণ কোন বর্ণদ্বয়ে গঠিত?",
+  "options": [
+   "ক্ + ষ",
+   "ন আদর",
+   "ঔ",
+   "অতিবাহিত হওয়া"
+  ],
+  "answer": 0,
+  "explanation": "সঠিক উত্তর: ক্ + ষ।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১৯-৩য় ধাপ সেট ৩",
+  "years": [
+   "২০১৯-৩য় ধাপ সেট ৩"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 144,
+  "subject": "english",
+  "topic": "Preposition/Grammar",
+  "question": "amenable ___ reason — কোনটি সঠিক?",
+  "options": [
+   "He wished I might have wealth",
+   "myopia",
+   "What a fool I am",
+   "to"
+  ],
+  "answer": 3,
+  "explanation": "সঠিক উত্তর: to।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১০-ইছামতী, ২০১০-তিস্তা, ২০১২-মেঘনা, ২০১৩-যমুনা",
+  "years": [
+   "২০১০-ইছামতী",
+   "২০১০-তিস্তা",
+   "২০১২-মেঘনা",
+   "২০১৩-যমুনা"
+  ],
+  "repeat": 4
+ },
+ {
+  "id": 145,
+  "subject": "mental",
+  "topic": "দিক",
+  "question": "পূর্ব দিকে ৩ কিমি, তারপর উত্তর দিকে ৪ কিমি গেলে শুরুর স্থান থেকে দূরত্ব কত?",
+  "options": [
+   "৫ কিমি",
+   "৬ কিমি",
+   "৭ কিমি",
+   "১২ কিমি"
+  ],
+  "answer": 0,
+  "explanation": "৩-৪-৫ সমকোণী ত্রিভুজ: অতিভুজ ৫ কিমি।",
+  "source": "বিসিএস ধাঁচের অনুশীলনী প্রশ্ন",
+  "years": [],
+  "repeat": 1
+ },
+ {
+  "id": 146,
+  "subject": "bangladesh",
+  "topic": "বাংলাদেশ",
+  "question": "জীবাশ্ম জ্বালানি নয় — কোনটি সঠিক?",
+  "options": [
+   "রক্তের গ্লুকোজ",
+   "বায়োগ্যাস",
+   "উত্তল দর্পণ",
+   "জেদ্দা"
+  ],
+  "answer": 1,
+  "explanation": "সঠিক উত্তর: বায়োগ্যাস।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১২-করতোয়া, ২০১২-পদ্মা",
+  "years": [
+   "২০১২-করতোয়া",
+   "২০১২-পদ্মা"
+  ],
+  "repeat": 2
+ },
+ {
+  "id": 147,
+  "subject": "bangla-grammar",
+  "topic": "বিপরীত শব্দ",
+  "question": "উগ্র বিপরীত — কোনটি সঠিক?",
+  "options": [
+   "সৌম্য",
+   "ই, ঈ",
+   "বিহারীলাল চক্রবর্তী",
+   "অর্থের কু-প্রভাব"
+  ],
+  "answer": 0,
+  "explanation": "সঠিক উত্তর: সৌম্য।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১০-করতোয়া, ২০১০-তিতাস",
+  "years": [
+   "২০১০-করতোয়া",
+   "২০১০-তিতাস"
+  ],
+  "repeat": 2
+ },
+ {
+  "id": 148,
+  "subject": "international",
+  "topic": "আন্তর্জাতিক",
+  "question": "এশিয়ান ডেভেলপমেন্ট ব্যাংকের প্রধান কার্যালয় — কোনটি সঠিক?",
+  "options": [
+   "উ থান্ট",
+   "টঙ্গীতে",
+   "ম্যানিলা",
+   "চীন ও যুক্তরাষ্ট্র"
+  ],
+  "answer": 2,
+  "explanation": "সঠিক উত্তর: ম্যানিলা।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১৩-পদ্মা",
+  "years": [
+   "২০১৩-পদ্মা"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 149,
+  "subject": "bangla-grammar",
+  "topic": "উপসর্গ",
+  "question": "উপসর্গের কাজ কী?",
+  "options": [
+   "অনিন্দ্য",
+   "নতুন শব্দ গঠন করা",
+   "একাদশে বৃহস্পতি",
+   "বহুব্রীহি"
+  ],
+  "answer": 1,
+  "explanation": "সঠিক উত্তর: নতুন শব্দ গঠন করা।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০২৪-২য় ধাপ",
+  "years": [
+   "২০২৪-২য় ধাপ"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 150,
+  "subject": "science",
+  "topic": "বিজ্ঞান",
+  "question": "ভূ-পৃষ্ঠে সবচেয়ে বেশি ধাতু — কোনটি সঠিক?",
+  "options": [
+   "অ্যালুমিনিয়াম",
+   "মূলে",
+   "জন্ডিস",
+   "সাঙ্গু"
+  ],
+  "answer": 0,
+  "explanation": "সঠিক উত্তর: অ্যালুমিনিয়াম।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১০-শরৎ, ২০১১-গোলাপ, ২০১১-শিউলি, ২০১৩-হোয়াংহো, ২০১৩-করতোয়া",
+  "years": [
+   "২০১০-শরৎ",
+   "২০১১-গোলাপ",
+   "২০১১-শিউলি",
+   "২০১৩-হোয়াংহো",
+   "২০১৩-করতোয়া"
+  ],
+  "repeat": 5
+ },
+ {
+  "id": 151,
+  "subject": "science",
+  "topic": "বিজ্ঞান",
+  "question": "নাইট্রোজেন গ্যাস থেকে তৈরি সার — কোনটি সঠিক?",
+  "options": [
+   "সোডা ওয়াটার",
+   "ওহম",
+   "ভিটামিন ডি",
+   "ইউরিয়া"
+  ],
+  "answer": 3,
+  "explanation": "সঠিক উত্তর: ইউরিয়া।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১১-শাপলা",
+  "years": [
+   "২০১১-শাপলা"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 152,
+  "subject": "math",
+  "topic": "শতকরা",
+  "question": "৪ টাকায় কমলা কিনে ২৪ টাকায় কয়টি বেচলে ২০% লাভ — কোনটি সঠিক?",
+  "options": [
+   "৫টি",
+   "২.৫ টি",
+   "৭.৫ টি",
+   "১০ টি"
+  ],
+  "answer": 0,
+  "explanation": "সঠিক উত্তর: ৫টি।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১৪-বিটা",
+  "years": [
+   "২০১৪-বিটা"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 153,
+  "subject": "math",
+  "topic": "পাটিগণিত/বীজগণিত",
+  "question": "x-1/x=4, x²+1/x² — কোনটি সঠিক?",
+  "options": [
+   "27",
+   "36",
+   "9",
+   "18"
+  ],
+  "answer": 3,
+  "explanation": "সঠিক উত্তর: 18।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১০-ইছামতী, ২০১৩-পদ্মা",
+  "years": [
+   "২০১০-ইছামতী",
+   "২০১৩-পদ্মা"
+  ],
+  "repeat": 2
+ },
+ {
+  "id": 154,
+  "subject": "science",
+  "topic": "বিজ্ঞান",
+  "question": "রোধের একক — কোনটি সঠিক?",
+  "options": [
+   "কোয়াশিয়রকর",
+   "সৌর প্যানেল",
+   "ওহম",
+   "সেন্টিমিটার"
+  ],
+  "answer": 2,
+  "explanation": "সঠিক উত্তর: ওহম।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১৩-যমুনা",
+  "years": [
+   "২০১৩-যমুনা"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 155,
+  "subject": "ict",
+  "topic": "ICT",
+  "question": "কম্পিউটারে সংখ্যা পদ্ধতি — কোনটি সঠিক?",
+  "options": [
+   "হার্ডওয়্যার",
+   "হিসাবকারী যন্ত্র",
+   "বাইনারি",
+   "বাইট"
+  ],
+  "answer": 2,
+  "explanation": "সঠিক উত্তর: বাইনারি।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১০-কপোতাক্ষ, ২০১০-তিস্তা",
+  "years": [
+   "২০১০-কপোতাক্ষ",
+   "২০১০-তিস্তা"
+  ],
+  "repeat": 2
+ },
+ {
+  "id": 156,
+  "subject": "ethics",
+  "topic": "আইনের শাসন",
+  "question": "'আইনের চোখে সবাই সমান' — এটি কোন নীতির প্রকাশ?",
+  "options": [
+   "ক্ষমতার পৃথকীকরণ",
+   "আইনের শাসন",
+   "বিকেন্দ্রীকরণ",
+   "সংসদীয় সার্বভৌমত্ব"
+  ],
+  "answer": 1,
+  "explanation": "আইনের শাসনে (Rule of Law) সবাই আইনের অধীন ও সমান।",
+  "source": "বিসিএস ধাঁচের অনুশীলনী প্রশ্ন",
+  "years": [],
+  "repeat": 1
+ },
+ {
+  "id": 157,
+  "subject": "geography",
+  "topic": "ভূগোল ও পরিবেশ",
+  "question": "বিলিরুবিন তৈরি হয় — কোনটি সঠিক?",
+  "options": [
+   "প্রথম ৪ চরণ",
+   "যকৃতে",
+   "ভারত মহাসাগরে",
+   "পদ্মা"
+  ],
+  "answer": 1,
+  "explanation": "সঠিক উত্তর: যকৃতে।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১৩-হোয়াংহো, ২০১৩-করতোয়া, ২০১৩-রাইন",
+  "years": [
+   "২০১৩-হোয়াংহো",
+   "২০১৩-করতোয়া",
+   "২০১৩-রাইন"
+  ],
+  "repeat": 3
+ },
+ {
+  "id": 158,
+  "subject": "english",
+  "topic": "Narration",
+  "question": "Indirect: tell me boy is the miller within — কোনটি সঠিক?",
+  "options": [
+   "orally",
+   "asked if the miller was within",
+   "consultation",
+   "into"
+  ],
+  "answer": 1,
+  "explanation": "সঠিক উত্তর: asked if the miller was within।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১০-কপোতাক্ষ",
+  "years": [
+   "২০১০-কপোতাক্ষ"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 159,
+  "subject": "international",
+  "topic": "আন্তর্জাতিক",
+  "question": "বাংলাদেশের প্রথম জাদুঘর কোনটি?",
+  "options": [
+   "বরেন্দ্র জাদুঘর",
+   "প্যারিস",
+   "চীন",
+   "লি ডাক থো"
+  ],
+  "answer": 0,
+  "explanation": "সঠিক উত্তর: বরেন্দ্র জাদুঘর।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১৯-৪র্থ ধাপ সেট ৩",
+  "years": [
+   "২০১৯-৪র্থ ধাপ সেট ৩"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 160,
+  "subject": "bangla-grammar",
+  "topic": "ব্যাকরণ বিবিধ",
+  "question": "কুল কাঠের আগুন অর্থ — কোনটি সঠিক?",
+  "options": [
+   "পরি + ঈক্ষা",
+   "তীব্র জ্বালা",
+   "বর্ণনাতীত",
+   "তৎপুরুষ সমাস"
+  ],
+  "answer": 1,
+  "explanation": "সঠিক উত্তর: তীব্র জ্বালা।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১২-মেঘনা, ২০১৩-রাইন",
+  "years": [
+   "২০১২-মেঘনা",
+   "২০১৩-রাইন"
+  ],
+  "repeat": 2
+ },
+ {
+  "id": 161,
+  "subject": "english",
+  "topic": "Number",
+  "question": "Plural form of ‘mouse’ — কোনটি সঠিক?",
+  "options": [
+   "chat",
+   "The authority took him to task",
+   "variety",
+   "mice"
+  ],
+  "answer": 3,
+  "explanation": "সঠিক উত্তর: mice।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১৯-৩য় ধাপ সেট ২",
+  "years": [
+   "২০১৯-৩য় ধাপ সেট ২"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 162,
+  "subject": "mental",
+  "topic": "সম্পর্ক",
+  "question": "মায়ের ভাইকে কী বলে?",
+  "options": [
+   "চাচা",
+   "মামা",
+   "ফুফা",
+   "খালু"
+  ],
+  "answer": 1,
+  "explanation": "মায়ের ভাই = মামা।",
+  "source": "বিসিএস ধাঁচের অনুশীলনী প্রশ্ন",
+  "years": [],
+  "repeat": 1
+ },
+ {
+  "id": 163,
+  "subject": "bangla-literature",
+  "topic": "সাহিত্য",
+  "question": "সাম্য গ্রন্থের রচয়িতা — কোনটি সঠিক?",
+  "options": [
+   "সংকোচ",
+   "বঙ্কিমচন্দ্র চট্টোপাধ্যায়",
+   "শাহ মুহাম্মদ গরীবুল্লাহ",
+   "মুহম্মদ শহীদুল্লাহ"
+  ],
+  "answer": 1,
+  "explanation": "সঠিক উত্তর: বঙ্কিমচন্দ্র চট্টোপাধ্যায়।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১১-হাসনাহেনা",
+  "years": [
+   "২০১১-হাসনাহেনা"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 164,
+  "subject": "english",
+  "topic": "Antonym",
+  "question": "Antonym of nude — কোনটি সঠিক?",
+  "options": [
+   "scarcely",
+   "Assets",
+   "concealed",
+   "make certain"
+  ],
+  "answer": 2,
+  "explanation": "সঠিক উত্তর: concealed।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১৩-মেঘনা, ২০১৪-ডেল্টা",
+  "years": [
+   "২০১৩-মেঘনা",
+   "২০১৪-ডেল্টা"
+  ],
+  "repeat": 2
+ },
+ {
+  "id": 165,
+  "subject": "science",
+  "topic": "বিজ্ঞান",
+  "question": "ঢেঁকিতে ধান ভানায় যান্ত্রিক শক্তি কোন শক্তিতে রূপান্তরিত হয়?",
+  "options": [
+   "গাইগার মুলার কাউন্টার",
+   "কমে যায়",
+   "শব্দ ও তাপশক্তি",
+   "কোবাল্ট"
+  ],
+  "answer": 2,
+  "explanation": "সঠিক উত্তর: শব্দ ও তাপশক্তি।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১৯-১ম ধাপ",
+  "years": [
+   "২০১৯-১ম ধাপ"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 166,
+  "subject": "bangladesh",
+  "topic": "বাংলাদেশ",
+  "question": "ধ্রুবতারা দেখা যায় — কোনটি সঠিক?",
+  "options": [
+   "ধমনীর ভিতর দিয়ে",
+   "হামিদুর রহমান",
+   "টাচ স্ক্রীন",
+   "উত্তর গোলার্ধে"
+  ],
+  "answer": 3,
+  "explanation": "সঠিক উত্তর: উত্তর গোলার্ধে।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১১-গোলাপ, ২০১২-যমুনা",
+  "years": [
+   "২০১১-গোলাপ",
+   "২০১২-যমুনা"
+  ],
+  "repeat": 2
+ },
+ {
+  "id": 167,
+  "subject": "mental",
+  "topic": "দিক",
+  "question": "উত্তর দিকে মুখ করে ডানে ঘুরলে কোন দিকে মুখ হবে?",
+  "options": [
+   "পশ্চিম",
+   "পূর্ব",
+   "দক্ষিণ",
+   "উত্তর"
+  ],
+  "answer": 1,
+  "explanation": "উত্তর থেকে ডানে ঘুরলে পূর্ব।",
+  "source": "বিসিএস ধাঁচের অনুশীলনী প্রশ্ন",
+  "years": [],
+  "repeat": 1
+ },
+ {
+  "id": 168,
+  "subject": "bangladesh",
+  "topic": "বাংলাদেশ",
+  "question": "LAN কার্ডের অপর নাম — কোনটি সঠিক?",
+  "options": [
+   "সেরিব্রাম",
+   "Network Interface Card",
+   "টোল ও লেভি",
+   "নীল আর্মস্ট্রং"
+  ],
+  "answer": 1,
+  "explanation": "সঠিক উত্তর: Network Interface Card।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১৫-২য় ধাপ",
+  "years": [
+   "২০১৫-২য় ধাপ"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 169,
+  "subject": "bangla-literature",
+  "topic": "সাহিত্য",
+  "question": "'চাষাভুষার কাব্য' কার — কোনটি সঠিক?",
+  "options": [
+   "নূরজাহান",
+   "নির্মলেন্দু গুণ",
+   "মুখে মুখে প্রচলিত কাহিনি, গান, ছড়া",
+   "মুক্তিযুদ্ধ"
+  ],
+  "answer": 1,
+  "explanation": "সঠিক উত্তর: নির্মলেন্দু গুণ।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১৮-৪র্থ ধাপ/সেট ৭২৭৭",
+  "years": [
+   "২০১৮-৪র্থ ধাপ/সেট ৭২৭৭"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 170,
+  "subject": "bangla-grammar",
+  "topic": "ধ্বনি ও বর্ণ",
+  "question": "ওষ্ঠ্য ধ্বনি কোনগুলো?",
+  "options": [
+   "ঝঞ্ঝাট",
+   "করণে ষষ্ঠী",
+   "অনিবার্য",
+   "প, ফ, ব, ভ, ম"
+  ],
+  "answer": 3,
+  "explanation": "সঠিক উত্তর: প, ফ, ব, ভ, ম।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১৯-৩য় ধাপ সেট ৩",
+  "years": [
+   "২০১৯-৩য় ধাপ সেট ৩"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 171,
+  "subject": "international",
+  "topic": "আন্তর্জাতিক",
+  "question": "বাংলাদেশ জাতিসংঘের কততম সদস্য — কোনটি সঠিক?",
+  "options": [
+   "২৭২ তম",
+   "২০৪ তম",
+   "৬৮ তম",
+   "১৩৬তম"
+  ],
+  "answer": 3,
+  "explanation": "সঠিক উত্তর: ১৩৬তম।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১২-কর্ণফুলী, ২০১৩-বুড়িগঙ্গা, ২০১৯-৪র্থ ধাপ সেট ৩",
+  "years": [
+   "২০১২-কর্ণফুলী",
+   "২০১৩-বুড়িগঙ্গা",
+   "২০১৯-৪র্থ ধাপ সেট ৩"
+  ],
+  "repeat": 3
+ },
+ {
+  "id": 172,
+  "subject": "bangla-grammar",
+  "topic": "ব্যাকরণ বিবিধ",
+  "question": "একাদশে বৃহস্পতি অর্থ — কোনটি সঠিক?",
+  "options": [
+   "পররাত্র",
+   "সব্যসাচী",
+   "সৌভাগ্যের বিষয়",
+   "মাথার দিব্যি"
+  ],
+  "answer": 2,
+  "explanation": "সঠিক উত্তর: সৌভাগ্যের বিষয়।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১৩-যমুনা, ২০১৫-২য় ধাপ, ২০১৮-১ম ধাপ/সেট ৮১৬১",
+  "years": [
+   "২০১৩-যমুনা",
+   "২০১৫-২য় ধাপ",
+   "২০১৮-১ম ধাপ/সেট ৮১৬১"
+  ],
+  "repeat": 3
+ },
+ {
+  "id": 173,
+  "subject": "ict",
+  "topic": "ICT",
+  "question": "কম্পিউটার হার্ডওয়্যার অর্থ — কোনটি সঠিক?",
+  "options": [
+   "MS Windows",
+   "কম্পিউটার ও যান্ত্রিক সরঞ্জাম",
+   "বাইনারি",
+   "Carbon Copy"
+  ],
+  "answer": 1,
+  "explanation": "সঠিক উত্তর: কম্পিউটার ও যান্ত্রিক সরঞ্জাম।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১০-করতোয়া, ২০১২-করতোয়া",
+  "years": [
+   "২০১০-করতোয়া",
+   "২০১২-করতোয়া"
+  ],
+  "repeat": 2
+ },
+ {
+  "id": 174,
+  "subject": "ict",
+  "topic": "ICT",
+  "question": "কম্পিউটারের মেমোরির ধারণক্ষমতার একক — কোনটি সঠিক?",
+  "options": [
+   "ইউটিউব",
+   "MS Windows",
+   "বাইট",
+   "সফটওয়্যারের অন্তর্নিহিত ভুল"
+  ],
+  "answer": 2,
+  "explanation": "সঠিক উত্তর: বাইট।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১৯-১ম ধাপ",
+  "years": [
+   "২০১৯-১ম ধাপ"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 175,
+  "subject": "ict",
+  "topic": "ICT",
+  "question": "কম্পিউটারের মেকানিক্যাল ডিভাইস — কোনটি সঠিক?",
+  "options": [
+   "বাইনারি",
+   "সফটওয়্যারের অন্তর্নিহিত ভুল",
+   "বিজয়",
+   "হার্ডওয়্যার"
+  ],
+  "answer": 3,
+  "explanation": "সঠিক উত্তর: হার্ডওয়্যার।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১১-টগর",
+  "years": [
+   "২০১১-টগর"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 176,
+  "subject": "bangla-literature",
+  "topic": "সাহিত্য",
+  "question": "'মৃন্ময়ী' রবীন্দ্রনাথ ঠাকুরের কোন ছোটগল্পের নায়িকা?",
+  "options": [
+   "শেখ ফজলুল করিম",
+   "আল কামাল আবদুল ওহাব",
+   "রূপসী বাংলা",
+   "সমাপ্তি"
+  ],
+  "answer": 3,
+  "explanation": "সঠিক উত্তর: সমাপ্তি।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০২৪-২য় ধাপ",
+  "years": [
+   "২০২৪-২য় ধাপ"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 177,
+  "subject": "english",
+  "topic": "Narration",
+  "question": "Indirect: Wait until I come — কোনটি সঠিক?",
+  "options": [
+   "asked me to wait until he came",
+   "I felt his pulse",
+   "examine closely",
+   "The"
+  ],
+  "answer": 0,
+  "explanation": "সঠিক উত্তর: asked me to wait until he came।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১২-সুরমা",
+  "years": [
+   "২০১২-সুরমা"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 178,
+  "subject": "english",
+  "topic": "Synonym",
+  "question": "Sacred synonym — কোনটি সঠিক?",
+  "options": [
+   "Pamphlet",
+   "library",
+   "Divine",
+   "none of these"
+  ],
+  "answer": 2,
+  "explanation": "সঠিক উত্তর: Divine।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১১-গোলাপ, ২০১২-কর্ণফুলী, ২০১৩-ঝিলাম",
+  "years": [
+   "২০১১-গোলাপ",
+   "২০১২-কর্ণফুলী",
+   "২০১৩-ঝিলাম"
+  ],
+  "repeat": 3
+ },
+ {
+  "id": 179,
+  "subject": "english",
+  "topic": "Antonym",
+  "question": "Antonym of famous — কোনটি সঠিক?",
+  "options": [
+   "exhaust",
+   "obscure",
+   "attract",
+   "around"
+  ],
+  "answer": 1,
+  "explanation": "সঠিক উত্তর: obscure।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১৮-৪র্থ ধাপ/সেট ৭২৭৭, ২০১৯-৩য় ধাপ সেট ১",
+  "years": [
+   "২০১৮-৪র্থ ধাপ/সেট ৭২৭৭",
+   "২০১৯-৩য় ধাপ সেট ১"
+  ],
+  "repeat": 2
+ },
+ {
+  "id": 180,
+  "subject": "math",
+  "topic": "কাজ ও সময়",
+  "question": "ক ৫ দিনে খ ১০ দিনে কাজ করে, একত্রে ১ দিনে অংশ — কোনটি সঠিক?",
+  "options": [
+   "১.৫ /১০",
+   "৩/১০",
+   "৬ /১০",
+   "৪.৫ /১০"
+  ],
+  "answer": 1,
+  "explanation": "সঠিক উত্তর: ৩/১০।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১০-ইছামতী",
+  "years": [
+   "২০১০-ইছামতী"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 181,
+  "subject": "bangla-literature",
+  "topic": "সাহিত্য",
+  "question": "অয়োময় নাটকের রচয়িতা — কোনটি সঠিক?",
+  "options": [
+   "আকবর হোসেন",
+   "জহির রায়হান",
+   "নির্মলেন্দু গুণ",
+   "হুমায়ূন আহমেদ"
+  ],
+  "answer": 3,
+  "explanation": "সঠিক উত্তর: হুমায়ূন আহমেদ।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১১-টগর, ২০১২-সুরমা",
+  "years": [
+   "২০১১-টগর",
+   "২০১২-সুরমা"
+  ],
+  "repeat": 2
+ },
+ {
+  "id": 182,
+  "subject": "science",
+  "topic": "বিজ্ঞান",
+  "question": "সৌরজগতের বৃহত্তম গ্রহ — কোনটি সঠিক?",
+  "options": [
+   "ভিটামিন ডি",
+   "বৃহস্পতি",
+   "প্যাসকেল",
+   "ল্যাকটোমিটার"
+  ],
+  "answer": 1,
+  "explanation": "সঠিক উত্তর: বৃহস্পতি।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১০-হেমন্ত, ২০১০-তিস্তা, ২০১১-গোলাপ, ২০১১-শিউলি, ২০১৩-হোয়াংহো, ২০১৩-পদ্মা",
+  "years": [
+   "২০১০-হেমন্ত",
+   "২০১০-তিস্তা",
+   "২০১১-গোলাপ",
+   "২০১১-শিউলি",
+   "২০১৩-হোয়াংহো",
+   "২০১৩-পদ্মা"
+  ],
+  "repeat": 6
+ },
+ {
+  "id": 183,
+  "subject": "mental",
+  "topic": "যৌক্তিক যুক্তি",
+  "question": "ক খ-এর চেয়ে লম্বা, খ গ-এর চেয়ে লম্বা। সবচেয়ে খাটো কে?",
+  "options": [
+   "ক",
+   "খ",
+   "গ",
+   "বলা যায় না"
+  ],
+  "answer": 2,
+  "explanation": "ক > খ > গ, তাই গ সবচেয়ে খাটো।",
+  "source": "বিসিএস ধাঁচের অনুশীলনী প্রশ্ন",
+  "years": [],
+  "repeat": 1
+ },
+ {
+  "id": 184,
+  "subject": "geography",
+  "topic": "ভূগোল ও পরিবেশ",
+  "question": "বীরশ্রেষ্ঠ মুন্সী আবদুর রউফের সমাধিস্থল কোন জেলায়?",
+  "options": [
+   "কেন্দ্রে",
+   "রাঙামাটি",
+   "বায়ু প্রবাহের প্রভাব",
+   "ইকোলজি"
+  ],
+  "answer": 1,
+  "explanation": "সঠিক উত্তর: রাঙামাটি।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০২২-১ম ধাপ",
+  "years": [
+   "২০২২-১ম ধাপ"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 185,
+  "subject": "english",
+  "topic": "Number",
+  "question": "Which one is plural?",
+  "options": [
+   "capable",
+   "প্রাথমিক",
+   "valuable things",
+   "bureaux"
+  ],
+  "answer": 3,
+  "explanation": "সঠিক উত্তর: bureaux।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১৯-২য় ধাপ",
+  "years": [
+   "২০১৯-২য় ধাপ"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 186,
+  "subject": "bangla-literature",
+  "topic": "সাহিত্য",
+  "question": "ছায়া হরিণ কাব্যগ্রন্থের রচয়িতা — কোনটি সঠিক?",
+  "options": [
+   "আকবর হোসেন",
+   "আহসান হাবীব",
+   "দ্বিজেন্দ্রলাল রায়",
+   "সিকান্দার আবু জাফর"
+  ],
+  "answer": 1,
+  "explanation": "সঠিক উত্তর: আহসান হাবীব।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১১-গোলাপ, ২০১২-যমুনা",
+  "years": [
+   "২০১১-গোলাপ",
+   "২০১২-যমুনা"
+  ],
+  "repeat": 2
+ },
+ {
+  "id": 187,
+  "subject": "geography",
+  "topic": "ভূগোল ও পরিবেশ",
+  "question": "গভীরতম নদী — কোনটি সঠিক?",
+  "options": [
+   "মেঘনা",
+   "UNESCO",
+   "গাজীপুর",
+   "নাফ"
+  ],
+  "answer": 0,
+  "explanation": "সঠিক উত্তর: মেঘনা।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১০-বসন্ত, ২০১৩-বুড়িগঙ্গা",
+  "years": [
+   "২০১০-বসন্ত",
+   "২০১৩-বুড়িগঙ্গা"
+  ],
+  "repeat": 2
+ },
+ {
+  "id": 188,
+  "subject": "bangladesh",
+  "topic": "বাংলাদেশ",
+  "question": "সূর্য ও পৃথিবীর মধ্যে চাঁদ এলে হয় — কোনটি সঠিক?",
+  "options": [
+   "তাপ শোষণ করে না",
+   "Short Message Service",
+   "কামরুল হাসান",
+   "সূর্যগ্রহণ"
+  ],
+  "answer": 3,
+  "explanation": "সঠিক উত্তর: সূর্যগ্রহণ।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১৩-পদ্মা",
+  "years": [
+   "২০১৩-পদ্মা"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 189,
+  "subject": "international",
+  "topic": "আন্তর্জাতিক",
+  "question": "স্বাধীন বাংলাদেশের পতাকা প্রথম উত্তোলিত — কোনটি সঠিক?",
+  "options": [
+   "৪ মার্চ ১৯৭১",
+   "৩ মার্চ ১৯৭১",
+   "২ মার্চ ১৯৭১",
+   "১ মার্চ ১৯৭১"
+  ],
+  "answer": 2,
+  "explanation": "সঠিক উত্তর: ২ মার্চ ১৯৭১।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১১-জবা, ২০১৩-পদ্মা",
+  "years": [
+   "২০১১-জবা",
+   "২০১৩-পদ্মা"
+  ],
+  "repeat": 2
+ },
+ {
+  "id": 190,
+  "subject": "international",
+  "topic": "আন্তর্জাতিক",
+  "question": "কোন দেশ কত উন্নত তা বোঝা যায় কোনটি দিয়ে?",
+  "options": [
+   "ভ্যাটিকান সিটি",
+   "মাথাপিছু বিদ্যুৎশক্তির ব্যবহার",
+   "Nikolai Podgorny",
+   "আলবেনিয়া"
+  ],
+  "answer": 1,
+  "explanation": "সঠিক উত্তর: মাথাপিছু বিদ্যুৎশক্তির ব্যবহার।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০২২-২য় ধাপ",
+  "years": [
+   "২০২২-২য় ধাপ"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 191,
+  "subject": "bangla-grammar",
+  "topic": "সমার্থক শব্দ",
+  "question": "কিরণের সমার্থক নয় — কোনটি সঠিক?",
+  "options": [
+   "ছেদ চিহ্ন",
+   "রবি",
+   "কাজল",
+   "দম্পতি"
+  ],
+  "answer": 1,
+  "explanation": "সঠিক উত্তর: রবি।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১৩-যমুনা, ২০১৪-গামা",
+  "years": [
+   "২০১৩-যমুনা",
+   "২০১৪-গামা"
+  ],
+  "repeat": 2
+ },
+ {
+  "id": 192,
+  "subject": "bangla-grammar",
+  "topic": "বানান শুদ্ধি",
+  "question": "শুদ্ধ বানান কোনটি (রীতিনীতি)?",
+  "options": [
+   "সৎ+আশয়",
+   "বিস্মরণ",
+   "রীতিনীতি",
+   "জন্মভূমির আশ্রয়"
+  ],
+  "answer": 2,
+  "explanation": "সঠিক উত্তর: রীতিনীতি।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১৯-৪র্থ ধাপ সেট ২",
+  "years": [
+   "২০১৯-৪র্থ ধাপ সেট ২"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 193,
+  "subject": "english",
+  "topic": "Voice",
+  "question": "Passive: I have to do it — কোনটি সঠিক?",
+  "options": [
+   "It has to be done by me",
+   "Chairman proposed they should drop matter that day",
+   "Leaving nothing behind",
+   "The more he gets, the more he wants"
+  ],
+  "answer": 0,
+  "explanation": "সঠিক উত্তর: It has to be done by me।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১১-জবা, ২০১৫-১ম ধাপ, ২০১৮-১ম ধাপ/সেট ৮১৬১",
+  "years": [
+   "২০১১-জবা",
+   "২০১৫-১ম ধাপ",
+   "২০১৮-১ম ধাপ/সেট ৮১৬১"
+  ],
+  "repeat": 3
+ },
+ {
+  "id": 194,
+  "subject": "geography",
+  "topic": "ভূগোল ও পরিবেশ",
+  "question": "সুন্দরবনের পূর্বে কোন নদী — কোনটি সঠিক?",
+  "options": [
+   "কেন্দ্রে",
+   "বলেশ্বর",
+   "মিজোরাম",
+   "চাঁপাইনবাবগঞ্জ"
+  ],
+  "answer": 1,
+  "explanation": "সঠিক উত্তর: বলেশ্বর।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১৩-শীতলক্ষ্যা",
+  "years": [
+   "২০১৩-শীতলক্ষ্যা"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 195,
+  "subject": "bangla-literature",
+  "topic": "সাহিত্য",
+  "question": "লোকসাহিত্য কাকে বলে — কোনটি সঠিক?",
+  "options": [
+   "কায়কোবাদ",
+   "মুখে মুখে প্রচলিত কাহিনি, গান, ছড়া",
+   "কাজী নজরুল ইসলাম",
+   "জীবনানন্দ দাশ"
+  ],
+  "answer": 1,
+  "explanation": "সঠিক উত্তর: মুখে মুখে প্রচলিত কাহিনি, গান, ছড়া।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১৮-৪র্থ ধাপ/সেট ৭২৭৭, ২০১৮-১ম ধাপ/সেট ৮১৬১",
+  "years": [
+   "২০১৮-৪র্থ ধাপ/সেট ৭২৭৭",
+   "২০১৮-১ম ধাপ/সেট ৮১৬১"
+  ],
+  "repeat": 2
+ },
+ {
+  "id": 196,
+  "subject": "bangladesh",
+  "topic": "বাংলাদেশ",
+  "question": "পাতা পীত বর্ণ ধারণ করে কিসের অভাবে — কোনটি সঠিক?",
+  "options": [
+   "ভাসমান হাসপাতাল",
+   "চৌধুরী খালেকুজ্জামান",
+   "ফুজিয়ামা",
+   "নাইট্রোজেন"
+  ],
+  "answer": 3,
+  "explanation": "সঠিক উত্তর: নাইট্রোজেন।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১৩-হোয়াংহো, ২০১৩-সুরমা",
+  "years": [
+   "২০১৩-হোয়াংহো",
+   "২০১৩-সুরমা"
+  ],
+  "repeat": 2
+ },
+ {
+  "id": 197,
+  "subject": "english",
+  "topic": "Narration",
+  "question": "Indirect: I can do the work — কোনটি সঠিক?",
+  "options": [
+   "Achievement",
+   "intransitive",
+   "He said that he could do the work",
+   "offence"
+  ],
+  "answer": 2,
+  "explanation": "সঠিক উত্তর: He said that he could do the work।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১৮-২য় ধাপ/সেট ৯৫৭৩",
+  "years": [
+   "২০১৮-২য় ধাপ/সেট ৯৫৭৩"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 198,
+  "subject": "mental",
+  "topic": "সংখ্যা ধারা",
+  "question": "১, ৪, ৯, ১৬, ২৫, — পরবর্তী সংখ্যা কোনটি?",
+  "options": [
+   "৩০",
+   "৩৬",
+   "৪৯",
+   "৬৪"
+  ],
+  "answer": 1,
+  "explanation": "বর্গসংখ্যার ধারা: ৬²=৩৬।",
+  "source": "বিসিএস ধাঁচের অনুশীলনী প্রশ্ন",
+  "years": [],
+  "repeat": 1
+ },
+ {
+  "id": 199,
+  "subject": "bangladesh",
+  "topic": "বাংলাদেশ",
+  "question": "পানামা খাল যুক্ত করেছে — কোনটি সঠিক?",
+  "options": [
+   "বায়ুমণ্ডল",
+   "World Wide Web",
+   "প্যারিসে",
+   "আটলান্টিক ও প্রশান্ত মহাসাগর"
+  ],
+  "answer": 3,
+  "explanation": "সঠিক উত্তর: আটলান্টিক ও প্রশান্ত মহাসাগর।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১৩-যমুনা, ২০১৪-বিটা",
+  "years": [
+   "২০১৩-যমুনা",
+   "২০১৪-বিটা"
+  ],
+  "repeat": 2
+ },
+ {
+  "id": 200,
+  "subject": "bangladesh",
+  "topic": "বাংলাদেশ",
+  "question": "নিউ ডেভেলপমেন্ট ব্যাংকের সদর দপ্তর — কোনটি সঠিক?",
+  "options": [
+   "সাংহাই",
+   "ওয়াশিংটন ডিসি",
+   "ঢাকায়",
+   "সপ্তদশ শতাব্দীতে"
+  ],
+  "answer": 0,
+  "explanation": "সঠিক উত্তর: সাংহাই।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১৯-৩য় ধাপ সেট ১, ২০১৯-৩য় ধাপ সেট ২",
+  "years": [
+   "২০১৯-৩য় ধাপ সেট ১",
+   "২০১৯-৩য় ধাপ সেট ২"
+  ],
+  "repeat": 2
+ },
+ {
+  "id": 201,
+  "subject": "ict",
+  "topic": "ICT",
+  "question": "কম্পিউটারের হার্ডওয়্যারের অংশ — কোনটি সঠিক?",
+  "options": [
+   "১.৫ টি",
+   "৩টি",
+   "৬ টি",
+   "৪.৫ টি"
+  ],
+  "answer": 1,
+  "explanation": "সঠিক উত্তর: ৩টি।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১২-যমুনা",
+  "years": [
+   "২০১২-যমুনা"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 202,
+  "subject": "ethics",
+  "topic": "মূল্যবোধ",
+  "question": "সততা ও নিষ্ঠা কোন ধরনের মূল্যবোধ?",
+  "options": [
+   "রাজনৈতিক",
+   "নৈতিক",
+   "অর্থনৈতিক",
+   "সামাজিক প্রথা"
+  ],
+  "answer": 1,
+  "explanation": "সততা-নিষ্ঠা নৈতিক মূল্যবোধ।",
+  "source": "বিসিএস ধাঁচের অনুশীলনী প্রশ্ন",
+  "years": [],
+  "repeat": 1
+ },
+ {
+  "id": 203,
+  "subject": "science",
+  "topic": "বিজ্ঞান",
+  "question": "জ্বালামুখ দিয়ে নির্গত গলিত পদার্থ — কোনটি সঠিক?",
+  "options": [
+   "বিকিরণ পদ্ধতিতে",
+   "লাভা",
+   "সোডা ওয়াটার",
+   "বরফকে পানিতে পরিণত করা"
+  ],
+  "answer": 1,
+  "explanation": "সঠিক উত্তর: লাভা।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১৩-পদ্মা",
+  "years": [
+   "২০১৩-পদ্মা"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 204,
+  "subject": "geography",
+  "topic": "ভূগোল ও পরিবেশ",
+  "question": "প্রাকৃতিক মৎস্য প্রজনন কেন্দ্র নদী — কোনটি সঠিক?",
+  "options": [
+   "রায়মঙ্গল",
+   "অঙ্কোলজি",
+   "নারায়ণগঞ্জ",
+   "হালদা"
+  ],
+  "answer": 3,
+  "explanation": "সঠিক উত্তর: হালদা।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১৮-৪র্থ ধাপ/সেট ৭২৭৭",
+  "years": [
+   "২০১৮-৪র্থ ধাপ/সেট ৭২৭৭"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 205,
+  "subject": "bangladesh",
+  "topic": "বাংলাদেশ",
+  "question": "পরিচলন বৃষ্টি হয় — কোনটি সঠিক?",
+  "options": [
+   "হাকালুকি",
+   "নিরক্ষীয় অঞ্চলে",
+   "আজিজুল জলিল পাশা",
+   "মজনু শাহ"
+  ],
+  "answer": 1,
+  "explanation": "সঠিক উত্তর: নিরক্ষীয় অঞ্চলে।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১২-পদ্মা",
+  "years": [
+   "২০১২-পদ্মা"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 206,
+  "subject": "bangla-grammar",
+  "topic": "উপসর্গ",
+  "question": "বিদেশি উপসর্গ কোন শব্দে ব্যবহৃত?",
+  "options": [
+   "বর্ণনাতীত",
+   "শীতল",
+   "ভবিষ্যৎ",
+   "নিমরাজি"
+  ],
+  "answer": 3,
+  "explanation": "সঠিক উত্তর: নিমরাজি।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১৯-৪র্থ ধাপ সেট ১",
+  "years": [
+   "২০১৯-৪র্থ ধাপ সেট ১"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 207,
+  "subject": "mental",
+  "topic": "অভিন্নতা",
+  "question": "কোনটি অন্যগুলোর থেকে আলাদা?",
+  "options": [
+   "ঢাকা",
+   "চট্টগ্রাম",
+   "খুলনা",
+   "পদ্মা"
+  ],
+  "answer": 3,
+  "explanation": "বাকিগুলো শহর/বিভাগ, পদ্মা নদী।",
+  "source": "বিসিএস ধাঁচের অনুশীলনী প্রশ্ন",
+  "years": [],
+  "repeat": 1
+ },
+ {
+  "id": 208,
+  "subject": "english",
+  "topic": "Voice",
+  "question": "Active: Am I wanted by you — কোনটি সঠিক?",
+  "options": [
+   "Tea will be being taken by us",
+   "Suddenly",
+   "Do you want me?",
+   "Silence is golden"
+  ],
+  "answer": 2,
+  "explanation": "সঠিক উত্তর: Do you want me?।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১৩-মিসিসিপি, ২০১৩-শীতলক্ষ্যা",
+  "years": [
+   "২০১৩-মিসিসিপি",
+   "২০১৩-শীতলক্ষ্যা"
+  ],
+  "repeat": 2
+ },
+ {
+  "id": 209,
+  "subject": "english",
+  "topic": "Parts of Speech",
+  "question": "Noun of accept — কোনটি সঠিক?",
+  "options": [
+   "to keep calm",
+   "remittance",
+   "Acceptance",
+   "I was surprised at his behaviour"
+  ],
+  "answer": 2,
+  "explanation": "সঠিক উত্তর: Acceptance।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১০-কপোতাক্ষ, ২০১৩-রাইন, ২০১৩-সুরমা, ২০১৯-১ম ধাপ",
+  "years": [
+   "২০১০-কপোতাক্ষ",
+   "২০১৩-রাইন",
+   "২০১৩-সুরমা",
+   "২০১৯-১ম ধাপ"
+  ],
+  "repeat": 4
+ },
+ {
+  "id": 210,
+  "subject": "bangla-grammar",
+  "topic": "বিপরীত শব্দ",
+  "question": "অমৃত বিপরীত — কোনটি সঠিক?",
+  "options": [
+   "গরল",
+   "করণে সপ্তমী",
+   "মহাপ্রাণ ধ্বনি",
+   "√পঠ্ + অক (ণক)"
+  ],
+  "answer": 0,
+  "explanation": "সঠিক উত্তর: গরল।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১০-শরৎ, ২০১৩-মেঘনা",
+  "years": [
+   "২০১০-শরৎ",
+   "২০১৩-মেঘনা"
+  ],
+  "repeat": 2
+ },
+ {
+  "id": 211,
+  "subject": "bangla-grammar",
+  "topic": "বাক্য",
+  "question": "জটিল বাক্যের অন্তর্গত প্রত্যেক খণ্ড বাক্যের পর বসে- — কোনটি সঠিক?",
+  "options": [
+   "সংক্ষেপণ",
+   "প্রিয়ংবদা",
+   "অধিকরণে ৭মী",
+   "কমা"
+  ],
+  "answer": 3,
+  "explanation": "সঠিক উত্তর: কমা।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০২৪-৩য় ধাপ",
+  "years": [
+   "২০২৪-৩য় ধাপ"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 212,
+  "subject": "international",
+  "topic": "আন্তর্জাতিক",
+  "question": "মুক্তিযুদ্ধে বাংলাদেশকে ভাগ করা হয় — কোনটি সঠিক?",
+  "options": [
+   "১৬.৫ টি অঞ্চলে",
+   "৫.৫ টি অঞ্চলে",
+   "১১টি অঞ্চলে",
+   "২২ টি অঞ্চলে"
+  ],
+  "answer": 2,
+  "explanation": "সঠিক উত্তর: ১১টি অঞ্চলে।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১০-করতোয়া, ২০১১-গোলাপ",
+  "years": [
+   "২০১০-করতোয়া",
+   "২০১১-গোলাপ"
+  ],
+  "repeat": 2
+ },
+ {
+  "id": 213,
+  "subject": "bangladesh",
+  "topic": "বাংলাদেশ",
+  "question": "স্বাধীনতার ঘোষণাপত্র গৃহীত — কোনটি সঠিক?",
+  "options": [
+   "২০ এপ্রিল ১৯৭১",
+   "১০ এপ্রিল ১৯৭১",
+   "১৫ এপ্রিল ১৯৭১",
+   "৫ এপ্রিল ১৯৭১"
+  ],
+  "answer": 1,
+  "explanation": "সঠিক উত্তর: ১০ এপ্রিল ১৯৭১।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১৫-৪র্থ ধাপ",
+  "years": [
+   "২০১৫-৪র্থ ধাপ"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 214,
+  "subject": "geography",
+  "topic": "ভূগোল ও পরিবেশ",
+  "question": "আফ্রিকা মহাদেশে অবস্থিত নয় — কোনটি সঠিক?",
+  "options": [
+   "ব্রহ্মপুত্র নদ হতে",
+   "সিরিয়া",
+   "ম্যানগ্রোভ",
+   "প্রশান্ত মহাসাগর"
+  ],
+  "answer": 1,
+  "explanation": "সঠিক উত্তর: সিরিয়া।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১১-জবা",
+  "years": [
+   "২০১১-জবা"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 215,
+  "subject": "science",
+  "topic": "বিজ্ঞান",
+  "question": "সালোকসংশ্লেষণ সবচেয়ে বেশি — কোনটি সঠিক?",
+  "options": [
+   "পানি মিশে না ও পেট্রোল হালকা",
+   "ভূ-পৃষ্ঠে",
+   "লাল আলোতে",
+   "ডিটারজেন্ট"
+  ],
+  "answer": 2,
+  "explanation": "সঠিক উত্তর: লাল আলোতে।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১৩-সুরমা",
+  "years": [
+   "২০১৩-সুরমা"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 216,
+  "subject": "geography",
+  "topic": "ভূগোল ও পরিবেশ",
+  "question": "মংলা বন্দর কোন নদীর তীরে — কোনটি সঠিক?",
+  "options": [
+   "নাফ",
+   "গঙ্গা",
+   "পশুর",
+   "বুড়িগঙ্গা"
+  ],
+  "answer": 2,
+  "explanation": "সঠিক উত্তর: পশুর।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১২-পদ্মা",
+  "years": [
+   "২০১২-পদ্মা"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 217,
+  "subject": "mental",
+  "topic": "যৌক্তিক যুক্তি",
+  "question": "সব শিক্ষকই পাঠক। রহিম একজন শিক্ষক। সুতরাং—",
+  "options": [
+   "রহিম পাঠক নন",
+   "রহিম পাঠক",
+   "সব পাঠকই শিক্ষক",
+   "রহিম ছাত্র"
+  ],
+  "answer": 1,
+  "explanation": "সব শিক্ষক পাঠক হলে শিক্ষক রহিমও পাঠক।",
+  "source": "বিসিএস ধাঁচের অনুশীলনী প্রশ্ন",
+  "years": [],
+  "repeat": 1
+ },
+ {
+  "id": 218,
+  "subject": "geography",
+  "topic": "ভূগোল ও পরিবেশ",
+  "question": "দহগ্রাম ছিটমহল কোন জেলায় — কোনটি সঠিক?",
+  "options": [
+   "জিব্রাল্টার",
+   "হাড়িয়াভাঙ্গা",
+   "লালমনিরহাট",
+   "সেন্টমার্টিন"
+  ],
+  "answer": 2,
+  "explanation": "সঠিক উত্তর: লালমনিরহাট।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১০-করতোয়া, ২০১৩-শীতলক্ষ্যা, ২০১৮-২য় ধাপ/সেট ৯৫৭৩",
+  "years": [
+   "২০১০-করতোয়া",
+   "২০১৩-শীতলক্ষ্যা",
+   "২০১৮-২য় ধাপ/সেট ৯৫৭৩"
+  ],
+  "repeat": 3
+ },
+ {
+  "id": 219,
+  "subject": "international",
+  "topic": "আন্তর্জাতিক",
+  "question": "কোনটি স্ক্যান্ডিনেভিয়ান দেশ নয়?",
+  "options": [
+   "বব ডিলন",
+   "রিও ডি জেনিরোতে",
+   "শেখ মুজিবুর রহমান",
+   "ইতালি"
+  ],
+  "answer": 3,
+  "explanation": "সঠিক উত্তর: ইতালি।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১৯-৪র্থ ধাপ সেট ১",
+  "years": [
+   "২০১৯-৪র্থ ধাপ সেট ১"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 220,
+  "subject": "bangla-grammar",
+  "topic": "সন্ধি",
+  "question": "গবেষণা সন্ধি বিচ্ছেদ — কোনটি সঠিক?",
+  "options": [
+   "গো+এষণা",
+   "সম্পূর্ণ",
+   "সাকার",
+   "করদ"
+  ],
+  "answer": 0,
+  "explanation": "সঠিক উত্তর: গো+এষণা।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১২-যমুনা, ২০১৩-ঝিলাম, ২০১৫-১ম ধাপ",
+  "years": [
+   "২০১২-যমুনা",
+   "২০১৩-ঝিলাম",
+   "২০১৫-১ম ধাপ"
+  ],
+  "repeat": 3
+ },
+ {
+  "id": 221,
+  "subject": "bangla-literature",
+  "topic": "সাহিত্য",
+  "question": "ওরা কদম আলী নাটকের রচয়িতা — কোনটি সঠিক?",
+  "options": [
+   "দীনবন্ধু মিত্র",
+   "সিকান্দার আবু জাফর",
+   "মামুনুর রশীদ",
+   "প্রেমের সমাধি"
+  ],
+  "answer": 2,
+  "explanation": "সঠিক উত্তর: মামুনুর রশীদ।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১০-ইছামতী, ২০১১-শিউলি, ২০১২-পদ্মা",
+  "years": [
+   "২০১০-ইছামতী",
+   "২০১১-শিউলি",
+   "২০১২-পদ্মা"
+  ],
+  "repeat": 3
+ },
+ {
+  "id": 222,
+  "subject": "bangla-grammar",
+  "topic": "ধ্বনি ও বর্ণ",
+  "question": "বাংলা বর্ণমালায় মাত্রাহীন বর্ণের সংখ্যা কত?",
+  "options": [
+   "১০টি",
+   "৫ টি",
+   "১৫ টি",
+   "২০ টি"
+  ],
+  "answer": 0,
+  "explanation": "সঠিক উত্তর: ১০টি।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০২৪-৩য় ধাপ",
+  "years": [
+   "২০২৪-৩য় ধাপ"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 223,
+  "subject": "science",
+  "topic": "বিজ্ঞান",
+  "question": "একমাত্র পাহাড়ি দ্বীপ — কোনটি সঠিক?",
+  "options": [
+   "মহেশখালী",
+   "প্রস্বেদন",
+   "অষ্টম",
+   "কালো বস্তুর"
+  ],
+  "answer": 0,
+  "explanation": "সঠিক উত্তর: মহেশখালী।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১০-তিস্তা, ২০১৮-৪র্থ ধাপ/সেট ৭২৭৭",
+  "years": [
+   "২০১০-তিস্তা",
+   "২০১৮-৪র্থ ধাপ/সেট ৭২৭৭"
+  ],
+  "repeat": 2
+ },
+ {
+  "id": 224,
+  "subject": "bangla-literature",
+  "topic": "সাহিত্য",
+  "question": "'আসাদের শার্ট' কবিতার লেখক কে?",
+  "options": [
+   "চন্দ্রাবতী",
+   "শামসুর রাহমান",
+   "ড. মুহাম্মদ শহীদুল্লাহ",
+   "শেখ মুজিবুর রহমান"
+  ],
+  "answer": 1,
+  "explanation": "সঠিক উত্তর: শামসুর রাহমান।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০২৪-১ম ধাপ",
+  "years": [
+   "২০২৪-১ম ধাপ"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 225,
+  "subject": "international",
+  "topic": "আন্তর্জাতিক",
+  "question": "ইবনে বতুতা বাংলাদেশে আসেন — কোনটি সঠিক?",
+  "options": [
+   "চতুর্দশ শতকে",
+   "আলজেরিয়া",
+   "বাহামা",
+   "হেগ"
+  ],
+  "answer": 0,
+  "explanation": "সঠিক উত্তর: চতুর্দশ শতকে।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১২-কর্ণফুলী",
+  "years": [
+   "২০১২-কর্ণফুলী"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 226,
+  "subject": "math",
+  "topic": "পাটিগণিত/বীজগণিত",
+  "question": "x-{x-(x+1)} — কোনটি সঠিক?",
+  "options": [
+   "x+1",
+   "পূরক কোণ",
+   "পরস্পর সমান্তরাল",
+   "মধ্য রাশি"
+  ],
+  "answer": 0,
+  "explanation": "সঠিক উত্তর: x+1।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১৩-দজলা, ২০১৯-৪র্থ ধাপ সেট ১",
+  "years": [
+   "২০১৩-দজলা",
+   "২০১৯-৪র্থ ধাপ সেট ১"
+  ],
+  "repeat": 2
+ },
+ {
+  "id": 227,
+  "subject": "bangla-grammar",
+  "topic": "বানান শুদ্ধি",
+  "question": "শুদ্ধ বানান কোনটি (গৃহস্থ)?",
+  "options": [
+   "গৃহস্থ",
+   "ঋ, র",
+   "মানুষ",
+   "গোত্র"
+  ],
+  "answer": 0,
+  "explanation": "সঠিক উত্তর: গৃহস্থ।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১৯-৩য় ধাপ সেট ১",
+  "years": [
+   "২০১৯-৩য় ধাপ সেট ১"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 228,
+  "subject": "science",
+  "topic": "বিজ্ঞান",
+  "question": "বৈদ্যুতিক ক্ষমতার একক — কোনটি সঠিক?",
+  "options": [
+   "বেগুনি",
+   "ওয়াট",
+   "ট্যাকোমিটার",
+   "পিতল"
+  ],
+  "answer": 1,
+  "explanation": "সঠিক উত্তর: ওয়াট।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১০-বসন্ত, ২০১৩-করতোয়া, ২০১৩-রাইন",
+  "years": [
+   "২০১০-বসন্ত",
+   "২০১৩-করতোয়া",
+   "২০১৩-রাইন"
+  ],
+  "repeat": 3
+ },
+ {
+  "id": 229,
+  "subject": "math",
+  "topic": "কাজ ও সময়",
+  "question": "৬ স্ত্রীলোক বা ৮ বালক ১২ দিনে, ৩ স্ত্রীলোক ও ১২ বালক — কোনটি সঠিক?",
+  "options": [
+   "৬ দিনে",
+   "৯ দিনে",
+   "৩ দিনে",
+   "১২ দিনে"
+  ],
+  "answer": 0,
+  "explanation": "সঠিক উত্তর: ৬ দিনে।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১০-করতোয়া",
+  "years": [
+   "২০১০-করতোয়া"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 230,
+  "subject": "science",
+  "topic": "বিজ্ঞান",
+  "question": "পাহাড়পুর বৌদ্ধ বিহারের নির্মাতা — কোনটি সঠিক?",
+  "options": [
+   "শব্দ ও তাপশক্তি",
+   "ডিএনএ",
+   "ধর্মপাল",
+   "ডিপথেরিয়া"
+  ],
+  "answer": 2,
+  "explanation": "সঠিক উত্তর: ধর্মপাল।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১৩-যমুনা",
+  "years": [
+   "২০১৩-যমুনা"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 231,
+  "subject": "international",
+  "topic": "আন্তর্জাতিক",
+  "question": "২০১০ ফুটবল বিশ্বকাপ বিজয়ী — কোনটি সঠিক?",
+  "options": [
+   "হেগ",
+   "স্পেন",
+   "সৌদি আরব",
+   "শেখ মুজিবুর রহমান"
+  ],
+  "answer": 1,
+  "explanation": "সঠিক উত্তর: স্পেন।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১১-জবা",
+  "years": [
+   "২০১১-জবা"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 232,
+  "subject": "bangla-literature",
+  "topic": "সাহিত্য",
+  "question": "শামসুর রাহমানের কাব্যগ্রন্থ — কোনটি সঠিক?",
+  "options": [
+   "চিলেকোঠার সেপাই",
+   "বাংলাদেশ স্বপ্ন দ্যাখে",
+   "হুমায়ূন আহমেদ",
+   "আবু ইসহাক"
+  ],
+  "answer": 1,
+  "explanation": "সঠিক উত্তর: বাংলাদেশ স্বপ্ন দ্যাখে।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১০-করতোয়া",
+  "years": [
+   "২০১০-করতোয়া"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 233,
+  "subject": "bangla-literature",
+  "topic": "সাহিত্য",
+  "question": "কবর নাটকের রচয়িতা — কোনটি সঠিক?",
+  "options": [
+   "চণ্ডীদাস",
+   "মাত্রাবৃত্ত",
+   "সৈয়দ শামসুল হক",
+   "মুনীর চৌধুরী"
+  ],
+  "answer": 3,
+  "explanation": "সঠিক উত্তর: মুনীর চৌধুরী।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১১-শাপলা",
+  "years": [
+   "২০১১-শাপলা"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 234,
+  "subject": "mental",
+  "topic": "কোডিং",
+  "question": "CAT = 3120 হলে (C=3, A=1, T=20), DOG = ?",
+  "options": [
+   "4157",
+   "4715",
+   "41507",
+   "7514"
+  ],
+  "answer": 0,
+  "explanation": "D=4, O=15, G=7 → 4157।",
+  "source": "বিসিএস ধাঁচের অনুশীলনী প্রশ্ন",
+  "years": [],
+  "repeat": 1
+ },
+ {
+  "id": 235,
+  "subject": "english",
+  "topic": "Spelling",
+  "question": "শুদ্ধ বানান কোনটি (occasion)?",
+  "options": [
+   "Personal gains",
+   "He said, “Good morning, Mr. Rahman.”",
+   "What he has said is right",
+   "occasion"
+  ],
+  "answer": 3,
+  "explanation": "সঠিক উত্তর: occasion।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১৯-৪র্থ ধাপ সেট ৩",
+  "years": [
+   "২০১৯-৪র্থ ধাপ সেট ৩"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 236,
+  "subject": "bangla-literature",
+  "topic": "সাহিত্য",
+  "question": "সৈয়দ শামসুল হকের নাটক কোনটি?",
+  "options": [
+   "চিলেকোঠার সেপাই",
+   "পায়ের আওয়াজ পাওয়া যায়",
+   "রূপসী বাংলা",
+   "নক্সী কাঁথার মাঠ"
+  ],
+  "answer": 1,
+  "explanation": "সঠিক উত্তর: পায়ের আওয়াজ পাওয়া যায়।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১৯-৪র্থ ধাপ সেট ১",
+  "years": [
+   "২০১৯-৪র্থ ধাপ সেট ১"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 237,
+  "subject": "bangladesh",
+  "topic": "বাংলাদেশ",
+  "question": "বস্তুর ওজন সবচেয়ে বেশি — কোনটি সঠিক?",
+  "options": [
+   "ক্যাপ্টেন",
+   "মেরু অঞ্চলে",
+   "ভিটামিন এ",
+   "বিজয়পুরে"
+  ],
+  "answer": 1,
+  "explanation": "সঠিক উত্তর: মেরু অঞ্চলে।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১০-কপোতাক্ষ, ২০১৪-আলফা, ২০১৪-গামা",
+  "years": [
+   "২০১০-কপোতাক্ষ",
+   "২০১৪-আলফা",
+   "২০১৪-গামা"
+  ],
+  "repeat": 3
+ },
+ {
+  "id": 238,
+  "subject": "bangladesh",
+  "topic": "বাংলাদেশ",
+  "question": "অতিবেগুনি রশ্মি শোষণ করে — কোনটি সঠিক?",
+  "options": [
+   "মাইম্যান, ১৯৬০",
+   "শামসুদ্দীন ইলিয়াস শাহ",
+   "ওজোন",
+   "ম্যাগনেসিয়াম ও নাইট্রোজেন"
+  ],
+  "answer": 2,
+  "explanation": "সঠিক উত্তর: ওজোন।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১০-বসন্ত, ২০১২-কর্ণফুলী, ২০১৩-ঝিলাম",
+  "years": [
+   "২০১০-বসন্ত",
+   "২০১২-কর্ণফুলী",
+   "২০১৩-ঝিলাম"
+  ],
+  "repeat": 3
+ },
+ {
+  "id": 239,
+  "subject": "math",
+  "topic": "শতকরা",
+  "question": "১৫.৬ এর ৮% — কোনটি সঠিক?",
+  "options": [
+   "১.৮৭২",
+   "০.৬২৪",
+   "২.৪৯৬",
+   "১.২৪৮"
+  ],
+  "answer": 3,
+  "explanation": "সঠিক উত্তর: ১.২৪৮।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১৩-বুড়িগঙ্গা",
+  "years": [
+   "২০১৩-বুড়িগঙ্গা"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 240,
+  "subject": "international",
+  "topic": "আন্তর্জাতিক",
+  "question": "SDG অর্জনে কত বছর নির্ধারণ করা হয়েছে?",
+  "options": [
+   "৭.৫ বছর",
+   "২২.৫ বছর",
+   "১৫ বছর",
+   "৩০ বছর"
+  ],
+  "answer": 2,
+  "explanation": "সঠিক উত্তর: ১৫ বছর।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১৯-৩য় ধাপ সেট ১, ২০১৯-৩য় ধাপ সেট ২",
+  "years": [
+   "২০১৯-৩য় ধাপ সেট ১",
+   "২০১৯-৩য় ধাপ সেট ২"
+  ],
+  "repeat": 2
+ },
+ {
+  "id": 241,
+  "subject": "mental",
+  "topic": "ঘড়ি",
+  "question": "ঘড়িতে ৩টা বাজলে ঘণ্টা ও মিনিটের কাঁটার মধ্যবর্তী কোণ কত?",
+  "options": [
+   "৬০°",
+   "৯০°",
+   "১২০°",
+   "১৮০°"
+  ],
+  "answer": 1,
+  "explanation": "৩টায় কাঁটা দুটি সমকোণে থাকে: ৯০°।",
+  "source": "বিসিএস ধাঁচের অনুশীলনী প্রশ্ন",
+  "years": [],
+  "repeat": 1
+ },
+ {
+  "id": 242,
+  "subject": "mental",
+  "topic": "বয়স",
+  "question": "পিতার বয়স পুত্রের বয়সের ৪ গুণ। পুত্রের বয়স ১০ বছর হলে পিতার বয়স কত?",
+  "options": [
+   "৩০ বছর",
+   "৩৫ বছর",
+   "৪০ বছর",
+   "৪৫ বছর"
+  ],
+  "answer": 2,
+  "explanation": "১০×৪=৪০ বছর।",
+  "source": "বিসিএস ধাঁচের অনুশীলনী প্রশ্ন",
+  "years": [],
+  "repeat": 1
+ },
+ {
+  "id": 243,
+  "subject": "geography",
+  "topic": "ভূগোল ও পরিবেশ",
+  "question": "তুলা চাষের উপযোগী জেলা — কোনটি সঠিক?",
+  "options": [
+   "জাপান ও ফিলিপাইন",
+   "যশোর",
+   "নারায়ণগঞ্জ",
+   "যশোরে"
+  ],
+  "answer": 1,
+  "explanation": "সঠিক উত্তর: যশোর।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১১-গোলাপ, ২০১৩-মেঘনা",
+  "years": [
+   "২০১১-গোলাপ",
+   "২০১৩-মেঘনা"
+  ],
+  "repeat": 2
+ },
+ {
+  "id": 244,
+  "subject": "bangladesh",
+  "topic": "বাংলাদেশ",
+  "question": "জাতীয় পতাকার ডিজাইনার — কোনটি সঠিক?",
+  "options": [
+   "মেহেরপুরে",
+   "HDL",
+   "সিলেট",
+   "কামরুল হাসান"
+  ],
+  "answer": 3,
+  "explanation": "সঠিক উত্তর: কামরুল হাসান।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১০-শরৎ, ২০১১-শিউলি",
+  "years": [
+   "২০১০-শরৎ",
+   "২০১১-শিউলি"
+  ],
+  "repeat": 2
+ },
+ {
+  "id": 245,
+  "subject": "bangladesh",
+  "topic": "বাংলাদেশ",
+  "question": "কাপ্তাই থেকে প্লাবিত উপত্যকা — কোনটি সঠিক?",
+  "options": [
+   "সনোরা লাইন",
+   "রক্ত সোপান",
+   "ভেঙ্গী ভ্যালী",
+   "ইউরিয়া"
+  ],
+  "answer": 2,
+  "explanation": "সঠিক উত্তর: ভেঙ্গী ভ্যালী।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১১-হাসনাহেনা",
+  "years": [
+   "২০১১-হাসনাহেনা"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 246,
+  "subject": "english",
+  "topic": "Narration",
+  "question": "Indirect: Alas I am ruined — কোনটি সঠিক?",
+  "options": [
+   "foolish",
+   "In details",
+   "could solve",
+   "exclaimed with sorrow he was ruined"
+  ],
+  "answer": 3,
+  "explanation": "সঠিক উত্তর: exclaimed with sorrow he was ruined।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১০-হেমন্ত",
+  "years": [
+   "২০১০-হেমন্ত"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 247,
+  "subject": "bangla-literature",
+  "topic": "সাহিত্য",
+  "question": "রক্তকরবী নাটকের রচয়িতা — কোনটি সঠিক?",
+  "options": [
+   "রবীন্দ্রনাথ ঠাকুর",
+   "দায়িত্ববোধ",
+   "সৈয়দ মুজতবা আলী",
+   "শেখ ওয়াহিদ"
+  ],
+  "answer": 0,
+  "explanation": "সঠিক উত্তর: রবীন্দ্রনাথ ঠাকুর।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১০-শরৎ",
+  "years": [
+   "২০১০-শরৎ"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 248,
+  "subject": "math",
+  "topic": "বীজগণিত",
+  "question": "m²+8m+15 উৎপাদক — কোনটি সঠিক?",
+  "options": [
+   "(2x+3y)(x-2y)",
+   "(m+5)(m+3)",
+   "পূরক কোণ",
+   "অর্ধেক"
+  ],
+  "answer": 1,
+  "explanation": "সঠিক উত্তর: (m+5)(m+3)।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১২-মেঘনা, ২০১৩-ভলগা",
+  "years": [
+   "২০১২-মেঘনা",
+   "২০১৩-ভলগা"
+  ],
+  "repeat": 2
+ },
+ {
+  "id": 249,
+  "subject": "bangla-literature",
+  "topic": "সাহিত্য",
+  "question": "জসীমউদ্‌দীনের নাটক — কোনটি সঠিক?",
+  "options": [
+   "বেদের মেয়ে",
+   "বন্দী শিবির থেকে",
+   "শামসুর রাহমান",
+   "মীর মশাররফ হোসেন"
+  ],
+  "answer": 0,
+  "explanation": "সঠিক উত্তর: বেদের মেয়ে।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১৪-বিটা, ২০১৪-ডেল্টা",
+  "years": [
+   "২০১৪-বিটা",
+   "২০১৪-ডেল্টা"
+  ],
+  "repeat": 2
+ },
+ {
+  "id": 250,
+  "subject": "science",
+  "topic": "বিজ্ঞান",
+  "question": "কাজের একক — কোনটি সঠিক?",
+  "options": [
+   "বেলে মাটির",
+   "কঠিন পদার্থে",
+   "জুল",
+   "ফিউশন পদ্ধতিতে"
+  ],
+  "answer": 2,
+  "explanation": "সঠিক উত্তর: জুল।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১০-ইছামতী, ২০১৩-যমুনা, ২০১৪-গামা",
+  "years": [
+   "২০১০-ইছামতী",
+   "২০১৩-যমুনা",
+   "২০১৪-গামা"
+  ],
+  "repeat": 3
+ },
+ {
+  "id": 251,
+  "subject": "bangla-grammar",
+  "topic": "প্রত্যয়",
+  "question": "‘গৌরব’ শব্দের প্রকৃতি-প্রত্যয়?",
+  "options": [
+   "সলিল",
+   "গুরু + ষ্ণ",
+   "উপমেয়",
+   "ক্ষুধ্+পিপাসা"
+  ],
+  "answer": 1,
+  "explanation": "সঠিক উত্তর: গুরু + ষ্ণ।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০২২-১ম ধাপ",
+  "years": [
+   "২০২২-১ম ধাপ"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 252,
+  "subject": "math",
+  "topic": "শতকরা",
+  "question": "শতকরা ১ টাকা সুদে ১ টাকার সুদ ১ টাকা কত বছরে — কোনটি সঠিক?",
+  "options": [
+   "১৫০ বছর",
+   "২০০ বছর",
+   "১০০ বছর",
+   "৫০ বছর"
+  ],
+  "answer": 2,
+  "explanation": "সঠিক উত্তর: ১০০ বছর।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১৮-৪র্থ ধাপ/সেট ৭২৭৭",
+  "years": [
+   "২০১৮-৪র্থ ধাপ/সেট ৭২৭৭"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 253,
+  "subject": "ict",
+  "topic": "ICT",
+  "question": "WWW ব্যবহারে যা লাগে — কোনটি সঠিক?",
+  "options": [
+   "প্রোগ্রাম",
+   "বিজয়",
+   "internet connection, ISP ও browser",
+   "ইউটিউব"
+  ],
+  "answer": 2,
+  "explanation": "সঠিক উত্তর: internet connection, ISP ও browser।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১৬-মুক্তিযোদ্ধা কোটা, ২০১৮-৩য় ধাপ/সেট ৭১৪২",
+  "years": [
+   "২০১৬-মুক্তিযোদ্ধা কোটা",
+   "২০১৮-৩য় ধাপ/সেট ৭১৪২"
+  ],
+  "repeat": 2
+ },
+ {
+  "id": 254,
+  "subject": "bangla-literature",
+  "topic": "সাহিত্য",
+  "question": "দোলনচাঁপা কাব্যগ্রন্থের রচয়িতা — কোনটি সঠিক?",
+  "options": [
+   "জীবনানন্দ দাশ",
+   "কাজী নজরুল ইসলাম",
+   "নারায়ণ গঙ্গোপাধ্যায়",
+   "হুমায়ূন আহমেদ"
+  ],
+  "answer": 1,
+  "explanation": "সঠিক উত্তর: কাজী নজরুল ইসলাম।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১০-কপোতাক্ষ, ২০১০-শরৎ",
+  "years": [
+   "২০১০-কপোতাক্ষ",
+   "২০১০-শরৎ"
+  ],
+  "repeat": 2
+ },
+ {
+  "id": 255,
+  "subject": "ict",
+  "topic": "ICT",
+  "question": "ইন্টারনেট চালু হয় — কোনটি সঠিক?",
+  "options": [
+   "৩৯৩৮ সালে",
+   "১৯৬৯ সালে",
+   "৯৮৪.৫ সালে",
+   "২৯৫৩.৫ সালে"
+  ],
+  "answer": 1,
+  "explanation": "সঠিক উত্তর: ১৯৬৯ সালে।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১৪-বিটা",
+  "years": [
+   "২০১৪-বিটা"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 256,
+  "subject": "mental",
+  "topic": "সংখ্যা ধারা",
+  "question": "৩, ৯, ২৭, ৮১, — পরবর্তী সংখ্যা কোনটি?",
+  "options": [
+   "১০৮",
+   "১৬২",
+   "২৪৩",
+   "৩২৪"
+  ],
+  "answer": 2,
+  "explanation": "প্রতিবার ৩ গুণ: ৮১×৩=২৪৩।",
+  "source": "বিসিএস ধাঁচের অনুশীলনী প্রশ্ন",
+  "years": [],
+  "repeat": 1
+ },
+ {
+  "id": 257,
+  "subject": "science",
+  "topic": "বিজ্ঞান",
+  "question": "আন্তর্জাতিক আণবিক শক্তি সংস্থার সদর দপ্তর — কোনটি সঠিক?",
+  "options": [
+   "মহেশখালী",
+   "অ্যালুমিনিয়াম",
+   "কমে যাবে",
+   "ভিয়েনা"
+  ],
+  "answer": 3,
+  "explanation": "সঠিক উত্তর: ভিয়েনা।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১৩-পদ্মা",
+  "years": [
+   "২০১৩-পদ্মা"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 258,
+  "subject": "math",
+  "topic": "কাজ ও সময়",
+  "question": "অপু, দীপু, নিপু কাজটি ৬, ১০, ১৫ দিনে করলে একত্রে কত দিনে?",
+  "options": [
+   "৬ দিন",
+   "৩ দিন",
+   "৪.৫ দিন",
+   "১.৫ দিন"
+  ],
+  "answer": 1,
+  "explanation": "সঠিক উত্তর: ৩ দিন।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১৯-৪র্থ ধাপ সেট ৩",
+  "years": [
+   "২০১৯-৪র্থ ধাপ সেট ৩"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 259,
+  "subject": "bangla-literature",
+  "topic": "সাহিত্য",
+  "question": "নীল লোহিত কার ছদ্মনাম — কোনটি সঠিক?",
+  "options": [
+   "নীহাররঞ্জন রায়",
+   "নেপালের রাজদরবারের গ্রন্থাগার",
+   "সুনীল গঙ্গোপাধ্যায়",
+   "শাহাদাৎ হোসেন"
+  ],
+  "answer": 2,
+  "explanation": "সঠিক উত্তর: সুনীল গঙ্গোপাধ্যায়।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১৩-মিসিসিপি, ২০১৮-১ম ধাপ/সেট ৮১৬১",
+  "years": [
+   "২০১৩-মিসিসিপি",
+   "২০১৮-১ম ধাপ/সেট ৮১৬১"
+  ],
+  "repeat": 2
+ },
+ {
+  "id": 260,
+  "subject": "geography",
+  "topic": "ভূগোল ও পরিবেশ",
+  "question": "দ্রাঘিমাংশের পার্থক্য ১ ডিগ্রি হলে সময়ের পার্থক্য — কোনটি সঠিক?",
+  "options": [
+   "৪ মিনিট",
+   "৮ মিনিট",
+   "২ মিনিট",
+   "৬ মিনিট"
+  ],
+  "answer": 0,
+  "explanation": "সঠিক উত্তর: ৪ মিনিট।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১০-বসন্ত, ২০১০-তিতাস",
+  "years": [
+   "২০১০-বসন্ত",
+   "২০১০-তিতাস"
+  ],
+  "repeat": 2
+ },
+ {
+  "id": 261,
+  "subject": "ethics",
+  "topic": "সুশাসন",
+  "question": "তথ্য অধিকার আইন বাংলাদেশে প্রণীত হয় কত সালে?",
+  "options": [
+   "২০০৬",
+   "২০০৯",
+   "২০১২",
+   "২০১৫"
+  ],
+  "answer": 1,
+  "explanation": "তথ্য অধিকার আইন, ২০০৯।",
+  "source": "বিসিএস ধাঁচের অনুশীলনী প্রশ্ন",
+  "years": [],
+  "repeat": 1
+ },
+ {
+  "id": 262,
+  "subject": "international",
+  "topic": "আন্তর্জাতিক",
+  "question": "পলাশীর যুদ্ধ — কোনটি সঠিক?",
+  "options": [
+   "৩৫১৪ সালে",
+   "৮৭৮.৫ সালে",
+   "১৭৫৭ সালে",
+   "২৬৩৫.৫ সালে"
+  ],
+  "answer": 2,
+  "explanation": "সঠিক উত্তর: ১৭৫৭ সালে।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১০-হেমন্ত, ২০১২-পদ্মা",
+  "years": [
+   "২০১০-হেমন্ত",
+   "২০১২-পদ্মা"
+  ],
+  "repeat": 2
+ },
+ {
+  "id": 263,
+  "subject": "ict",
+  "topic": "ICT",
+  "question": "কম্পিউটার বাগ — কোনটি সঠিক?",
+  "options": [
+   "মনিটর",
+   "হার্ডওয়্যার ও সফটওয়্যার",
+   "টেলিমেডিসিন",
+   "সফটওয়্যারের অন্তর্নিহিত ভুল"
+  ],
+  "answer": 3,
+  "explanation": "সঠিক উত্তর: সফটওয়্যারের অন্তর্নিহিত ভুল।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১২-মেঘনা",
+  "years": [
+   "২০১২-মেঘনা"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 264,
+  "subject": "english",
+  "topic": "Grammar/Vocabulary",
+  "question": "Came off with flying colours অনুবাদ — কোনটি সঠিক?",
+  "options": [
+   "Falsify",
+   "গৌরবময় সাফল্য অর্জন করেন",
+   "Large",
+   "trial"
+  ],
+  "answer": 1,
+  "explanation": "সঠিক উত্তর: গৌরবময় সাফল্য অর্জন করেন।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১৫-২য় ধাপ, ২০১৫-৩য় ধাপ",
+  "years": [
+   "২০১৫-২য় ধাপ",
+   "২০১৫-৩য় ধাপ"
+  ],
+  "repeat": 2
+ },
+ {
+  "id": 265,
+  "subject": "ict",
+  "topic": "ICT",
+  "question": "ই-মেইলে CC অর্থ — কোনটি সঠিক?",
+  "options": [
+   "টেলিমেডিসিন",
+   "লেখা ও ছবি দেখানো",
+   "Carbon Copy",
+   "হিসাবকারী যন্ত্র"
+  ],
+  "answer": 2,
+  "explanation": "সঠিক উত্তর: Carbon Copy।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১৫-৪র্থ ধাপ",
+  "years": [
+   "২০১৫-৪র্থ ধাপ"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 266,
+  "subject": "bangla-grammar",
+  "topic": "শব্দ",
+  "question": "কোন শব্দটির বানান সঠিক?",
+  "options": [
+   "দূষণীয়",
+   "শাশুড়ি",
+   "নিরীহ",
+   "তৎপুরুষ"
+  ],
+  "answer": 0,
+  "explanation": "সঠিক উত্তর: দূষণীয়।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০২২-৩য় ধাপ",
+  "years": [
+   "২০২২-৩য় ধাপ"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 267,
+  "subject": "english",
+  "topic": "Number",
+  "question": "Plural of ‘Tooth’?",
+  "options": [
+   "Acceptance",
+   "worldly",
+   "Teeth",
+   "He is a lecturer in English"
+  ],
+  "answer": 2,
+  "explanation": "সঠিক উত্তর: Teeth।",
+  "source": "প্রাথমিক সহকারী শিক্ষক (কমন প্রশ্ন)",
+  "years": [],
+  "repeat": 1
+ },
+ {
+  "id": 268,
+  "subject": "international",
+  "topic": "আন্তর্জাতিক",
+  "question": "বাংলাদেশ রাইস রিসার্চ ইনস্টিটিউট সদর দপ্তর — কোনটি সঠিক?",
+  "options": [
+   "বাহামা",
+   "রাঙামাটি",
+   "জেদ্দা",
+   "গাজীপুর"
+  ],
+  "answer": 3,
+  "explanation": "সঠিক উত্তর: গাজীপুর।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১২-মেঘনা",
+  "years": [
+   "২০১২-মেঘনা"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 269,
+  "subject": "geography",
+  "topic": "ভূগোল ও পরিবেশ",
+  "question": "মহাস্থানগড় কোন নদীর তীরে — কোনটি সঠিক?",
+  "options": [
+   "গাজীপুর",
+   "জিব্রাল্টার প্রণালী",
+   "ভারত মহাসাগরে",
+   "করতোয়া"
+  ],
+  "answer": 3,
+  "explanation": "সঠিক উত্তর: করতোয়া।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১০-করতোয়া, ২০১০-তিতাস, ২০১১-গোলাপ, ২০১২-যমুনা, ২০১৩-করতোয়া",
+  "years": [
+   "২০১০-করতোয়া",
+   "২০১০-তিতাস",
+   "২০১১-গোলাপ",
+   "২০১২-যমুনা",
+   "২০১৩-করতোয়া"
+  ],
+  "repeat": 5
+ },
+ {
+  "id": 270,
+  "subject": "ict",
+  "topic": "ICT",
+  "question": "কম্পিউটার একটি — কোনটি সঠিক?",
+  "options": [
+   "ENIAC",
+   "ROM",
+   "হিসাবকারী যন্ত্র",
+   "ইউটিউব"
+  ],
+  "answer": 2,
+  "explanation": "সঠিক উত্তর: হিসাবকারী যন্ত্র।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১১-শিউলি, ২০১৩-মেঘনা",
+  "years": [
+   "২০১১-শিউলি",
+   "২০১৩-মেঘনা"
+  ],
+  "repeat": 2
+ },
+ {
+  "id": 271,
+  "subject": "math",
+  "topic": "বীজগণিত",
+  "question": "2x²+x-15 উৎপাদক — কোনটি সঠিক?",
+  "options": [
+   "(x+3)(2x-5)",
+   "সমকোণে সমদ্বিখণ্ডিত করে",
+   "প্রচুরক নেই",
+   "রম্বস"
+  ],
+  "answer": 0,
+  "explanation": "সঠিক উত্তর: (x+3)(2x-5)।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১২-পদ্মা, ২০১৩-মিসিসিপি",
+  "years": [
+   "২০১২-পদ্মা",
+   "২০১৩-মিসিসিপি"
+  ],
+  "repeat": 2
+ },
+ {
+  "id": 272,
+  "subject": "geography",
+  "topic": "ভূগোল ও পরিবেশ",
+  "question": "তালিবাবাদ কোন জেলায় — কোনটি সঠিক?",
+  "options": [
+   "গাজীপুর",
+   "প্রশান্ত",
+   "দিনাজপুর",
+   "ডোভার প্রণালি"
+  ],
+  "answer": 0,
+  "explanation": "সঠিক উত্তর: গাজীপুর।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১৩-হোয়াংহো",
+  "years": [
+   "২০১৩-হোয়াংহো"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 273,
+  "subject": "english",
+  "topic": "Spelling",
+  "question": "শুদ্ধ বানান কোনটি (remittance)?",
+  "options": [
+   "very fat",
+   "remittance",
+   "successor : predecessor",
+   "offence"
+  ],
+  "answer": 1,
+  "explanation": "সঠিক উত্তর: remittance।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১৯-৪র্থ ধাপ সেট ২",
+  "years": [
+   "২০১৯-৪র্থ ধাপ সেট ২"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 274,
+  "subject": "english",
+  "topic": "Narration",
+  "question": "Indirect: I don't believe you — কোনটি সঠিক?",
+  "options": [
+   "lexicographer",
+   "he did not believe me",
+   "exciting",
+   "someday"
+  ],
+  "answer": 1,
+  "explanation": "সঠিক উত্তর: he did not believe me।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১০-তিতাস",
+  "years": [
+   "২০১০-তিতাস"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 275,
+  "subject": "bangla-literature",
+  "topic": "সাহিত্য",
+  "question": "‘দেশে বিদেশে’-র লেখক — কোনটি সঠিক?",
+  "options": [
+   "সাতনরী হার",
+   "রামায়ণ",
+   "সৈয়দ মুজতবা আলী",
+   "আলালের ঘরের দুলাল"
+  ],
+  "answer": 2,
+  "explanation": "সঠিক উত্তর: সৈয়দ মুজতবা আলী।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১৯-১ম ধাপ",
+  "years": [
+   "২০১৯-১ম ধাপ"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 276,
+  "subject": "bangladesh",
+  "topic": "বাংলাদেশ",
+  "question": "নাটোরের দিঘাপাতিয়ার জমিদার বাড়ি এখন কী নামে পরিচিত?",
+  "options": [
+   "উত্তরা গণভবন",
+   "বায়ুমণ্ডল",
+   "Central Processing Unit",
+   "ফরায়েজী আন্দোলন"
+  ],
+  "answer": 0,
+  "explanation": "সঠিক উত্তর: উত্তরা গণভবন।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০২২-২য় ধাপ",
+  "years": [
+   "২০২২-২য় ধাপ"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 277,
+  "subject": "math",
+  "topic": "অনুপাত",
+  "question": "অনুপাত ৮:১৫, পূর্বরাশি ৪০, উত্তররাশি — কোনটি সঠিক?",
+  "options": [
+   "১৫০",
+   "৩৭.৫",
+   "৭৫",
+   "১১২.৫"
+  ],
+  "answer": 2,
+  "explanation": "সঠিক উত্তর: ৭৫।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১০-বসন্ত, ২০১০-কপোতাক্ষ, ২০১০-শরৎ",
+  "years": [
+   "২০১০-বসন্ত",
+   "২০১০-কপোতাক্ষ",
+   "২০১০-শরৎ"
+  ],
+  "repeat": 3
+ },
+ {
+  "id": 278,
+  "subject": "bangla-grammar",
+  "topic": "বাক্য",
+  "question": "'আমার জ্বর জ্বর লাগছে' এটি কোন ধরনের বাক্য?",
+  "options": [
+   "আঙুল ফুলে কলাগাছ",
+   "খাঁটি বাংলা",
+   "শাশুড়ি",
+   "সরল"
+  ],
+  "answer": 3,
+  "explanation": "সঠিক উত্তর: সরল।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০২৪-২য় ধাপ",
+  "years": [
+   "২০২৪-২য় ধাপ"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 279,
+  "subject": "international",
+  "topic": "আন্তর্জাতিক",
+  "question": "সর্বপ্রথম স্বীকৃতি দেয় কোন আরব দেশ — কোনটি সঠিক?",
+  "options": [
+   "ইরাক",
+   "জার্মানিতে",
+   "দুই নম্বর সেক্টর",
+   "রাষ্ট্রপতি"
+  ],
+  "answer": 0,
+  "explanation": "সঠিক উত্তর: ইরাক।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১৩-মেঘনা",
+  "years": [
+   "২০১৩-মেঘনা"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 280,
+  "subject": "math",
+  "topic": "গড়",
+  "question": "২০ ছাত্রীর গড় ১২, ৪ নতুনে গড় ৪ মাস কম, নতুনদের গড় — কোনটি সঠিক?",
+  "options": [
+   "১৫ বছর",
+   "৫ বছর",
+   "১০ বছর",
+   "২০ বছর"
+  ],
+  "answer": 2,
+  "explanation": "সঠিক উত্তর: ১০ বছর।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১১-গোলাপ, ২০১২-পদ্মা, ২০১৩-যমুনা",
+  "years": [
+   "২০১১-গোলাপ",
+   "২০১২-পদ্মা",
+   "২০১৩-যমুনা"
+  ],
+  "repeat": 3
+ },
+ {
+  "id": 281,
+  "subject": "international",
+  "topic": "আন্তর্জাতিক",
+  "question": "বিশ্বের প্রথম মহিলা প্রধানমন্ত্রী কোন দেশের?",
+  "options": [
+   "চট্টগ্রাম",
+   "পর্তুগিজরা",
+   "শ্রীলঙ্কা",
+   "Nikolai Podgorny"
+  ],
+  "answer": 2,
+  "explanation": "সঠিক উত্তর: শ্রীলঙ্কা।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১৯-৩য় ধাপ সেট ১, ২০১৯-৩য় ধাপ সেট ৩",
+  "years": [
+   "২০১৯-৩য় ধাপ সেট ১",
+   "২০১৯-৩য় ধাপ সেট ৩"
+  ],
+  "repeat": 2
+ },
+ {
+  "id": 282,
+  "subject": "bangla-literature",
+  "topic": "সাহিত্য",
+  "question": "'উত্তম পুরুষ' রচয়িতা — কোনটি সঠিক?",
+  "options": [
+   "রশীদ করীম",
+   "বেদের মেয়ে",
+   "সুরবালা",
+   "চন্দ্রাবতী"
+  ],
+  "answer": 0,
+  "explanation": "সঠিক উত্তর: রশীদ করীম।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১৫-১ম ধাপ",
+  "years": [
+   "২০১৫-১ম ধাপ"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 283,
+  "subject": "english",
+  "topic": "Idiom/Phrase",
+  "question": "Bring to book অর্থ — কোনটি সঠিক?",
+  "options": [
+   "put",
+   "consequent",
+   "Rebuke",
+   "I am looked after by uncle"
+  ],
+  "answer": 2,
+  "explanation": "সঠিক উত্তর: Rebuke।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১০-করতোয়া, ২০১০-শরৎ, ২০১৪-বিটা",
+  "years": [
+   "২০১০-করতোয়া",
+   "২০১০-শরৎ",
+   "২০১৪-বিটা"
+  ],
+  "repeat": 3
+ },
+ {
+  "id": 284,
+  "subject": "bangla-grammar",
+  "topic": "সমার্থক শব্দ",
+  "question": "কেশ সমার্থক নয় — কোনটি সঠিক?",
+  "options": [
+   "অতিবাহিত হওয়া",
+   "ললাট",
+   "তনয়া",
+   "গৃহী"
+  ],
+  "answer": 1,
+  "explanation": "সঠিক উত্তর: ললাট।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১০-ইছামতী, ২০১২-মেঘনা",
+  "years": [
+   "২০১০-ইছামতী",
+   "২০১২-মেঘনা"
+  ],
+  "repeat": 2
+ },
+ {
+  "id": 285,
+  "subject": "english",
+  "topic": "Narration",
+  "question": "Indirect: Are you happy in your new job?",
+  "options": [
+   "She asked me if I was happy in my new job",
+   "An inexperienced man",
+   "I said he had done his duty",
+   "It is easy to find fault with others"
+  ],
+  "answer": 0,
+  "explanation": "সঠিক উত্তর: She asked me if I was happy in my new job।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১৬-মুক্তিযোদ্ধা কোটা, ২০১৮-৪র্থ ধাপ/সেট ৭২৭৭, ২০১৮-১ম ধাপ/সেট ৮১৬১",
+  "years": [
+   "২০১৬-মুক্তিযোদ্ধা কোটা",
+   "২০১৮-৪র্থ ধাপ/সেট ৭২৭৭",
+   "২০১৮-১ম ধাপ/সেট ৮১৬১"
+  ],
+  "repeat": 3
+ },
+ {
+  "id": 286,
+  "subject": "bangla-literature",
+  "topic": "সাহিত্য",
+  "question": "'আগুনের পরশমণি' উপন্যাসের উপজীব্য — কোনটি সঠিক?",
+  "options": [
+   "জাহান্নম হইতে বিদায়",
+   "সৈয়দ শামসুল হক",
+   "মুক্তিযুদ্ধ",
+   "দুই বিঘা জমি"
+  ],
+  "answer": 2,
+  "explanation": "সঠিক উত্তর: মুক্তিযুদ্ধ।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১৮-৩য় ধাপ/সেট ৭১৪২",
+  "years": [
+   "২০১৮-৩য় ধাপ/সেট ৭১৪২"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 287,
+  "subject": "geography",
+  "topic": "ভূগোল ও পরিবেশ",
+  "question": "কলম্বিয়া কোন মহাদেশে — কোনটি সঠিক?",
+  "options": [
+   "যকৃতে",
+   "সিকিমের পার্বত্য অঞ্চল",
+   "দক্ষিণ আমেরিকা",
+   "এস্টার"
+  ],
+  "answer": 2,
+  "explanation": "সঠিক উত্তর: দক্ষিণ আমেরিকা।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১৩-ঝিলাম, ২০১৩-করতোয়া",
+  "years": [
+   "২০১৩-ঝিলাম",
+   "২০১৩-করতোয়া"
+  ],
+  "repeat": 2
+ },
+ {
+  "id": 288,
+  "subject": "international",
+  "topic": "আন্তর্জাতিক",
+  "question": "বাংলাদেশের প্রথম অস্থায়ী সরকার গঠিত হয় — কোনটি সঠিক?",
+  "options": [
+   "৫ এপ্রিল ১৯৭১",
+   "১০ এপ্রিল ১৯৭১",
+   "১৫ এপ্রিল ১৯৭১",
+   "২০ এপ্রিল ১৯৭১"
+  ],
+  "answer": 1,
+  "explanation": "সঠিক উত্তর: ১০ এপ্রিল ১৯৭১।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১৯-৪র্থ ধাপ সেট ২",
+  "years": [
+   "২০১৯-৪র্থ ধাপ সেট ২"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 289,
+  "subject": "bangladesh",
+  "topic": "বাংলাদেশ",
+  "question": "কাঁচ তৈরির প্রধান কাঁচামাল — কোনটি সঠিক?",
+  "options": [
+   "Subscriber Identity Module",
+   "আওরঙ্গবাদ দুর্গ",
+   "বালি",
+   "হিমায়িত কার্বন ডাই অক্সাইড"
+  ],
+  "answer": 2,
+  "explanation": "সঠিক উত্তর: বালি।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১০-কপোতাক্ষ, ২০১১-শিউলি",
+  "years": [
+   "২০১০-কপোতাক্ষ",
+   "২০১১-শিউলি"
+  ],
+  "repeat": 2
+ },
+ {
+  "id": 290,
+  "subject": "bangla-grammar",
+  "topic": "উপসর্গ",
+  "question": "'নিমরাজি' শব্দে 'নিম' কোন উপসর্গ?",
+  "options": [
+   "ভৌ+উক",
+   "মনঃ + হর",
+   "ক্রিয়া বিশেষণ",
+   "বিদেশি উপসর্গ"
+  ],
+  "answer": 3,
+  "explanation": "সঠিক উত্তর: বিদেশি উপসর্গ।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০২৪-২য় ধাপ",
+  "years": [
+   "২০২৪-২য় ধাপ"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 291,
+  "subject": "bangla-grammar",
+  "topic": "বাক্য",
+  "question": "কোনটি শুদ্ধ বাক্য (দুরবস্থা)?",
+  "options": [
+   "আমার বড় দুরবস্থা",
+   "গলা ধাক্কা দেওয়া",
+   "সরল বাক্য",
+   "অনুকার অব্যয়"
+  ],
+  "answer": 0,
+  "explanation": "সঠিক উত্তর: আমার বড় দুরবস্থা।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১৯-২য় ধাপ",
+  "years": [
+   "২০১৯-২য় ধাপ"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 292,
+  "subject": "ethics",
+  "topic": "দার্শনিক",
+  "question": "'সদ্গুণ নীতিশাস্ত্র' (Virtue Ethics)-এর সঙ্গে সবচেয়ে বেশি যুক্ত কে?",
+  "options": [
+   "অ্যারিস্টটল",
+   "হবস",
+   "রুশো",
+   "মার্কস"
+  ],
+  "answer": 0,
+  "explanation": "অ্যারিস্টটলের Nicomachean Ethics সদ্গুণ নীতিশাস্ত্রের ভিত্তি।",
+  "source": "বিসিএস ধাঁচের অনুশীলনী প্রশ্ন",
+  "years": [],
+  "repeat": 1
+ },
+ {
+  "id": 293,
+  "subject": "bangladesh",
+  "topic": "বাংলাদেশ",
+  "question": "সবচেয়ে শক্ত বস্তু — কোনটি সঠিক?",
+  "options": [
+   "বঙ্গবন্ধু স্যাটেলাইট-১",
+   "জাতীয় সংসদের কাছে",
+   "মজনু শাহ",
+   "হীরা"
+  ],
+  "answer": 3,
+  "explanation": "সঠিক উত্তর: হীরা।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১১-গোলাপ",
+  "years": [
+   "২০১১-গোলাপ"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 294,
+  "subject": "bangla-literature",
+  "topic": "সাহিত্য",
+  "question": "'আমরা সবাই রাজা আমাদের এই রাজার রাজত্বে' গানে কোন ভাব প্রকাশ পেয়েছে?",
+  "options": [
+   "দায়িত্ববোধ",
+   "মুনীর চৌধুরী",
+   "বঙ্কিমচন্দ্র চট্টোপাধ্যায়",
+   "বিষ্ণু দে"
+  ],
+  "answer": 0,
+  "explanation": "সঠিক উত্তর: দায়িত্ববোধ।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০২৪-২য় ধাপ",
+  "years": [
+   "২০২৪-২য় ধাপ"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 295,
+  "subject": "bangladesh",
+  "topic": "বাংলাদেশ",
+  "question": "‘বৈসাবি’ কোন অঞ্চলের ক্ষুদ্র নৃগোষ্ঠীর উৎসব?",
+  "options": [
+   "তামা ও টিন",
+   "জহির রায়হান",
+   "নাসের হুসেইন",
+   "পার্বত্য চট্টগ্রাম"
+  ],
+  "answer": 3,
+  "explanation": "সঠিক উত্তর: পার্বত্য চট্টগ্রাম।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০২২-২য় ধাপ",
+  "years": [
+   "২০২২-২য় ধাপ"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 296,
+  "subject": "bangla-grammar",
+  "topic": "এক কথায় প্রকাশ",
+  "question": "যা দীপ্তি পাচ্ছে এককথায় — কোনটি সঠিক?",
+  "options": [
+   "কুসুম + ইত",
+   "সমস্যমান পদ",
+   "পর পদ",
+   "দেদীপ্যমান"
+  ],
+  "answer": 3,
+  "explanation": "সঠিক উত্তর: দেদীপ্যমান।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১১-জবা, ২০১৩-শীতলক্ষ্যা, ২০১৮-৩য় ধাপ/সেট ৭১৪২",
+  "years": [
+   "২০১১-জবা",
+   "২০১৩-শীতলক্ষ্যা",
+   "২০১৮-৩য় ধাপ/সেট ৭১৪২"
+  ],
+  "repeat": 3
+ },
+ {
+  "id": 297,
+  "subject": "bangla-literature",
+  "topic": "সাহিত্য",
+  "question": "'উদাত্ত পৃথিবী' কাব্যগ্রন্থের রচয়িতা কে?",
+  "options": [
+   "শামসুর রাহমান",
+   "মাইকেল মধুসূদন দত্ত",
+   "মুক্তিযুদ্ধ",
+   "সুফিয়া কামাল"
+  ],
+  "answer": 3,
+  "explanation": "সঠিক উত্তর: সুফিয়া কামাল।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০২৪-২য় ধাপ",
+  "years": [
+   "২০২৪-২য় ধাপ"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 298,
+  "subject": "bangladesh",
+  "topic": "বাংলাদেশ",
+  "question": "নাইট্রোজেন থেকে তৈরি সার — কোনটি সঠিক?",
+  "options": [
+   "আফ্রিকা-স্পেন",
+   "শোয়া",
+   "ইউরিয়া",
+   "গান্ধীজি"
+  ],
+  "answer": 2,
+  "explanation": "সঠিক উত্তর: ইউরিয়া।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১০-বসন্ত, ২০১৩-শীতলক্ষ্যা",
+  "years": [
+   "২০১০-বসন্ত",
+   "২০১৩-শীতলক্ষ্যা"
+  ],
+  "repeat": 2
+ },
+ {
+  "id": 299,
+  "subject": "bangladesh",
+  "topic": "বাংলাদেশ",
+  "question": "HIV কী — কোনটি সঠিক?",
+  "options": [
+   "ব্রজেন দাস",
+   "মিষ্টি আলু",
+   "নিরক্ষরেখায়",
+   "ভাইরাস"
+  ],
+  "answer": 3,
+  "explanation": "সঠিক উত্তর: ভাইরাস।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১২-সুরমা, ২০১৫-৩য় ধাপ",
+  "years": [
+   "২০১২-সুরমা",
+   "২০১৫-৩য় ধাপ"
+  ],
+  "repeat": 2
+ },
+ {
+  "id": 300,
+  "subject": "english",
+  "topic": "Spelling",
+  "question": "শুদ্ধ বানান — কোনটি সঠিক?",
+  "options": [
+   "He appeared at the examination",
+   "Lifeless, dull",
+   "Grievance",
+   "drover"
+  ],
+  "answer": 2,
+  "explanation": "সঠিক উত্তর: Grievance।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১০-ইছামতী, ২০১২-পদ্মা, ২০১৩-যমুনা, ২০১৩-ভলগা",
+  "years": [
+   "২০১০-ইছামতী",
+   "২০১২-পদ্মা",
+   "২০১৩-যমুনা",
+   "২০১৩-ভলগা"
+  ],
+  "repeat": 4
+ },
+ {
+  "id": 301,
+  "subject": "bangla-grammar",
+  "topic": "এক কথায় প্রকাশ",
+  "question": "উপকারীর উপকার স্বীকার করে এককথায় — কোনটি সঠিক?",
+  "options": [
+   "বিশেষ্য",
+   "দিগ্দর্শন",
+   "কৃতজ্ঞ",
+   "বি+অর্থ"
+  ],
+  "answer": 2,
+  "explanation": "সঠিক উত্তর: কৃতজ্ঞ।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১০-বসন্ত, ২০১৩-ঝিলাম",
+  "years": [
+   "২০১০-বসন্ত",
+   "২০১৩-ঝিলাম"
+  ],
+  "repeat": 2
+ },
+ {
+  "id": 302,
+  "subject": "science",
+  "topic": "বিজ্ঞান",
+  "question": "উপরে উঠলে মাধ্যাকর্ষণ বল — কোনটি সঠিক?",
+  "options": [
+   "পানি মিশে না ও পেট্রোল হালকা",
+   "পারমাণবিক প্রক্রিয়ায়",
+   "কার্বন মনোক্সাইড",
+   "কমে যায়"
+  ],
+  "answer": 3,
+  "explanation": "সঠিক উত্তর: কমে যায়।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১১-গোলাপ, ২০১২-করতোয়া",
+  "years": [
+   "২০১১-গোলাপ",
+   "২০১২-করতোয়া"
+  ],
+  "repeat": 2
+ },
+ {
+  "id": 303,
+  "subject": "bangla-grammar",
+  "topic": "সন্ধি",
+  "question": "নাবিক সন্ধি বিচ্ছেদ — কোনটি সঠিক?",
+  "options": [
+   "ঐ, ঔ",
+   "কর্তৃকারকে প্রথমা",
+   "নৌ+ইক",
+   "করণে সপ্তমী"
+  ],
+  "answer": 2,
+  "explanation": "সঠিক উত্তর: নৌ+ইক।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১০-শরৎ, ২০১৩-দজলা, ২০১৩-ভলগা",
+  "years": [
+   "২০১০-শরৎ",
+   "২০১৩-দজলা",
+   "২০১৩-ভলগা"
+  ],
+  "repeat": 3
+ },
+ {
+  "id": 304,
+  "subject": "international",
+  "topic": "আন্তর্জাতিক",
+  "question": "ঢাকা বিশ্ববিদ্যালয় প্রতিষ্ঠিত — কোনটি সঠিক?",
+  "options": [
+   "৯৬০.৫ সালে",
+   "১৯২১ সালে",
+   "৩৮৪২ সালে",
+   "২৮৮১.৫ সালে"
+  ],
+  "answer": 1,
+  "explanation": "সঠিক উত্তর: ১৯২১ সালে।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১২-কর্ণফুলী, ২০১২-মেঘনা, ২০১২-পদ্মা, ২০১৩-যমুনা",
+  "years": [
+   "২০১২-কর্ণফুলী",
+   "২০১২-মেঘনা",
+   "২০১২-পদ্মা",
+   "২০১৩-যমুনা"
+  ],
+  "repeat": 4
+ },
+ {
+  "id": 305,
+  "subject": "bangla-grammar",
+  "topic": "প্রত্যয়",
+  "question": "‘মেধাবী’ শব্দের প্রকৃতি-প্রত্যয়?",
+  "options": [
+   "মেধা + বিন্‌",
+   "অগ্নি + ষ্ণেয়",
+   "কাঁদ+উনি",
+   "চণ্ডীদাস"
+  ],
+  "answer": 0,
+  "explanation": "সঠিক উত্তর: মেধা + বিন্‌।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০২২-১ম ধাপ",
+  "years": [
+   "২০২২-১ম ধাপ"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 306,
+  "subject": "international",
+  "topic": "আন্তর্জাতিক",
+  "question": "কমনওয়েলথ গেমস কত বছর পর — কোনটি সঠিক?",
+  "options": [
+   "৪ বছর",
+   "২ বছর",
+   "৬ বছর",
+   "৮ বছর"
+  ],
+  "answer": 0,
+  "explanation": "সঠিক উত্তর: ৪ বছর।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১১-গোলাপ, ২০১৩-দজলা",
+  "years": [
+   "২০১১-গোলাপ",
+   "২০১৩-দজলা"
+  ],
+  "repeat": 2
+ },
+ {
+  "id": 307,
+  "subject": "ethics",
+  "topic": "সংবিধান",
+  "question": "বাংলাদেশের রাষ্ট্র পরিচালনার মূলনীতি কয়টি?",
+  "options": [
+   "৩টি",
+   "৪টি",
+   "৫টি",
+   "৬টি"
+  ],
+  "answer": 1,
+  "explanation": "জাতীয়তাবাদ, সমাজতন্ত্র, গণতন্ত্র ও ধর্মনিরপেক্ষতা — ৪টি।",
+  "source": "বিসিএস ধাঁচের অনুশীলনী প্রশ্ন",
+  "years": [],
+  "repeat": 1
+ },
+ {
+  "id": 308,
+  "subject": "geography",
+  "topic": "ভূগোল ও পরিবেশ",
+  "question": "বীরশ্রেষ্ঠ মুন্সী আবদুর রউফের সমাধি কোন জেলায়?",
+  "options": [
+   "UNESCO",
+   "গ্রীনল্যান্ড",
+   "রাঙামাটি",
+   "রুপিয়া"
+  ],
+  "answer": 2,
+  "explanation": "সঠিক উত্তর: রাঙামাটি।",
+  "source": "প্রাথমিক সহকারী শিক্ষক (কমন প্রশ্ন) — ২০২২, ১ম ধাপ",
+  "years": [
+   "২০২২, ১ম ধাপ"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 309,
+  "subject": "bangla-grammar",
+  "topic": "বাক্য",
+  "question": "‘তিনি অনেকদিন ধরে বহু কষ্ট করে সাঁতার শিখেছেন’ কোন বাক্য?",
+  "options": [
+   "অতৎসম",
+   "সরল বাক্য",
+   "ক্রিয়া",
+   "বিন্দু"
+  ],
+  "answer": 1,
+  "explanation": "সঠিক উত্তর: সরল বাক্য।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১৯-৪র্থ ধাপ সেট ১",
+  "years": [
+   "২০১৯-৪র্থ ধাপ সেট ১"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 310,
+  "subject": "geography",
+  "topic": "ভূগোল ও পরিবেশ",
+  "question": "পরিবেশের ভারসাম্যে বনভূমি আবশ্যক — কোনটি সঠিক?",
+  "options": [
+   "৩৭.৫ ভাগ",
+   "১২.৫ ভাগ",
+   "২৫ ভাগ",
+   "৫০ ভাগ"
+  ],
+  "answer": 2,
+  "explanation": "সঠিক উত্তর: ২৫ ভাগ।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১২-করতোয়া, ২০১২-কর্ণফুলী, ২০১২-সুরমা",
+  "years": [
+   "২০১২-করতোয়া",
+   "২০১২-কর্ণফুলী",
+   "২০১২-সুরমা"
+  ],
+  "repeat": 3
+ },
+ {
+  "id": 311,
+  "subject": "ict",
+  "topic": "ICT",
+  "question": "কম্পিউটার ডাটা সংরক্ষণে সংখ্যা পদ্ধতি — কোনটি সঠিক?",
+  "options": [
+   "কম্পিউটার ও যান্ত্রিক সরঞ্জাম",
+   "বাইনারী",
+   "হার্ডওয়্যার",
+   "বুদ্ধি"
+  ],
+  "answer": 1,
+  "explanation": "সঠিক উত্তর: বাইনারী।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১১-জবা",
+  "years": [
+   "২০১১-জবা"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 312,
+  "subject": "math",
+  "topic": "শতকরা",
+  "question": "বার্ষিক ৪% সুদে কত টাকার ৫ বছরের সুদ ৪ টাকা?",
+  "options": [
+   "২০ টাকা",
+   "৪০ টাকা",
+   "৩০ টাকা",
+   "১০ টাকা"
+  ],
+  "answer": 0,
+  "explanation": "সঠিক উত্তর: ২০ টাকা।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১৯-৪র্থ ধাপ সেট ৪",
+  "years": [
+   "২০১৯-৪র্থ ধাপ সেট ৪"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 313,
+  "subject": "mental",
+  "topic": "অক্ষর ধারা",
+  "question": "A, C, F, J, O, — পরবর্তী অক্ষর কোনটি?",
+  "options": [
+   "S",
+   "T",
+   "U",
+   "V"
+  ],
+  "answer": 2,
+  "explanation": "ব্যবধান ২,৩,৪,৫ — পরের ব্যবধান ৬: O+৬=U।",
+  "source": "বিসিএস ধাঁচের অনুশীলনী প্রশ্ন",
+  "years": [],
+  "repeat": 1
+ },
+ {
+  "id": 314,
+  "subject": "bangla-grammar",
+  "topic": "বিপরীত শব্দ",
+  "question": "ঔদ্ধত্য বিপরীত — কোনটি সঠিক?",
+  "options": [
+   "নিমরাজি",
+   "বিষণ্ন",
+   "সংস্কৃত ধাতু",
+   "বিনয়"
+  ],
+  "answer": 3,
+  "explanation": "সঠিক উত্তর: বিনয়।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১১-টগর, ২০১২-কর্ণফুলী, ২০১৩-পদ্মা",
+  "years": [
+   "২০১১-টগর",
+   "২০১২-কর্ণফুলী",
+   "২০১৩-পদ্মা"
+  ],
+  "repeat": 3
+ },
+ {
+  "id": 315,
+  "subject": "ict",
+  "topic": "ICT",
+  "question": "প্রথম ডিজিটাল টেলিফোন চালু — কোনটি সঠিক?",
+  "options": [
+   "৯৯৫ সালে",
+   "১৯৯০ সালে",
+   "৩৯৮০ সালে",
+   "২৯৮৫ সালে"
+  ],
+  "answer": 1,
+  "explanation": "সঠিক উত্তর: ১৯৯০ সালে।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১৩-হোয়াংহো",
+  "years": [
+   "২০১৩-হোয়াংহো"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 316,
+  "subject": "international",
+  "topic": "আন্তর্জাতিক",
+  "question": "বাংলাদেশে মুসলিম শাসনের সূত্রপাত করেন — কোনটি সঠিক?",
+  "options": [
+   "ইখতিয়ার উদ্দিন মুহাম্মদ বখতিয়ার খলজি",
+   "কোনোটিই নয় (তাজিংডং অপশনে নেই)",
+   "আলজেরিয়া",
+   "ফিলিস্তিন"
+  ],
+  "answer": 0,
+  "explanation": "সঠিক উত্তর: ইখতিয়ার উদ্দিন মুহাম্মদ বখতিয়ার খলজি।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১৯-৩য় ধাপ সেট ১, ২০১৯-৩য় ধাপ সেট ৩",
+  "years": [
+   "২০১৯-৩য় ধাপ সেট ১",
+   "২০১৯-৩য় ধাপ সেট ৩"
+  ],
+  "repeat": 2
+ },
+ {
+  "id": 317,
+  "subject": "math",
+  "topic": "পাটিগণিত/বীজগণিত",
+  "question": "a+b=7, ab=10, a²+b²+3ab — কোনটি সঠিক?",
+  "options": [
+   "118",
+   "88.5",
+   "29.5",
+   "59"
+  ],
+  "answer": 3,
+  "explanation": "সঠিক উত্তর: 59।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১০-কপোতাক্ষ, ২০১২-পদ্মা",
+  "years": [
+   "২০১০-কপোতাক্ষ",
+   "২০১২-পদ্মা"
+  ],
+  "repeat": 2
+ },
+ {
+  "id": 318,
+  "subject": "bangla-literature",
+  "topic": "সাহিত্য",
+  "question": "'অক্টোপাস' উপন্যাসের লেখক — কোনটি সঠিক?",
+  "options": [
+   "শেখ মুজিবুর রহমান",
+   "কাজী নজরুল ইসলাম",
+   "শামসুর রাহমান",
+   "দায়িত্ববোধ"
+  ],
+  "answer": 2,
+  "explanation": "সঠিক উত্তর: শামসুর রাহমান।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১৫-৩য় ধাপ",
+  "years": [
+   "২০১৫-৩য় ধাপ"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 319,
+  "subject": "english",
+  "topic": "Number",
+  "question": "Plural of ‘fez’ — কোনটি সঠিক?",
+  "options": [
+   "contradict",
+   "fezes",
+   "Flight",
+   "transitive verb"
+  ],
+  "answer": 1,
+  "explanation": "সঠিক উত্তর: fezes।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১৯-২য় ধাপ",
+  "years": [
+   "২০১৯-২য় ধাপ"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 320,
+  "subject": "english",
+  "topic": "Number",
+  "question": "Which one is plural? (each/anyone/someone) — কোনটি সঠিক?",
+  "options": [
+   "cast",
+   "In details",
+   "Speech : Dumb",
+   "none of these"
+  ],
+  "answer": 3,
+  "explanation": "সঠিক উত্তর: none of these।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১৯-৩য় ধাপ সেট ৩",
+  "years": [
+   "২০১৯-৩য় ধাপ সেট ৩"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 321,
+  "subject": "english",
+  "topic": "Antonym",
+  "question": "Antonym of gentle — কোনটি সঠিক?",
+  "options": [
+   "importance",
+   "justify ways of God to man",
+   "rude",
+   "We were discussing the matter"
+  ],
+  "answer": 2,
+  "explanation": "সঠিক উত্তর: rude।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১৩-দানিয়ুব, ২০১৯-৩য় ধাপ সেট ১",
+  "years": [
+   "২০১৩-দানিয়ুব",
+   "২০১৯-৩য় ধাপ সেট ১"
+  ],
+  "repeat": 2
+ },
+ {
+  "id": 322,
+  "subject": "math",
+  "topic": "কাজ ও সময়",
+  "question": "৬০ জনে ১৮ দিনে কাজ, ৩৬ জনে — কোনটি সঠিক?",
+  "options": [
+   "৩০ দিনে",
+   "৪৫ দিনে",
+   "৬০ দিনে",
+   "১৫ দিনে"
+  ],
+  "answer": 0,
+  "explanation": "সঠিক উত্তর: ৩০ দিনে।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১৩-করতোয়া, ২০১৩-মিসিসিপি",
+  "years": [
+   "২০১৩-করতোয়া",
+   "২০১৩-মিসিসিপি"
+  ],
+  "repeat": 2
+ },
+ {
+  "id": 323,
+  "subject": "international",
+  "topic": "আন্তর্জাতিক",
+  "question": "বাংলাদেশের উপর দিয়ে যাওয়া রেখা — কোনটি সঠিক?",
+  "options": [
+   "কুড়িগ্রামে",
+   "কর্কট রেখা",
+   "কাঠমান্ডুতে",
+   "নিউইয়র্কে"
+  ],
+  "answer": 1,
+  "explanation": "সঠিক উত্তর: কর্কট রেখা।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১৩-করতোয়া, ২০১৪-ডেল্টা",
+  "years": [
+   "২০১৩-করতোয়া",
+   "২০১৪-ডেল্টা"
+  ],
+  "repeat": 2
+ },
+ {
+  "id": 324,
+  "subject": "geography",
+  "topic": "ভূগোল ও পরিবেশ",
+  "question": "এশিয়ার দীর্ঘতম নদী — কোনটি সঠিক?",
+  "options": [
+   "ইয়াংসিকিয়াং",
+   "বিক্ষেপণ",
+   "ডোভার প্রণালি",
+   "ভারত মহাসাগরে"
+  ],
+  "answer": 0,
+  "explanation": "সঠিক উত্তর: ইয়াংসিকিয়াং।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১১-শিউলি, ২০১৯-৩য় ধাপ সেট ১, ২০১৯-৩য় ধাপ সেট ২, ২০১৯-৪র্থ ধাপ সেট ৩",
+  "years": [
+   "২০১১-শিউলি",
+   "২০১৯-৩য় ধাপ সেট ১",
+   "২০১৯-৩য় ধাপ সেট ২",
+   "২০১৯-৪র্থ ধাপ সেট ৩"
+  ],
+  "repeat": 4
+ },
+ {
+  "id": 325,
+  "subject": "math",
+  "topic": "পাটিগণিত/বীজগণিত",
+  "question": "(x-y)²=12, xy=1 হলে x²+y²=?",
+  "options": [
+   "21",
+   "7",
+   "14",
+   "28"
+  ],
+  "answer": 2,
+  "explanation": "সঠিক উত্তর: 14।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১৯-১ম ধাপ, ২০১৯-৪র্থ ধাপ সেট ১",
+  "years": [
+   "২০১৯-১ম ধাপ",
+   "২০১৯-৪র্থ ধাপ সেট ১"
+  ],
+  "repeat": 2
+ },
+ {
+  "id": 326,
+  "subject": "bangladesh",
+  "topic": "বাংলাদেশ",
+  "question": "মুক্তিযোদ্ধা দিবস — কোনটি সঠিক?",
+  "options": [
+   "০.৫ ডিসেম্বর",
+   "১.৫ ডিসেম্বর",
+   "২ ডিসেম্বর",
+   "১ ডিসেম্বর"
+  ],
+  "answer": 3,
+  "explanation": "সঠিক উত্তর: ১ ডিসেম্বর।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১৫-২য় ধাপ",
+  "years": [
+   "২০১৫-২য় ধাপ"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 327,
+  "subject": "math",
+  "topic": "পাটিগণিত/বীজগণিত",
+  "question": "x+y=12,x-y=2, xy — কোনটি সঠিক?",
+  "options": [
+   "52.5",
+   "70",
+   "35",
+   "17.5"
+  ],
+  "answer": 2,
+  "explanation": "সঠিক উত্তর: 35।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১৩-দানিয়ুব, ২০১৪-গামা",
+  "years": [
+   "২০১৩-দানিয়ুব",
+   "২০১৪-গামা"
+  ],
+  "repeat": 2
+ },
+ {
+  "id": 328,
+  "subject": "international",
+  "topic": "আন্তর্জাতিক",
+  "question": "মান্দারিন কোন দেশের ভাষা — কোনটি সঠিক?",
+  "options": [
+   "নয়াদিল্লীতে",
+   "চীন",
+   "মঙ্গল শোভাযাত্রা",
+   "তিন ভাগ"
+  ],
+  "answer": 1,
+  "explanation": "সঠিক উত্তর: চীন।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১৫-২য় ধাপ",
+  "years": [
+   "২০১৫-২য় ধাপ"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 329,
+  "subject": "geography",
+  "topic": "ভূগোল ও পরিবেশ",
+  "question": "পৃথিবীর বৃহত্তম দ্বীপ — কোনটি সঠিক?",
+  "options": [
+   "গ্রীনল্যান্ড",
+   "আরও ডুববে",
+   "জাপান ও ফিলিপাইন",
+   "ব্রহ্মপুত্র নদ হতে"
+  ],
+  "answer": 0,
+  "explanation": "সঠিক উত্তর: গ্রীনল্যান্ড।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১২-করতোয়া",
+  "years": [
+   "২০১২-করতোয়া"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 330,
+  "subject": "science",
+  "topic": "বিজ্ঞান",
+  "question": "চৌম্বক পদার্থ কোনটি — কোনটি সঠিক?",
+  "options": [
+   "ব্যারোমিটার",
+   "ভিটামিন সি ও বি",
+   "কোবাল্ট",
+   "কমে যাবে"
+  ],
+  "answer": 2,
+  "explanation": "সঠিক উত্তর: কোবাল্ট।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১৪-ডেল্টা",
+  "years": [
+   "২০১৪-ডেল্টা"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 331,
+  "subject": "bangla-literature",
+  "topic": "সাহিত্য",
+  "question": "মায়াবী প্রহর নাটক কার — কোনটি সঠিক?",
+  "options": [
+   "শামসুর রাহমান",
+   "বাঁধনহারা",
+   "আল কামাল আবদুল ওহাব",
+   "আলাউদ্দিন আল আজাদ"
+  ],
+  "answer": 3,
+  "explanation": "সঠিক উত্তর: আলাউদ্দিন আল আজাদ।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১৩-পদ্মা",
+  "years": [
+   "২০১৩-পদ্মা"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 332,
+  "subject": "math",
+  "topic": "পাটিগণিত/বীজগণিত",
+  "question": "a+b=c, a³+b³+3abc — কোনটি সঠিক?",
+  "options": [
+   "ট্রাপিজিয়াম",
+   "c³",
+   "-৩০.০৩৭৭",
+   "দ্বিভাজিত অনুপাত"
+  ],
+  "answer": 1,
+  "explanation": "সঠিক উত্তর: c³।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১০-করতোয়া, ২০১৩-যমুনা",
+  "years": [
+   "২০১০-করতোয়া",
+   "২০১৩-যমুনা"
+  ],
+  "repeat": 2
+ },
+ {
+  "id": 333,
+  "subject": "bangla-grammar",
+  "topic": "সমার্থক শব্দ",
+  "question": "কিরণ সমার্থক — কোনটি সঠিক?",
+  "options": [
+   "অংশু",
+   "দ্বিজ",
+   "চলৎ+চিত্র",
+   "কর্মকারকে শূন্য"
+  ],
+  "answer": 0,
+  "explanation": "সঠিক উত্তর: অংশু।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১৩-দজলা, ২০১৩-সুরমা",
+  "years": [
+   "২০১৩-দজলা",
+   "২০১৩-সুরমা"
+  ],
+  "repeat": 2
+ },
+ {
+  "id": 334,
+  "subject": "bangladesh",
+  "topic": "বাংলাদেশ",
+  "question": "নিউমোনিয়ায় আক্রান্ত হয় — কোনটি সঠিক?",
+  "options": [
+   "লাল আলো",
+   "ফুসফুস",
+   "চট্টগ্রামের রাউজানে",
+   "ওজোন স্তর ধ্বংস"
+  ],
+  "answer": 1,
+  "explanation": "সঠিক উত্তর: ফুসফুস।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১০-বসন্ত, ২০১১-শিউলি",
+  "years": [
+   "২০১০-বসন্ত",
+   "২০১১-শিউলি"
+  ],
+  "repeat": 2
+ },
+ {
+  "id": 335,
+  "subject": "bangladesh",
+  "topic": "বাংলাদেশ",
+  "question": "চট্টগ্রাম দখল করে ইসলামাবাদ নাম রাখেন — কোনটি সঠিক?",
+  "options": [
+   "বাবর",
+   "মৎস্য চাষ",
+   "শায়েস্তা খান",
+   "বেনাপোল"
+  ],
+  "answer": 2,
+  "explanation": "সঠিক উত্তর: শায়েস্তা খান।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১৩-যমুনা, ২০১৩-সুরমা",
+  "years": [
+   "২০১৩-যমুনা",
+   "২০১৩-সুরমা"
+  ],
+  "repeat": 2
+ },
+ {
+  "id": 336,
+  "subject": "science",
+  "topic": "বিজ্ঞান",
+  "question": "ক্লোরোফিল ছাড়া সম্পন্ন হয় না — কোনটি সঠিক?",
+  "options": [
+   "সালোকসংশ্লেষণ",
+   "সিসমোমিটার",
+   "আলো",
+   "জন্ডিস"
+  ],
+  "answer": 0,
+  "explanation": "সঠিক উত্তর: সালোকসংশ্লেষণ।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১০-হেমন্ত, ২০১০-শরৎ, ২০১০-তিতাস, ২০১৩-পদ্মা",
+  "years": [
+   "২০১০-হেমন্ত",
+   "২০১০-শরৎ",
+   "২০১০-তিতাস",
+   "২০১৩-পদ্মা"
+  ],
+  "repeat": 4
+ },
+ {
+  "id": 337,
+  "subject": "bangla-grammar",
+  "topic": "শব্দ",
+  "question": "'কাক নিদ্রা' শব্দটির অর্থ- — কোনটি সঠিক?",
+  "options": [
+   "অবগাহন",
+   "প্রিয়জন সমাগম / আনন্দের জায়গা",
+   "অগভীর সতর্ক নিদ্রা",
+   "দূষণীয়"
+  ],
+  "answer": 2,
+  "explanation": "সঠিক উত্তর: অগভীর সতর্ক নিদ্রা।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০২৪-১ম ধাপ",
+  "years": [
+   "২০২৪-১ম ধাপ"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 338,
+  "subject": "bangladesh",
+  "topic": "বাংলাদেশ",
+  "question": "IQ অনুযায়ী প্রতিভাবানদের মাত্রা?",
+  "options": [
+   "IQ > 130",
+   "ওয়াশিংটন ডিসি",
+   "কমে যায়",
+   "বাংলা ১১৭৬ সালে"
+  ],
+  "answer": 0,
+  "explanation": "সঠিক উত্তর: IQ > 130।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০২২-১ম ধাপ",
+  "years": [
+   "২০২২-১ম ধাপ"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 339,
+  "subject": "english",
+  "topic": "Grammar/Vocabulary",
+  "question": "Conjunction কোনটি — কোনটি সঠিক?",
+  "options": [
+   "while he was walking",
+   "He is angry with me",
+   "or",
+   "A letter is being written by me"
+  ],
+  "answer": 2,
+  "explanation": "সঠিক উত্তর: or।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১০-শরৎ, ২০১২-যমুনা",
+  "years": [
+   "২০১০-শরৎ",
+   "২০১২-যমুনা"
+  ],
+  "repeat": 2
+ },
+ {
+  "id": 340,
+  "subject": "math",
+  "topic": "শতকরা",
+  "question": "২৩৭৫ টাকায় বিক্রিতে ৫% ক্ষতি, ৬% লাভে বিক্রয়মূল্য — কোনটি সঠিক?",
+  "options": [
+   "২৬৫০ টাকা",
+   "৩৯৭৫ টাকা",
+   "৫৩০০ টাকা",
+   "১৩২৫ টাকা"
+  ],
+  "answer": 0,
+  "explanation": "সঠিক উত্তর: ২৬৫০ টাকা।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১৩-ঝিলাম",
+  "years": [
+   "২০১৩-ঝিলাম"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 341,
+  "subject": "ict",
+  "topic": "ICT",
+  "question": "মনিটরের কাজ — কোনটি সঠিক?",
+  "options": [
+   "লেখা ও ছবি দেখানো",
+   "বাইনারি",
+   "ROM",
+   "বাইনারী"
+  ],
+  "answer": 0,
+  "explanation": "সঠিক উত্তর: লেখা ও ছবি দেখানো।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১০-ইছামতী, ২০১০-শরৎ",
+  "years": [
+   "২০১০-ইছামতী",
+   "২০১০-শরৎ"
+  ],
+  "repeat": 2
+ },
+ {
+  "id": 342,
+  "subject": "math",
+  "topic": "শতকরা",
+  "question": "১৫০ টাকায় কিনে ৩০% লাভে বিক্রয়মূল্য — কোনটি সঠিক?",
+  "options": [
+   "১৯৫ টাকা",
+   "৩৯০ টাকা",
+   "২৯২.৫ টাকা",
+   "৯৭.৫ টাকা"
+  ],
+  "answer": 0,
+  "explanation": "সঠিক উত্তর: ১৯৫ টাকা।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১০-করতোয়া, ২০১২-মেঘনা",
+  "years": [
+   "২০১০-করতোয়া",
+   "২০১২-মেঘনা"
+  ],
+  "repeat": 2
+ },
+ {
+  "id": 343,
+  "subject": "geography",
+  "topic": "ভূগোল ও পরিবেশ",
+  "question": "সুন্দরবন-সংলগ্ন জেলাগুচ্ছ?",
+  "options": [
+   "আমাজান",
+   "মৌলভীবাজার",
+   "ইয়েমেনে",
+   "সাতক্ষীরা, বাগেরহাট ও খুলনা"
+  ],
+  "answer": 3,
+  "explanation": "সঠিক উত্তর: সাতক্ষীরা, বাগেরহাট ও খুলনা।",
+  "source": "প্রাথমিক সহকারী শিক্ষক (কমন প্রশ্ন) — ২০২২, ১ম ধাপ",
+  "years": [
+   "২০২২, ১ম ধাপ"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 344,
+  "subject": "bangla-literature",
+  "topic": "সাহিত্য",
+  "question": "বৈতালিক উপন্যাসের রচয়িতা — কোনটি সঠিক?",
+  "options": [
+   "ভদ্রার্জুন",
+   "শরৎচন্দ্র চট্টোপাধ্যায়",
+   "সৈয়দ শামসুল হক",
+   "নারায়ণ গঙ্গোপাধ্যায়"
+  ],
+  "answer": 3,
+  "explanation": "সঠিক উত্তর: নারায়ণ গঙ্গোপাধ্যায়।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১৩-মেঘনা",
+  "years": [
+   "২০১৩-মেঘনা"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 345,
+  "subject": "english",
+  "topic": "Narration",
+  "question": "Indirect: I have done sum — কোনটি সঠিক?",
+  "options": [
+   "He had done sum",
+   "asked what I was doing",
+   "I have come to see you",
+   "to"
+  ],
+  "answer": 0,
+  "explanation": "সঠিক উত্তর: He had done sum।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১৩-শীতলক্ষ্যা",
+  "years": [
+   "২০১৩-শীতলক্ষ্যা"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 346,
+  "subject": "math",
+  "topic": "শতকরা",
+  "question": "৮% লাভে ৫৪ টাকায় বিক্রি, ক্রয়মূল্য — কোনটি সঠিক?",
+  "options": [
+   "১০০ টাকা",
+   "৫০ টাকা",
+   "২৫ টাকা",
+   "৭৫ টাকা"
+  ],
+  "answer": 1,
+  "explanation": "সঠিক উত্তর: ৫০ টাকা।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১২-করতোয়া",
+  "years": [
+   "২০১২-করতোয়া"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 347,
+  "subject": "english",
+  "topic": "Parts of Speech",
+  "question": "Adjective of passion — কোনটি সঠিক?",
+  "options": [
+   "collective",
+   "Passionate",
+   "Personal gains",
+   "mouth"
+  ],
+  "answer": 1,
+  "explanation": "সঠিক উত্তর: Passionate।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১১-টগর, ২০১৩-যমুনা",
+  "years": [
+   "২০১১-টগর",
+   "২০১৩-যমুনা"
+  ],
+  "repeat": 2
+ },
+ {
+  "id": 348,
+  "subject": "english",
+  "topic": "Narration",
+  "question": "Indirect: I must write a letter — কোনটি সঠিক?",
+  "options": [
+   "expect with pleasure",
+   "none of these",
+   "He had to write a letter",
+   "certainly"
+  ],
+  "answer": 2,
+  "explanation": "সঠিক উত্তর: He had to write a letter।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১৪-বিটা",
+  "years": [
+   "২০১৪-বিটা"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 349,
+  "subject": "bangla-grammar",
+  "topic": "কারক ও বিভক্তি",
+  "question": "আলোয় আঁধার কাটে - আলোয় কারক — কোনটি সঠিক?",
+  "options": [
+   "করণে ৭মী",
+   "সম্পূর্ণ",
+   "আমি সাক্ষ্য দিয়েছি",
+   "মুমূর্ষু"
+  ],
+  "answer": 0,
+  "explanation": "সঠিক উত্তর: করণে ৭মী।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১১-হাসনাহেনা, ২০১২-করতোয়া",
+  "years": [
+   "২০১১-হাসনাহেনা",
+   "২০১২-করতোয়া"
+  ],
+  "repeat": 2
+ },
+ {
+  "id": 350,
+  "subject": "math",
+  "topic": "শতকরা",
+  "question": "প্রভিডেন্ট ফান্ডে ১০% কর্তনের পর ২৭০০ টাকা পেলে মাসিক বেতন কত?",
+  "options": [
+   "১৫০০ টাকা",
+   "৩০০০ টাকা",
+   "৪৫০০ টাকা",
+   "৬০০০ টাকা"
+  ],
+  "answer": 1,
+  "explanation": "সঠিক উত্তর: ৩০০০ টাকা।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০২৪-৩য় ধাপ",
+  "years": [
+   "২০২৪-৩য় ধাপ"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 351,
+  "subject": "science",
+  "topic": "বিজ্ঞান",
+  "question": "একবীজপত্রী উদ্ভিদ নয় — কোনটি সঠিক?",
+  "options": [
+   "দস্তা",
+   "সোডিয়াম গ্লুটামেট",
+   "অক্সিজেন",
+   "কাঁঠাল"
+  ],
+  "answer": 3,
+  "explanation": "সঠিক উত্তর: কাঁঠাল।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১৩-ঝিলাম, ২০১৩-করতোয়া",
+  "years": [
+   "২০১৩-ঝিলাম",
+   "২০১৩-করতোয়া"
+  ],
+  "repeat": 2
+ },
+ {
+  "id": 352,
+  "subject": "bangla-literature",
+  "topic": "সাহিত্য",
+  "question": "‘অসমাপ্ত আত্মজীবনী’ গ্রন্থের লেখক?",
+  "options": [
+   "নির্মলেন্দু গুণ",
+   "রাখালী",
+   "জাহান্নম হইতে বিদায়",
+   "শেখ মুজিবুর রহমান"
+  ],
+  "answer": 3,
+  "explanation": "সঠিক উত্তর: শেখ মুজিবুর রহমান।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০২২-২য় ধাপ",
+  "years": [
+   "২০২২-২য় ধাপ"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 353,
+  "subject": "bangla-literature",
+  "topic": "সাহিত্য",
+  "question": "‘কবর’ নাটকের রচয়িতা?",
+  "options": [
+   "চিলেকোঠার সেপাই",
+   "মুনীর চৌধুরী",
+   "অগ্নিবীণা",
+   "মুক্তিযুদ্ধ"
+  ],
+  "answer": 1,
+  "explanation": "সঠিক উত্তর: মুনীর চৌধুরী। ভাষা আন্দোলনের প্রেক্ষাপট।",
+  "source": "প্রাথমিক সহকারী শিক্ষক (কমন প্রশ্ন)",
+  "years": [],
+  "repeat": 1
+ },
+ {
+  "id": 354,
+  "subject": "bangladesh",
+  "topic": "বাংলাদেশ",
+  "question": "পিসি কালচার অর্থ — কোনটি সঠিক?",
+  "options": [
+   "মৎস্য চাষ",
+   "কার্জন হল",
+   "লক্ষণ সেন",
+   "শেরশাহ"
+  ],
+  "answer": 0,
+  "explanation": "সঠিক উত্তর: মৎস্য চাষ।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১৮-২য় ধাপ/সেট ৯৫৭৩",
+  "years": [
+   "২০১৮-২য় ধাপ/সেট ৯৫৭৩"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 355,
+  "subject": "bangla-grammar",
+  "topic": "এক কথায় প্রকাশ",
+  "question": "আগমনের তিথি নেই এককথায় — কোনটি সঠিক?",
+  "options": [
+   "বরেণ্য",
+   "অক্লান্তকর্মী",
+   "অতিথি",
+   "কবুতর"
+  ],
+  "answer": 2,
+  "explanation": "সঠিক উত্তর: অতিথি।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১০-হেমন্ত, ২০১১-হাসনাহেনা",
+  "years": [
+   "২০১০-হেমন্ত",
+   "২০১১-হাসনাহেনা"
+  ],
+  "repeat": 2
+ },
+ {
+  "id": 356,
+  "subject": "international",
+  "topic": "আন্তর্জাতিক",
+  "question": "মুক্তিযুদ্ধে সেক্টর সংখ্যা — কোনটি সঠিক?",
+  "options": [
+   "২২ টি",
+   "৫.৫ টি",
+   "১৬.৫ টি",
+   "১১টি"
+  ],
+  "answer": 3,
+  "explanation": "সঠিক উত্তর: ১১টি।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১১-শাপলা, ২০১৮-২য় ধাপ/সেট ৯৫৭৩",
+  "years": [
+   "২০১১-শাপলা",
+   "২০১৮-২য় ধাপ/সেট ৯৫৭৩"
+  ],
+  "repeat": 2
+ },
+ {
+  "id": 357,
+  "subject": "bangla-grammar",
+  "topic": "বাক্য",
+  "question": "বাক্য সংকোচন কী — কোনটি সঠিক?",
+  "options": [
+   "করণ কারক",
+   "মনঃ+তাপ",
+   "ক্রন্দণ",
+   "এক শব্দে ভাব প্রকাশ"
+  ],
+  "answer": 3,
+  "explanation": "সঠিক উত্তর: এক শব্দে ভাব প্রকাশ।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১৬-মুক্তিযোদ্ধা কোটা",
+  "years": [
+   "২০১৬-মুক্তিযোদ্ধা কোটা"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 358,
+  "subject": "ethics",
+  "topic": "দার্শনিক",
+  "question": "'Utilitarianism' (উপযোগবাদ)-এর প্রবক্তা কে?",
+  "options": [
+   "কান্ট",
+   "জন স্টুয়ার্ট মিল",
+   "প্লেটো",
+   "অ্যারিস্টটল"
+  ],
+  "answer": 1,
+  "explanation": "বেণ্থাম ও জন স্টুয়ার্ট মিল উপযোগবাদের প্রবক্তা।",
+  "source": "বিসিএস ধাঁচের অনুশীলনী প্রশ্ন",
+  "years": [],
+  "repeat": 1
+ },
+ {
+  "id": 359,
+  "subject": "bangla-grammar",
+  "topic": "বিপরীত শব্দ",
+  "question": "অর্বাচীন বিপরীত — কোনটি সঠিক?",
+  "options": [
+   "সংকোচক অব্যয়",
+   "প্রাচীন",
+   "ষট্+দশ",
+   "অপাদানে শূন্য"
+  ],
+  "answer": 1,
+  "explanation": "সঠিক উত্তর: প্রাচীন।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১০-ইছামতী, ২০১১-জবা, ২০১৩-দানিয়ুব",
+  "years": [
+   "২০১০-ইছামতী",
+   "২০১১-জবা",
+   "২০১৩-দানিয়ুব"
+  ],
+  "repeat": 3
+ },
+ {
+  "id": 360,
+  "subject": "math",
+  "topic": "শতকরা",
+  "question": "৫০ ছাত্রীর ৪০% ও ৭০ ছাত্রের ৫০% বনভোজনে, মোট শতাংশ — কোনটি সঠিক?",
+  "options": [
+   "৯০ ⅚%",
+   "২২.৫ ⅚%",
+   "৪৫⅚%",
+   "৬৭.৫ ⅚%"
+  ],
+  "answer": 2,
+  "explanation": "সঠিক উত্তর: ৪৫⅚%।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১১-জবা",
+  "years": [
+   "২০১১-জবা"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 361,
+  "subject": "bangla-literature",
+  "topic": "সাহিত্য",
+  "question": "'কাঁদো নদী কাঁদো' এর রচয়িতা কে?",
+  "options": [
+   "শরৎচন্দ্র চট্টোপাধ্যায়",
+   "সৈয়দ ওয়ালীউল্লাহ",
+   "প্রমথ চৌধুরী",
+   "চর্যাপদ"
+  ],
+  "answer": 1,
+  "explanation": "সঠিক উত্তর: সৈয়দ ওয়ালীউল্লাহ।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০২৪-৩য় ধাপ",
+  "years": [
+   "২০২৪-৩য় ধাপ"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 362,
+  "subject": "bangladesh",
+  "topic": "বাংলাদেশ",
+  "question": "ঘোড়ার ডাকের প্রচলন করেন — কোনটি সঠিক?",
+  "options": [
+   "শেরশাহ",
+   "সাহিত্য পুরস্কার",
+   "মেঘ তাপ বিকিরণে বাধা দেয়",
+   "পুণ্ড্রবর্ধন"
+  ],
+  "answer": 0,
+  "explanation": "সঠিক উত্তর: শেরশাহ।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১২-কর্ণফুলী, ২০১২-মেঘনা",
+  "years": [
+   "২০১২-কর্ণফুলী",
+   "২০১২-মেঘনা"
+  ],
+  "repeat": 2
+ },
+ {
+  "id": 363,
+  "subject": "mental",
+  "topic": "সংখ্যা ধারা",
+  "question": "২, ৬, ১২, ২০, ৩০, — পরবর্তী সংখ্যা কোনটি?",
+  "options": [
+   "৩৬",
+   "৪০",
+   "৪২",
+   "৪৪"
+  ],
+  "answer": 2,
+  "explanation": "পার্থক্য ৪, ৬, ৮, ১০ — পরের পার্থক্য ১২, তাই ৩০+১২=৪২।",
+  "source": "বিসিএস ধাঁচের অনুশীলনী প্রশ্ন",
+  "years": [],
+  "repeat": 1
+ },
+ {
+  "id": 364,
+  "subject": "ict",
+  "topic": "ICT",
+  "question": "সিস্টেম সফটওয়্যার কোনটি — কোনটি সঠিক?",
+  "options": [
+   "বাইট",
+   "লেখা ও ছবি দেখানো",
+   "MS Windows",
+   "বিজয়"
+  ],
+  "answer": 2,
+  "explanation": "সঠিক উত্তর: MS Windows।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১৫-১ম ধাপ",
+  "years": [
+   "২০১৫-১ম ধাপ"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 365,
+  "subject": "science",
+  "topic": "বিজ্ঞান",
+  "question": "সমুদ্রের গভীরতা মাপার যন্ত্র — কোনটি সঠিক?",
+  "options": [
+   "ফ্যাদোমিটার",
+   "হাম",
+   "মহেশখালী",
+   "হার্টের রোগ"
+  ],
+  "answer": 0,
+  "explanation": "সঠিক উত্তর: ফ্যাদোমিটার।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১০-বসন্ত, ২০১১-শিউলি, ২০১১-টগর",
+  "years": [
+   "২০১০-বসন্ত",
+   "২০১১-শিউলি",
+   "২০১১-টগর"
+  ],
+  "repeat": 3
+ },
+ {
+  "id": 366,
+  "subject": "bangla-literature",
+  "topic": "সাহিত্য",
+  "question": "রক্তকরবী নাটক কার — কোনটি সঠিক?",
+  "options": [
+   "মাত্রাবৃত্ত",
+   "আল কামাল আবদুল ওহাব",
+   "নীহাররঞ্জন রায়",
+   "রবীন্দ্রনাথ ঠাকুর"
+  ],
+  "answer": 3,
+  "explanation": "সঠিক উত্তর: রবীন্দ্রনাথ ঠাকুর।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১২-কর্ণফুলী",
+  "years": [
+   "২০১২-কর্ণফুলী"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 367,
+  "subject": "bangladesh",
+  "topic": "বাংলাদেশ",
+  "question": "মানবদেহের সর্ববৃহৎ অঙ্গ — কোনটি সঠিক?",
+  "options": [
+   "জর্জ ওয়াশিংটন",
+   "ফারসি",
+   "ত্বক",
+   "শিমে"
+  ],
+  "answer": 2,
+  "explanation": "সঠিক উত্তর: ত্বক।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১০-হেমন্ত",
+  "years": [
+   "২০১০-হেমন্ত"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 368,
+  "subject": "international",
+  "topic": "আন্তর্জাতিক",
+  "question": "মুক্তিযুদ্ধের সময় সোভিয়েত ইউনিয়নের প্রেসিডেন্ট — কোনটি সঠিক?",
+  "options": [
+   "Nikolai Podgorny",
+   "বাংলাদেশের",
+   "ব্রিটেন",
+   "নয়াদিল্লীতে"
+  ],
+  "answer": 0,
+  "explanation": "সঠিক উত্তর: Nikolai Podgorny।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১৯-১ম ধাপ",
+  "years": [
+   "২০১৯-১ম ধাপ"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 369,
+  "subject": "math",
+  "topic": "জ্যামিতি",
+  "question": "ত্রিভুজের বহিঃস্থ কোণ তিনটির সমষ্টি — কোনটি সঠিক?",
+  "options": [
+   "৫৪০ °",
+   "৭২০ °",
+   "১৮০ °",
+   "৩৬০°"
+  ],
+  "answer": 3,
+  "explanation": "সঠিক উত্তর: ৩৬০°।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১৩-যমুনা, ২০১৮-১ম ধাপ/সেট ৮১৬১, ২০১৮-২য় ধাপ/সেট ৯৫৭৩",
+  "years": [
+   "২০১৩-যমুনা",
+   "২০১৮-১ম ধাপ/সেট ৮১৬১",
+   "২০১৮-২য় ধাপ/সেট ৯৫৭৩"
+  ],
+  "repeat": 3
+ },
+ {
+  "id": 370,
+  "subject": "english",
+  "topic": "Number",
+  "question": "Which is plural?",
+  "options": [
+   "index",
+   "media",
+   "special",
+   "I have had the news"
+  ],
+  "answer": 1,
+  "explanation": "সঠিক উত্তর: media।",
+  "source": "প্রাথমিক সহকারী শিক্ষক (কমন প্রশ্ন) — ২০২২, ২য় ধাপ",
+  "years": [
+   "২০২২, ২য় ধাপ"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 371,
+  "subject": "english",
+  "topic": "Idiom/Phrase",
+  "question": "All at once অর্থ — কোনটি সঠিক?",
+  "options": [
+   "stop talking and start",
+   "Let the sum be done by me",
+   "Suddenly",
+   "Let not the poor be looked down upon"
+  ],
+  "answer": 2,
+  "explanation": "সঠিক উত্তর: Suddenly।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১১-শিউলি, ২০১২-পদ্মা",
+  "years": [
+   "২০১১-শিউলি",
+   "২০১২-পদ্মা"
+  ],
+  "repeat": 2
+ },
+ {
+  "id": 372,
+  "subject": "bangladesh",
+  "topic": "বাংলাদেশ",
+  "question": "কাণ্ড রূপান্তরিত হয়ে পাতার কাজ করে — কোনটি সঠিক?",
+  "options": [
+   "ফণিমনসা",
+   "বিল্ডিং কোড",
+   "দেব রাজবংশ",
+   "ফ্রান্স"
+  ],
+  "answer": 0,
+  "explanation": "সঠিক উত্তর: ফণিমনসা।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১১-গোলাপ, ২০১৩-যমুনা",
+  "years": [
+   "২০১১-গোলাপ",
+   "২০১৩-যমুনা"
+  ],
+  "repeat": 2
+ },
+ {
+  "id": 373,
+  "subject": "math",
+  "topic": "পাটিগণিত/বীজগণিত",
+  "question": "(০.০০৩)² — কোনটি সঠিক?",
+  "options": [
+   "০.০০০০০৪৫",
+   "০.০০০০১৮",
+   "০.০০০০১৩৫",
+   "০.০০০০০৯"
+  ],
+  "answer": 3,
+  "explanation": "সঠিক উত্তর: ০.০০০০০৯।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১০-করতোয়া, ২০১২-পদ্মা",
+  "years": [
+   "২০১০-করতোয়া",
+   "২০১২-পদ্মা"
+  ],
+  "repeat": 2
+ },
+ {
+  "id": 374,
+  "subject": "bangladesh",
+  "topic": "বাংলাদেশ",
+  "question": "শহীদ বুদ্ধিজীবী দিবস — কোনটি সঠিক?",
+  "options": [
+   "২১ ডিসেম্বর",
+   "২৮ ডিসেম্বর",
+   "৭ ডিসেম্বর",
+   "১৪ ডিসেম্বর"
+  ],
+  "answer": 3,
+  "explanation": "সঠিক উত্তর: ১৪ ডিসেম্বর।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১০-বসন্ত, ২০১০-করতোয়া, ২০১০-শরৎ, ২০১১-হাসনাহেনা",
+  "years": [
+   "২০১০-বসন্ত",
+   "২০১০-করতোয়া",
+   "২০১০-শরৎ",
+   "২০১১-হাসনাহেনা"
+  ],
+  "repeat": 4
+ },
+ {
+  "id": 375,
+  "subject": "english",
+  "topic": "Spelling",
+  "question": "Correct spelling (Achievement) — কোনটি সঠিক?",
+  "options": [
+   "Captain said, March on",
+   "Achievement",
+   "প্রাথমিক",
+   "Manhood"
+  ],
+  "answer": 1,
+  "explanation": "সঠিক উত্তর: Achievement।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১৮-৩য় ধাপ/সেট ৭১৪২",
+  "years": [
+   "২০১৮-৩য় ধাপ/সেট ৭১৪২"
+  ],
+  "repeat": 1
+ },
+ {
+  "id": 376,
+  "subject": "science",
+  "topic": "বিজ্ঞান",
+  "question": "মানুষের ক্রোমোজোম — কোনটি সঠিক?",
+  "options": [
+   "৩৪.৫ জোড়া",
+   "২৩ জোড়া",
+   "১১.৫ জোড়া",
+   "৪৬ জোড়া"
+  ],
+  "answer": 1,
+  "explanation": "সঠিক উত্তর: ২৩ জোড়া।",
+  "source": "প্রাথমিক সহকারী শিক্ষক নিয়োগ — ২০১১-শাপলা, ২০১১-টগর, ২০১৩-করতোয়া",
+  "years": [
+   "২০১১-শাপলা",
+   "২০১১-টগর",
+   "২০১৩-করতোয়া"
+  ],
+  "repeat": 3
+ }
+];
+
+</script>
+<script>
+/* ZeroPrep app — vanilla JS, no build step. Data: window.ZP_QUESTIONS */
+(function () {
+  "use strict";
+  const QS = window.ZP_QUESTIONS || [];
+  const SUBJECTS = window.ZP_SUBJECTS || [];
+  const subjName = id => (SUBJECTS.find(s => s.id === id) || {}).name || id;
+  const ICONS = { "bangla-grammar": "📝", "bangla-literature": "📚", english: "🔤",
+    math: "➗", bangladesh: "🇧🇩", international: "🌍", science: "🔬", ict: "💻",
+    mental: "🧩", geography: "🗺️", ethics: "⚖️" };
+  const KEYS = ["ক", "খ", "গ", "ঘ"];
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s).replace(/[&<>"']/g, c =>
+    ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const bn = n => String(n).replace(/\d/g, d => "০১২৩৪৫৬৭৮৯"[d]);
+
+  /* ---------- storage ---------- */
+  const store = {
+    get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } },
+    set(k, v) { localStorage.setItem(k, JSON.stringify(v)); }
+  };
+  let bookmarks = new Set(store.get("zp_bookmarks", []));
+  let wrong = new Set(store.get("zp_wrong", []));
+  let notes = store.get("zp_notes", {});
+  const saveAll = () => {
+    store.set("zp_bookmarks", [...bookmarks]);
+    store.set("zp_wrong", [...wrong]);
+    store.set("zp_notes", notes);
+    updateBadge();
+  };
+  function updateBadge() {
+    const b = $("#wrongBadge");
+    b.hidden = wrong.size === 0;
+    b.textContent = bn(wrong.size);
+  }
+
+  /* ---------- theme ---------- */
+  const themeBtn = $("#themeToggle");
+  function applyTheme(t) {
+    document.documentElement.dataset.theme = t;
+    themeBtn.textContent = t === "dark" ? "☀️" : "🌙";
+    store.set("zp_theme", t);
+  }
+  applyTheme(store.get("zp_theme",
+    matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
+  themeBtn.onclick = () =>
+    applyTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
+  $("#menuBtn").onclick = () => $("#mainNav").classList.toggle("open");
+
+  /* ---------- answer reveal (only after answering / ✓ submit) ---------- */
+  function revealHTML(q, picked) {
+    const verdict = picked === undefined
+      ? `<span class="verdict bad">⏭️ উত্তর দাওনি</span>`
+      : picked === q.answer
+        ? `<span class="verdict ok">✅ সঠিক!</span>`
+        : `<span class="verdict bad">❌ ভুল হয়েছে — ভুল খাতায় যোগ হলো</span>`;
+    const yours = picked === undefined ? "উত্তর দাওনি"
+      : `${KEYS[picked]}. ${q.options[picked]}`;
+    return `${verdict}
+      <p class="your-answer">তোমার উত্তর: ${esc(yours)}<br>
+      সঠিক উত্তর: ${KEYS[q.answer]}. ${esc(q.options[q.answer])}</p>
+      <p>${esc(q.explanation)}</p>
+      <p class="source">উৎস: ${esc(q.source)}</p>`;
+  }
+  function markRevealed(el, q, picked) {
+    el.querySelectorAll(".opt").forEach((b, i) => {
+      b.disabled = true;
+      b.classList.remove("selected");
+      if (i === q.answer) b.classList.add("correct");
+      else if (i === picked) b.classList.add("wrong");
+    });
+    const ex = el.querySelector(".explain");
+    ex.hidden = false;
+    ex.innerHTML = revealHTML(q, picked);
+  }
+
+  function resultSummaryHTML(qs, answers, negative) {
+    let correct = 0, wrongCount = 0, skipped = 0;
+    qs.forEach(q => {
+      const a = answers[q.id];
+      if (a === undefined) skipped++;
+      else if (a === q.answer) correct++;
+      else wrongCount++;
+    });
+    const raw = correct;
+    const score = correct - (negative ? wrongCount * 0.25 : 0);
+    const fmt = n => bn(n.toFixed(2).replace(/\.?0+$/, ""));
+    return `<div class="card result-hero">
+      <div class="score">${fmt(score)} / ${bn(qs.length)}</div>
+      <p><strong>প্রাপ্ত নম্বর: ${fmt(score)}</strong> (মোট ${bn(qs.length)} নম্বরের মধ্যে)</p>
+      <p>✅ সঠিক ${bn(correct)}টি &nbsp; ❌ ভুল ${bn(wrongCount)}টি &nbsp; ⏭️ উত্তর দাওনি ${bn(skipped)}টি</p>
+      <p class="muted">${negative
+        ? `নেগেটিভ মার্কিং প্রয়োগ হয়েছে: ভুল ${bn(wrongCount)}টি × −০.২৫ = −${fmt(wrongCount * 0.25)}; নেগেটিভ ছাড়া নম্বর হতো ${fmt(raw)}।`
+        : `নেগেটিভ মার্কিং প্রয়োগ হয়নি।`}</p>
+      <p class="muted">নিচে প্রতিটি প্রশ্নে তোমার উত্তর, সঠিক উত্তর ও ব্যাখ্যা দেওয়া আছে — ভুলগুলো ❌ লাল রঙে চিহ্নিত, আর ভুল খাতায় যোগ হয়ে গেছে।</p>
+    </div>`;
+  }
+
+  /* ---------- question card (practice style) ---------- */
+  function questionCard(q, opts = {}) {
+    const el = document.createElement("article");
+    el.className = "card";
+    const repeatChip = q.repeat >= 2
+      ? `<span class="chip repeat">🔁 ${bn(q.repeat)} বার এসেছে</span>` : "";
+    el.innerHTML = `
+      <div class="q-meta"><span class="chip">${esc(subjName(q.subject))}</span>
+        <span class="chip">${esc(q.topic)}</span>${repeatChip}</div>
+      <p class="q-text">${esc(q.question)}</p>
+      <div class="options">${q.options.map((o, i) =>
+        `<button class="opt" data-i="${i}"><span class="key">${KEYS[i]}.</span><span>${esc(o)}</span></button>`).join("")}
+      </div>
+      <div class="explain" hidden></div>
+      <div class="q-actions">
+        <button class="small-btn bm ${bookmarks.has(q.id) ? "on" : ""}">🔖 বুকমার্ক</button>
+        <button class="small-btn note-toggle">🗒️ আমার নোট</button>
+        ${opts.removeWrong ? `<button class="small-btn remove-wrong">✔ খাতা থেকে সরাও</button>` : ""}
+      </div>
+      <textarea class="note-box" rows="2" placeholder="এই প্রশ্নের জন্য নিজের নোট লিখুন… (নিজে থেকে সেভ হবে)" hidden>${esc(notes[q.id] || "")}</textarea>`;
+    el.querySelectorAll(".opt").forEach(btn => {
+      btn.onclick = () => {
+        const picked = +btn.dataset.i;
+        if (opts.exam && !opts.revealed) {
+          // পরীক্ষা মোড: শুধু নির্বাচন চিহ্নিত হবে, উত্তর/ব্যাখ্যা দেখা যাবে না
+          el.querySelectorAll(".opt").forEach(b => b.classList.remove("selected"));
+          btn.classList.add("selected");
+          if (opts.onSelect) opts.onSelect(q.id, picked);
+          return;
+        }
+        if (opts.revealed) return;
+        if (picked === q.answer) wrong.delete(q.id); else wrong.add(q.id);
+        saveAll();
+        markRevealed(el, q, picked);
+      };
+    });
+    if (opts.exam && opts.selected !== undefined && !opts.revealed) {
+      const b = el.querySelector(`.opt[data-i="${opts.selected}"]`);
+      if (b) b.classList.add("selected");
+    }
+    if (opts.revealed) markRevealed(el, q, opts.selected);
+    const bm = el.querySelector(".bm");
+    bm.onclick = () => {
+      bookmarks.has(q.id) ? bookmarks.delete(q.id) : bookmarks.add(q.id);
+      bm.classList.toggle("on"); saveAll();
+    };
+    const noteBox = el.querySelector(".note-box");
+    el.querySelector(".note-toggle").onclick = () => {
+      noteBox.hidden = !noteBox.hidden;
+      if (!noteBox.hidden) noteBox.focus();
+    };
+    noteBox.oninput = () => { notes[q.id] = noteBox.value; saveAll(); };
+    const rw = el.querySelector(".remove-wrong");
+    if (rw) rw.onclick = () => { wrong.delete(q.id); saveAll(); el.remove(); };
+    return el;
+  }
+  const renderInto = (container, list, opts) => {
+    container.innerHTML = "";
+    if (!list.length) {
+      container.innerHTML = `<div class="empty">কোনো প্রশ্ন পাওয়া যায়নি।</div>`;
+      return;
+    }
+    list.forEach(q => container.appendChild(
+      questionCard(q, typeof opts === "function" ? opts(q) : opts)));
+  };
+
+  /* ---------- home ---------- */
+  function renderHome() {
+    const repeated = QS.filter(q => q.repeat >= 2);
+    $("#heroStats").innerHTML = [
+      [bn(QS.length) + "+", "আসল পরীক্ষার প্রশ্ন"],
+      [bn(SUBJECTS.length), "বিষয়"],
+      [bn(repeated.length), "বারবার আসা প্রশ্ন"],
+      ["১০০%", "ফ্রি, অ্যাকাউন্ট ছাড়া"]
+    ].map(([b, s]) => `<div class="stat"><b>${b}</b><span>${s}</span></div>`).join("");
+    $("#subjectGrid").innerHTML = SUBJECTS.map(s => {
+      const n = QS.filter(q => q.subject === s.id).length;
+      return `<button class="subject-card" data-subject="${s.id}">
+        <span class="ic">${ICONS[s.id] || "📖"}</span><h3>${esc(s.name)}</h3>
+        <p>${bn(n)}টি প্রশ্ন</p></button>`;
+    }).join("");
+    document.querySelectorAll(".subject-card").forEach(c => {
+      c.onclick = () => {
+        location.hash = "#practice";
+        $("#filterSubject").value = c.dataset.subject;
+        refreshTopics(); resetExam(); renderPractice(true);
+      };
+    });
+    const top = [...repeated].sort((a, b) => b.repeat - a.repeat).slice(0, 6);
+    renderInto($("#homeCommon"), top);
+  }
+
+  /* ---------- practice + search ---------- */
+  const PAGE = 20;
+  let shown = PAGE;
+  // পরীক্ষা মোড: উত্তর লুকানো থাকে, ✓ বাটনে ক্লিক করলেই সব একসঙ্গে দেখা যায়
+  let examMode = false, examAnswers = {}, revealedIds = new Set(), currentSet = [];
+  function resetExam() { examAnswers = {}; revealedIds = new Set(); }
+  function fillSubjects(sel, allLabel) {
+    sel.innerHTML = `<option value="">${allLabel}</option>` +
+      SUBJECTS.map(s => `<option value="${s.id}">${esc(s.name)}</option>`).join("");
+  }
+  function refreshTopics() {
+    const subj = $("#filterSubject").value;
+    const topics = [...new Set(QS.filter(q => !subj || q.subject === subj)
+      .map(q => q.topic))].sort();
+    $("#filterTopic").innerHTML = `<option value="">সব টপিক</option>` +
+      topics.map(t => `<option>${esc(t)}</option>`).join("");
+  }
+  function filtered() {
+    const subj = $("#filterSubject").value, topic = $("#filterTopic").value;
+    const kw = $("#searchBox").value.trim().toLowerCase();
+    return QS.filter(q =>
+      (!subj || q.subject === subj) && (!topic || q.topic === topic) &&
+      (!kw || (q.question + " " + q.options.join(" ") + " " + q.topic)
+        .toLowerCase().includes(kw)));
+  }
+  function renderPractice(reset) {
+    if (reset) shown = PAGE;
+    const list = filtered();
+    currentSet = list.slice(0, shown);
+    $("#practiceCount").textContent = examMode
+      ? `📝 পরীক্ষা মোড চালু — মোট ${bn(list.length)}টি প্রশ্ন। উত্তর লুকানো আছে; সব প্রশ্নের উত্তর দিয়ে নিচের ✓ বাটনে ক্লিক করলেই একসঙ্গে সব উত্তর ও ব্যাখ্যা দেখা যাবে।`
+      : `মোট ${bn(list.length)}টি প্রশ্ন পাওয়া গেছে — অপশনে ক্লিক করলেই উত্তর ও ব্যাখ্যা দেখবে। চাইলে “পরীক্ষা মোড” চালু করে উত্তর লুকিয়ে পরীক্ষা দিতে পারো।`;
+    renderInto($("#practiceList"), currentSet, q => examMode ? {
+      exam: true,
+      selected: examAnswers[q.id],
+      revealed: revealedIds.has(q.id),
+      onSelect: (id, picked) => { examAnswers[id] = picked; updateExamBar(); }
+    } : {});
+    $("#loadMore").style.display = list.length > shown ? "" : "none";
+    const revealedQs = currentSet.filter(q => revealedIds.has(q.id));
+    const resBox = $("#examResult");
+    if (examMode && revealedQs.length) {
+      resBox.hidden = false;
+      resBox.innerHTML = `<h3>📊 তোমার ফলাফল</h3>` +
+        resultSummaryHTML(revealedQs, examAnswers, true);
+    } else {
+      resBox.hidden = true;
+      resBox.innerHTML = "";
+    }
+    updateExamBar();
+  }
+  function updateExamBar() {
+    const bar = $("#examBar");
+    const on = examMode && !$("#view-practice").hidden;
+    bar.hidden = !on;
+    document.body.classList.toggle("exam-mode-on", on);
+    if (!on) return;
+    const answered = currentSet.filter(q => examAnswers[q.id] !== undefined).length;
+    const revealed = currentSet.filter(q => revealedIds.has(q.id)).length;
+    if (revealed === currentSet.length && currentSet.length) {
+      const correct = currentSet.filter(q => examAnswers[q.id] === q.answer).length;
+      $("#examProgress").textContent =
+        `✅ উত্তর দেখানো হয়েছে — সঠিক ${bn(correct)}/${bn(currentSet.length)}টি`;
+    } else {
+      $("#examProgress").textContent =
+        `উত্তর দিয়েছ ${bn(answered)}/${bn(currentSet.length)}টি — উত্তর এখনো লুকানো`;
+    }
+  }
+  $("#examReveal").onclick = () => {
+    if (!currentSet.length) return;
+    const unanswered = currentSet.filter(q =>
+      examAnswers[q.id] === undefined && !revealedIds.has(q.id)).length;
+    if (unanswered && !confirm(
+      `${bn(unanswered)}টি প্রশ্নের উত্তর এখনো দাওনি। তবুও কি সব উত্তর একসঙ্গে দেখতে চাও?`))
+      return;
+    currentSet.forEach(q => {
+      revealedIds.add(q.id);
+      const a = examAnswers[q.id];
+      if (a === q.answer) wrong.delete(q.id);
+      else if (a !== undefined) wrong.add(q.id);
+    });
+    saveAll();
+    renderPractice(false);
+    $("#examResult").scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+  $("#examReset").onclick = () => { resetExam(); renderPractice(false); };
+  $("#examModeToggle").onchange = e => {
+    examMode = e.target.checked;
+    resetExam();
+    renderPractice(true);
+  };
+  fillSubjects($("#filterSubject"), "সব বিষয়");
+  refreshTopics();
+  $("#filterSubject").onchange = () => { refreshTopics(); resetExam(); renderPractice(true); };
+  $("#filterTopic").onchange = () => { resetExam(); renderPractice(true); };
+  $("#searchBox").oninput = () => { resetExam(); renderPractice(true); };
+  $("#loadMore").onclick = () => { shown += PAGE; renderPractice(false); };
+
+  /* ---------- repeated ---------- */
+  function renderRepeated() {
+    const list = QS.filter(q => q.repeat >= 2)
+      .sort((a, b) => b.repeat - a.repeat);
+    renderInto($("#repeatedList"), list);
+  }
+
+  /* ---------- notebook ---------- */
+  let notebookTab = "wrong";
+  document.querySelectorAll(".tab").forEach(t => {
+    t.onclick = () => {
+      document.querySelectorAll(".tab").forEach(x => x.classList.remove("active"));
+      t.classList.add("active");
+      notebookTab = t.dataset.tab;
+      renderNotebook();
+    };
+  });
+  function renderNotebook() {
+    const box = $("#notebookList");
+    if (notebookTab === "notes") {
+      const list = QS.filter(q => (notes[q.id] || "").trim());
+      if (!list.length) {
+        box.innerHTML = `<div class="empty">এখনো কোনো নোট লেখোনি। অনুশীলনের সময় যেকোনো প্রশ্নে “আমার নোট” চাপলেই লিখতে পারবে।</div>`;
+        return;
+      }
+      renderInto(box, list);
+      box.querySelectorAll(".note-box").forEach(n => n.hidden = false);
+      return;
+    }
+    const ids = notebookTab === "wrong" ? wrong : bookmarks;
+    const list = QS.filter(q => ids.has(q.id));
+    if (!list.length) {
+      box.innerHTML = `<div class="empty">${notebookTab === "wrong"
+        ? "ভুল খাতা খালি — দারুণ! অনুশীলনে ভুল করলেই প্রশ্ন এখানে জমা হবে।"
+        : "এখনো কোনো বুকমার্ক নেই।"}</div>`;
+      return;
+    }
+    renderInto(box, list, { removeWrong: notebookTab === "wrong" });
+  }
+
+  /* ---------- model test ---------- */
+  fillSubjects($("#testSubject"), "সব বিষয় মিশিয়ে");
+  let testQs = [], testAnswers = {}, timerId = null, secondsLeft = 0;
+  const shuffle = a => a.map(x => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map(p => p[1]);
+  $("#startTest").onclick = () => {
+    const subj = $("#testSubject").value;
+    const count = +$("#testCount").value;
+    const pool = shuffle(QS.filter(q => !subj || q.subject === subj));
+    testQs = pool.slice(0, Math.min(count, pool.length));
+    testAnswers = {};
+    secondsLeft = +$("#testMinutes").value * 60;
+    $("#testSetup").hidden = true;
+    $("#testResult").hidden = true;
+    $("#testRun").hidden = false;
+    const list = $("#testList");
+    list.innerHTML = "";
+    testQs.forEach((q, idx) => {
+      const el = document.createElement("article");
+      el.className = "card";
+      el.innerHTML = `<div class="q-meta"><span class="chip">প্রশ্ন ${bn(idx + 1)}/${bn(testQs.length)}</span>
+          <span class="chip">${esc(subjName(q.subject))}</span></div>
+        <p class="q-text">${esc(q.question)}</p>
+        <div class="options">${q.options.map((o, i) =>
+          `<button class="opt" data-i="${i}"><span class="key">${KEYS[i]}.</span><span>${esc(o)}</span></button>`).join("")}
+        </div>`;
+      el.querySelectorAll(".opt").forEach(btn => {
+        btn.onclick = () => {
+          testAnswers[q.id] = +btn.dataset.i;
+          el.querySelectorAll(".opt").forEach(b => b.classList.remove("selected"));
+          btn.classList.add("selected");
+          updateProgress();
+        };
+      });
+      list.appendChild(el);
+    });
+    updateProgress(); tickTimer();
+    clearInterval(timerId);
+    timerId = setInterval(() => {
+      secondsLeft--; tickTimer();
+      if (secondsLeft <= 0) submitTest(true);
+    }, 1000);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+  function updateProgress() {
+    $("#testProgress").textContent =
+      `উত্তর দিয়েছ ${bn(Object.keys(testAnswers).length)}/${bn(testQs.length)}টি`;
+  }
+  function tickTimer() {
+    const m = Math.floor(Math.max(secondsLeft, 0) / 60), s = Math.max(secondsLeft, 0) % 60;
+    const t = $("#testTimer");
+    t.textContent = `${bn(String(m).padStart(2, "0"))}:${bn(String(s).padStart(2, "0"))}`;
+    t.classList.toggle("low", secondsLeft <= 60);
+  }
+  function submitTest(auto) {
+    if (!auto) {
+      const unanswered = testQs.filter(q => testAnswers[q.id] === undefined).length;
+      if (unanswered && !confirm(
+        `${bn(unanswered)}টি প্রশ্নের উত্তর এখনো দাওনি। তবুও কি ✓ জমা দিয়ে সব উত্তর একসঙ্গে দেখতে চাও?`))
+        return;
+    }
+    clearInterval(timerId);
+    const negative = $("#testNegative").checked;
+    let correct = 0, wrongCount = 0, skipped = 0;
+    testQs.forEach(q => {
+      const a = testAnswers[q.id];
+      if (a === undefined) skipped++;
+      else if (a === q.answer) { correct++; wrong.delete(q.id); }
+      else { wrongCount++; wrong.add(q.id); }
+    });
+    saveAll();
+    $("#testRun").hidden = true;
+    const res = $("#testResult");
+    res.hidden = false;
+    res.innerHTML = `<h3>📊 তোমার ফলাফল</h3>` +
+      resultSummaryHTML(testQs, testAnswers, negative) +
+      `<p class="center"><button class="btn primary" onclick="location.reload()">আরেকটা টেস্ট দাও</button></p>
+       <h3>উত্তর যাচাই — কোনগুলো ভুল হয়েছে ও ব্যাখ্যা</h3><div id="reviewList"></div>`;
+    const review = res.querySelector("#reviewList");
+    testQs.forEach(q => {
+      const card = questionCard(q, { exam: true, revealed: true, selected: testAnswers[q.id] });
+      review.appendChild(card);
+    });
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+  $("#submitTest").onclick = () => submitTest(false);
+  $("#submitTestBottom").onclick = () => submitTest(false);
+
+  /* ---------- routing ---------- */
+  const VIEWS = ["home", "practice", "test", "repeated", "notebook"];
+  function route() {
+    let view = location.hash.replace("#", "") || "home";
+    if (!VIEWS.includes(view)) view = "home";
+    VIEWS.forEach(v => $("#view-" + v).hidden = v !== view);
+    document.querySelectorAll(".nav a").forEach(a =>
+      a.classList.toggle("active", a.dataset.view === view));
+    $("#mainNav").classList.remove("open");
+    if (view === "practice") renderPractice(false);
+    else updateExamBar();
+    if (view === "repeated") renderRepeated();
+    if (view === "notebook") renderNotebook();
+    if (view === "home") renderHome();
+  }
+  addEventListener("hashchange", route);
+  updateBadge();
+  route();
+})();
+
+</script>
+</body>
+</html>
