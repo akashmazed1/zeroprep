@@ -8240,6 +8240,7 @@ window.ZP_QUESTIONS = [
       match: s => !/বিসিএস|প্রাথমিক|ব্যাংক|এনটিআরসিএ/.test(s) }
   ];
   function qbSets(cat) {
+    if (cat.id === "bcs" && window.ZP_BCS) return window.ZP_BCS;
     const map = new Map();
     QS.filter(q => cat.match(q.source || "")).forEach(q => {
       if (!map.has(q.source)) map.set(q.source, []);
@@ -8251,6 +8252,13 @@ window.ZP_QUESTIONS = [
   let qbPage = 1;
   function renderQBank() {
     const body = $("#qbBody");
+    if (!window.ZP_BCS) {
+      body.innerHTML = '<p class="muted" style="margin:40px 0">প্রশ্নব্যাংক লোড হচ্ছে…</p>';
+      const s = document.createElement("script");
+      s.src = "bcs-data.js"; s.onload = renderQBank;
+      s.onerror = () => { window.ZP_BCS = []; renderQBank(); };
+      document.head.appendChild(s); return;
+    }
     body.innerHTML = `<p class="crumb"><a href="#home">হোম</a> &gt; <b>প্রশ্নব্যাংক</b></p>
       <div class="qb-grid">${QB_CATS.map(c => {
         const n = qbSets(c).length;
