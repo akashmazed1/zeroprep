@@ -177,10 +177,72 @@ body.exam-mode-on main{padding-bottom:110px}
 
 </style>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230f766e'/><text x='50' y='68' font-size='58' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'>0</text></svg>">
+
+<style>
+/* BCS-Prostuti-style dark layout (app-download parts excluded) */
+:root,[data-theme="dark"]{--bg:#070707;--surface:#111;--surface2:#161616;--text:#fff;--muted:#a8a8a8;
+ --brand:#2196f3;--brand2:#1e88e5;--accent:#f5c518;--border:#2c2c2c;--ok:#4ade80;--ok-bg:#0f2a18;
+ --bad:#f87171;--bad-bg:#2b1111;--sel-bg:#0d2a44;--shadow:none;--radius:16px}
+body{background:#070707}
+main{max-width:1180px;padding:0 20px 60px}
+.topbar{position:static;background:#070707;border-bottom:1px solid #1c1c1c;padding:14px 28px;gap:22px}
+.brand{color:#2196f3;font-size:1.35rem;line-height:1.05}
+.brand small{display:block;color:#2196f3;font-size:.95rem}
+.brand-mark{background:#2196f3;border-radius:12px}
+.head-search{flex:1;max-width:420px;display:flex;align-items:center;gap:8px;border:1.5px solid var(--accent);
+ border-radius:999px;padding:9px 18px;color:#888;background:#0d0d0d}
+.nav a{color:#2196f3;font-weight:600}
+.nav a.active{background:transparent;color:#fff;box-shadow:inset 0 -2px 0 #2196f3;border-radius:0}
+.profile-pill{border:1.5px solid #5b5bd6;border-radius:999px;padding:6px 16px 6px 6px;display:flex;gap:8px;align-items:center;color:#fff;font-weight:600}
+.profile-pill i{width:30px;height:30px;border-radius:50%;background:#5b5bd6;display:grid;place-items:center;font-style:normal}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;text-align:left;padding:64px 10px 48px}
+.hero h1{font-size:clamp(2.2rem,5vw,3.6rem);color:#fff}
+.hero h1 span{color:#2196f3}
+.hero p{margin:0 0 26px;color:#bdbdbd}
+.hero-cta{justify-content:flex-start}
+.eyebrow{display:inline-block;border:1px solid #3a3a3a;border-radius:999px;padding:4px 16px;color:#cfcfcf;font-size:.9rem;margin-bottom:16px}
+.phone{justify-self:center;width:min(300px,80vw);aspect-ratio:9/19;background:#0d0d0d;border:2px solid #333;border-radius:38px;
+ padding:22px 16px;transform:rotate(3deg);box-shadow:0 0 90px rgba(33,150,243,.35)}
+.phone h4{margin:6px 0 14px;color:#fff}.phone .mini{background:#161616;border:1px solid #2c2c2c;border-radius:14px;padding:12px;margin-bottom:10px;color:#ddd;font-size:.9rem}
+.phone .mini b{color:#2196f3}.phone .bar{height:8px;border-radius:99px;background:#222;margin-top:8px}
+.phone .bar i{display:block;height:100%;width:65%;background:#2196f3;border-radius:99px}
+.stats{justify-content:flex-start;margin-top:34px}
+.stat{background:#111;border:1px solid #2c2c2c;min-width:130px}
+.stat b{color:#fff}
+.section-title{font-size:1.9rem;color:#fff;margin:52px 0 8px}
+.section-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px}
+.section-head a{color:#2196f3;font-weight:600;white-space:nowrap}
+.live-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:18px}
+.live-card{background:#101010;border:1px solid #2c2c2c;border-radius:18px;padding:20px}
+.live-card h3{margin:0 0 6px;color:#fff}
+.live-card p{color:#a8a8a8;margin:4px 0}
+.pill{display:inline-block;border-radius:999px;padding:2px 12px;font-size:.85rem;font-weight:600}
+.pill.green{background:#0f2a18;color:#4ade80}.pill.time{border:1px solid #3a3a3a;color:#ddd;float:right}
+.banner-card{margin-top:16px;background:#101010;border:1px solid #2c2c2c;border-radius:18px;padding:22px;
+ display:flex;justify-content:space-between;align-items:center;gap:16px}
+.subject-grid{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}
+.subject-card{background:#101010;border:1px solid #2c2c2c;border-radius:18px;padding:22px 16px}
+.subject-card:hover{border-color:#2196f3}
+.practice-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:18px}
+.practice-row a{background:#101010;border:1px solid #2c2c2c;border-radius:18px;padding:22px;color:#fff;font-weight:700;font-size:1.05rem}
+.practice-row a span{font-size:1.6rem;margin-right:10px}
+.center-head{text-align:center;margin-top:64px}
+.center-head .section-title{margin-top:0}
+.center-head p{color:#a8a8a8}
+.faq details{background:#101010;border:1px solid #2c2c2c;border-radius:16px}
+.faq summary{color:#7db9f5;font-weight:600}
+.card,.qcard{background:#101010;border-color:#2c2c2c}
+select,input[type=search]{background:#111;color:#fff;border-color:#333}
+footer{background:#070707;border-top:1px solid #1c1c1c;padding:36px 28px;color:#a8a8a8}
+.foot-row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+footer a{color:#7db9f5}
+@media(max-width:820px){.hero{grid-template-columns:1fr}.head-search{display:none}.phone{transform:none}}
+</style>
 </head>
 <body>
 <header class="topbar">
   <a class="brand" href="#home"><span class="brand-mark">0</span><span>ZeroPrep <small>জিরোপ্রেপ</small></span></a>
+  <a class="head-search" href="#practice">🔍 প্রশ্ন খুঁজুন…</a>
   <nav class="nav" id="mainNav">
     <a href="#home" data-view="home">হোম</a>
     <a href="#practice" data-view="practice">অনুশীলন</a>
@@ -188,6 +250,7 @@ body.exam-mode-on main{padding-bottom:110px}
     <a href="#repeated" data-view="repeated">বারবার আসা</a>
     <a href="#notebook" data-view="notebook">ভুল খাতা <span class="badge" id="wrongBadge" hidden>0</span></a>
   </nav>
+  <a class="profile-pill" href="#notebook"><i>Z</i> আমার খাতা</a>
   <div class="top-actions">
     <button class="icon-btn" id="themeToggle" title="ডার্ক/লাইট মোড" aria-label="থিম বদলান">🌙</button>
     <button class="icon-btn menu-btn" id="menuBtn" aria-label="মেনু">☰</button>
@@ -198,24 +261,49 @@ body.exam-mode-on main{padding-bottom:110px}
   <!-- HOME -->
   <section class="view" id="view-home">
     <div class="hero">
-      <h1>শূন্য থেকে শুরু,<br><span>সরকারি চাকরির প্রস্তুতি</span></h1>
-      <p>বিগত বছরের আসল প্রশ্ন, ব্যাখ্যাসহ উত্তর, মডেল টেস্ট আর নিজের ভুল খাতা — সব এক জায়গায়, সম্পূর্ণ ফ্রি।</p>
-      <div class="hero-cta">
-        <a class="btn primary" href="#practice">অনুশীলন শুরু করো</a>
-        <a class="btn ghost" href="#test">মডেল টেস্ট দাও</a>
+      <div>
+        <span class="eyebrow">বিসিএস • ব্যাংক • প্রাইমারি</span>
+        <h1>শূন্য থেকে শুরু,<br><span>সরকারি চাকরির প্রস্তুতি</span></h1>
+        <p>বিগত বছরের আসল প্রশ্ন, ব্যাখ্যাসহ উত্তর, মডেল টেস্ট আর নিজের ভুল খাতা — সব এক জায়গায়, সম্পূর্ণ ফ্রি।</p>
+        <div class="hero-cta">
+          <a class="btn primary" href="#practice">অনুশীলন শুরু করো</a>
+          <a class="btn ghost" href="#test">মডেল টেস্ট দাও</a>
+        </div>
+        <div class="stats" id="heroStats"></div>
       </div>
-      <div class="stats" id="heroStats"></div>
+      <div class="phone" aria-hidden="true">
+        <h4>ZeroPrep জিরোপ্রেপ</h4>
+        <div class="mini"><b>আজকের অনুশীলন</b><div class="bar"><i></i></div></div>
+        <div class="mini">📝 মডেল টেস্ট — ২০ প্রশ্ন • ২০ মিনিট</div>
+        <div class="mini">🔥 বারবার আসা প্রশ্ন</div>
+        <div class="mini">📒 ভুল খাতা — নিজের দুর্বলতা দেখো</div>
+      </div>
     </div>
 
-    <h2 class="section-title">বিষয় বেছে নাও</h2>
+    <div class="section-head"><h2 class="section-title">🔴 লাইভ মডেল টেস্ট</h2><a href="#test">সব দেখো →</a></div>
+    <div class="live-row">
+      <div class="live-card"><span class="pill time">⏱ ২০ মিনিট</span><h3>সাধারণ মডেল টেস্ট</h3><p>সব বিষয় মিলিয়ে</p><p>২০ প্রশ্ন • নেগেটিভ মার্কিংসহ</p><p><span class="pill green">চলমান</span> <a href="#test">পরীক্ষা দাও →</a></p></div>
+      <div class="live-card"><span class="pill time">⏱ ১০ মিনিট</span><h3>ঝটপট টেস্ট</h3><p>কম সময়ে যাচাই</p><p>১০ প্রশ্ন • সঙ্গে সঙ্গে ফলাফল</p><p><span class="pill green">চলমান</span> <a href="#test">পরীক্ষা দাও →</a></p></div>
+      <div class="live-card"><span class="pill time">⏱ ৬০ মিনিট</span><h3>পূর্ণাঙ্গ টেস্ট</h3><p>আসল পরীক্ষার মতো</p><p>৫০ প্রশ্ন • টাইমারসহ</p><p><span class="pill green">চলমান</span> <a href="#test">পরীক্ষা দাও →</a></p></div>
+    </div>
+    <div class="banner-card"><div><strong>পরীক্ষা মোডে অনুশীলন</strong><p class="muted">উত্তর লুকিয়ে রেখে শেষে একসঙ্গে সব উত্তর ও ব্যাখ্যা দেখো।</p></div><a href="#practice">শুরু করো →</a></div>
+
+    <div class="section-head"><h2 class="section-title">বিষয়ভিত্তিক পরীক্ষা</h2><a href="#practice">সব দেখো →</a></div>
     <div class="subject-grid" id="subjectGrid"></div>
 
-    <h2 class="section-title">🔥 বারবার আসা প্রশ্ন</h2>
+    <h2 class="section-title">প্র্যাকটিস</h2>
+    <div class="practice-row">
+      <a href="#practice"><span>✏️</span>অনুশীলন</a>
+      <a href="#test"><span>📝</span>মডেল টেস্ট</a>
+      <a href="#repeated"><span>🔁</span>বারবার আসা</a>
+      <a href="#notebook"><span>📒</span>ভুল খাতা</a>
+    </div>
+    <div class="center-head"><span class="eyebrow">ফ্রি রিসোর্স</span><h2 class="section-title">🔥 বারবার আসা প্রশ্ন</h2></div>
     <p class="section-sub">যে প্রশ্নগুলো একাধিক বছরের পরীক্ষায় ফিরে এসেছে — এগুলো আগে শেষ করো।</p>
     <div id="homeCommon"></div>
     <p class="center"><a class="btn ghost" href="#repeated">সব বারবার আসা প্রশ্ন দেখো →</a></p>
 
-    <h2 class="section-title">সাধারণ জিজ্ঞাসা</h2>
+    <div class="center-head"><span class="eyebrow">FAQ</span><h2 class="section-title">সাধারণ জিজ্ঞাসা</h2></div>
     <div class="faq">
       <details><summary>ZeroPrep কি সম্পূর্ণ ফ্রি?</summary><p>হ্যাঁ। কোনো অ্যাকাউন্ট বা পেমেন্ট লাগে না। তোমার নোট, বুকমার্ক আর ভুল খাতা তোমার নিজের ব্রাউজারেই (localStorage) সেভ থাকে।</p></details>
       <details><summary>প্রশ্নগুলো কোথা থেকে নেওয়া?</summary><p>প্রাথমিক সহকারী শিক্ষক নিয়োগসহ বিগত সরকারি পরীক্ষার প্রকাশিত প্রশ্ন থেকে সংকলিত। প্রতিটি প্রশ্নের নিচে উৎস পরীক্ষা ও সাল দেওয়া আছে।</p></details>
@@ -303,6 +391,7 @@ body.exam-mode-on main{padding-bottom:110px}
 </main>
 
 <footer>
+  <div class="foot-row"><strong style="color:#2196f3;font-size:1.2rem">ZeroPrep জিরোপ্রেপ</strong><span><a href="#practice">অনুশীলন</a> • <a href="#test">মডেল টেস্ট</a> • <a href="#repeated">বারবার আসা</a> • <a href="#notebook">ভুল খাতা</a></span></div>
   <p><strong>ZeroPrep জিরোপ্রেপ</strong> — বিগত পরীক্ষার প্রকাশিত প্রশ্নের ভিত্তিতে তৈরি ফ্রি প্রস্তুতি সাইট।</p>
   <p class="muted">প্রশ্নের উত্তর যাচাই করে পড়ুন; সময়-নির্ভর তথ্য বদলাতে পারে। তৈরি করেছেন Mazedur।</p>
 </footer>
@@ -7735,7 +7824,7 @@ window.ZP_QUESTIONS = [
     store.set("zp_theme", t);
   }
   applyTheme(store.get("zp_theme",
-    matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
+    "dark"));
   themeBtn.onclick = () =>
     applyTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
   $("#menuBtn").onclick = () => $("#mainNav").classList.toggle("open");
