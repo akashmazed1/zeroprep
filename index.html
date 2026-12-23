@@ -8278,9 +8278,10 @@ window.ZP_QUESTIONS = [
     $("#qbBody").innerHTML = `<p class="crumb"><a href="#home">হোম</a> &gt;
       <a href="#qbank" id="qbBack">প্রশ্নব্যাংক</a> &gt; <b>${cat.name}</b></p>
       ${sets.length ? `<div class="qb-grid">${slice.map((s, i) => `
-        <button class="qb-set" data-i="${(qbPage - 1) * PER + i}">
-          <span class="cap">🎓</span><span><h3>${esc(s.name)}</h3>
-          <p>${bn(s.qs.length)}টি প্রশ্ন</p></span></button>`).join("")}</div>
+        <div class="qb-set" data-i="${(qbPage - 1) * PER + i}">
+          <span class="cap">🎓</span><span style="flex:1"><h3>${esc(s.name)}</h3>
+          <p>${bn(s.qs.length)}টি প্রশ্ন</p></span>
+          <button class="btn primary qb-exam-btn" data-i="${(qbPage - 1) * PER + i}">পরীক্ষা দিন</button></div>`).join("")}</div>
       <div class="qb-pager">
         <button data-p="prev" ${qbPage === 1 ? "disabled" : ""}>‹</button>
         ${Array.from({ length: pages }, (_, i) =>
@@ -8289,7 +8290,9 @@ window.ZP_QUESTIONS = [
       : `<p class="muted">এই ক্যাটাগরিতে এখনো প্রশ্ন যোগ হয়নি — শীঘ্রই আসছে।</p>`}`;
     $("#qbBack").onclick = e => { e.preventDefault(); renderQBank(); };
     document.querySelectorAll(".qb-set").forEach(b =>
-      b.onclick = () => renderQBExam(cat, sets[+b.dataset.i]));
+      b.onclick = () => renderQBExam(cat, sets[+b.dataset.i], false));
+    document.querySelectorAll(".qb-exam-btn").forEach(b =>
+      b.onclick = e => { e.stopPropagation(); renderQBExam(cat, sets[+b.dataset.i], true); });
     document.querySelectorAll(".qb-pager button").forEach(b => b.onclick = () => {
       qbPage = b.dataset.p === "prev" ? qbPage - 1
         : b.dataset.p === "next" ? qbPage + 1 : +b.dataset.p;
@@ -8297,11 +8300,12 @@ window.ZP_QUESTIONS = [
     });
     window.scrollTo(0, 0);
   }
-  function renderQBExam(cat, set) {
+  function renderQBExam(cat, set, examMode) {
     let showAns = false; const picked = {};
     const draw = () => {
       $("#qbBody").innerHTML = `<p class="crumb"><a href="#home">হোম</a> &gt;
         <a href="#qbank" id="qbBack2">${cat.name}</a> &gt; <b>${esc(set.name)}</b></p>
+        ${examMode ? `<p class="muted" style="text-align:center">📝 পরীক্ষা মোড — উত্তর লুকানো আছে, শেষে ✓ চেকমার্কে ক্লিক করো।</p>` : ""}
         <div class="qb-col">${set.qs.map((q, qi) => `
           <div class="qb-q"><h4>${bn(qi + 1)}. ${esc(q.question)}</h4>
           ${q.options.map((o, oi) => {
@@ -8314,12 +8318,28 @@ window.ZP_QUESTIONS = [
           }).join("")}
           ${showAns ? `<p class="muted">${esc(q.explanation || "")}</p>` : ""}
           </div>`).join("")}</div>
-        <button class="qb-eye" id="qbEye" title="উত্তর দেখাও/লুকাও">${showAns ? "🙈" : "👁️"}</button>`;
+        ${examMode && showAns ? (() => {
+            const right = set.qs.filter((q, i) => picked[i] === q.answer).length;
+            const wrongN = set.qs.filter((q, i) => picked[i] !== undefined && picked[i] !== q.answer).length;
+            const marks = Math.max(0, right - wrongN * 0.5);
+            return `<div class="qb-q" style="text-align:center;border-color:#2196f3">
+              <h4>🎯 তোমার ফলাফল</h4>
+              <p style="font-size:2rem;margin:6px 0"><b>${bn(marks.toFixed(marks % 1 ? 1 : 0))}</b> / ${bn(set.qs.length)} নম্বর</p>
+              <p class="muted">✅ সঠিক ${bn(right)}টি • ❌ ভুল ${bn(wrongN)}টি • ⏭️ উত্তর দাওনি ${bn(set.qs.length - right - wrongN)}টি<br>
+              (নেগেটিভ মার্কিং: ভুলে −০.৫)</p></div>`;
+          })() : ""}
+        ${examMode
+          ? (showAns ? "" : `<button class="qb-eye" id="qbCheck" title="জমা দিন" style="background:#2196f3;border-color:#2196f3;font-size:1.6rem">✓</button>
+             <p class="muted" style="text-align:center">সব উত্তর দিয়ে নিচের ✓ চেকমার্কে ক্লিক করলেই উত্তর ও নম্বর দেখা যাবে।</p>`)
+          : `<button class="qb-eye" id="qbEye" title="উত্তর দেখাও/লুকাও">${showAns ? "🙈" : "👁️"}</button>`}`;
       $("#qbBack2").onclick = e => { e.preventDefault(); renderQBSets(cat); };
       document.querySelectorAll(".qb-opt").forEach(b => b.onclick = () => {
         picked[+b.dataset.q] = +b.dataset.o; draw();
       });
-      $("#qbEye").onclick = () => { showAns = !showAns; draw(); };
+      const eye = $("#qbEye"); if (eye) eye.onclick = () => { showAns = !showAns; draw(); };
+      const chk = $("#qbCheck"); if (chk) chk.onclick = () => {
+        showAns = true; draw(); window.scrollTo(0, document.body.scrollHeight);
+      };
     };
     draw(); window.scrollTo(0, 0);
   }
