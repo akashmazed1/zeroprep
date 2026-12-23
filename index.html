@@ -238,6 +238,33 @@ footer{background:#070707;border-top:1px solid #1c1c1c;padding:36px 28px;color:#
 footer a{color:#7db9f5}
 @media(max-width:820px){.hero{grid-template-columns:1fr}.head-search{display:none}.phone{transform:none}}
 </style>
+
+<style>
+/* প্রশ্নব্যাংক — BCS Prostuti-style */
+.crumb{color:#a8a8a8;margin:26px 0 18px}.crumb a{color:#2196f3}.crumb b{color:#fff;font-weight:600}
+.qb-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.qb-cat{background:#101010;border:1px solid #2c2c2c;border-radius:16px;padding:34px 26px;cursor:pointer;text-align:left;color:#fff;font:inherit}
+.qb-cat:hover{border-color:#2196f3}
+.qb-cat .tile{width:52px;height:52px;border-radius:12px;background:#161616;border:1px solid #2c2c2c;display:grid;place-items:center;font-size:1.5rem;margin-bottom:16px}
+.qb-cat h3{margin:0 0 6px;font-size:1.25rem}.qb-cat p{margin:0;color:#a8a8a8}
+.qb-set{background:#101010;border:1px solid #2c2c2c;border-radius:16px;padding:22px;cursor:pointer;display:flex;gap:16px;align-items:center;color:#fff;font:inherit;text-align:left}
+.qb-set:hover{border-color:#2196f3}
+.qb-set .cap{width:52px;height:52px;flex:none;border-radius:50%;background:#0d2a44;color:#2196f3;display:grid;place-items:center;font-size:1.4rem}
+.qb-set h3{margin:0 0 4px;font-size:1.05rem}.qb-set p{margin:0;color:#a8a8a8}
+.qb-pager{display:flex;gap:8px;margin:22px 0}
+.qb-pager button{width:40px;height:40px;border-radius:8px;background:#101010;border:1px solid #2c2c2c;color:#fff;cursor:pointer;font:inherit}
+.qb-pager button.active{background:#2196f3;border-color:#2196f3}
+.qb-col{max-width:640px;margin:0 auto}
+.qb-q{background:#101010;border:1px solid #2c2c2c;border-radius:16px;padding:20px;margin-bottom:16px}
+.qb-q h4{margin:0 0 14px;color:#fff;font-size:1.05rem}
+.qb-opt{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:transparent;border:0;color:#f3e9c8;padding:9px 6px;cursor:pointer;font:inherit;border-radius:10px}
+.qb-opt .radio{width:20px;height:20px;flex:none;border:2px solid #555;border-radius:50%}
+.qb-opt.picked .radio{background:#2196f3;border-color:#2196f3}
+.qb-opt.right{color:#4ade80}.qb-opt.right .radio{background:#4ade80;border-color:#4ade80}
+.qb-opt.wrongpick{color:#f87171}.qb-opt.wrongpick .radio{background:#f87171;border-color:#f87171}
+.qb-eye{position:fixed;right:22px;bottom:22px;width:56px;height:56px;border-radius:50%;background:#101010;border:1.5px solid #3a3a3a;color:#fff;font-size:1.3rem;cursor:pointer;z-index:60}
+@media(max-width:820px){.qb-grid{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 <header class="topbar">
@@ -247,6 +274,7 @@ footer a{color:#7db9f5}
     <a href="#home" data-view="home">হোম</a>
     <a href="#practice" data-view="practice">অনুশীলন</a>
     <a href="#test" data-view="test">মডেল টেস্ট</a>
+    <a href="#qbank" data-view="qbank">প্রশ্নব্যাংক</a>
     <a href="#repeated" data-view="repeated">বারবার আসা</a>
     <a href="#notebook" data-view="notebook">ভুল খাতা <span class="badge" id="wrongBadge" hidden>0</span></a>
   </nav>
@@ -295,7 +323,7 @@ footer a{color:#7db9f5}
     <div class="practice-row">
       <a href="#practice"><span>✏️</span>অনুশীলন</a>
       <a href="#test"><span>📝</span>মডেল টেস্ট</a>
-      <a href="#repeated"><span>🔁</span>বারবার আসা</a>
+      <a href="#qbank"><span>🗂️</span>প্রশ্ন ব্যাংক</a>
       <a href="#notebook"><span>📒</span>ভুল খাতা</a>
     </div>
     <div class="center-head"><span class="eyebrow">ফ্রি রিসোর্স</span><h2 class="section-title">🔥 বারবার আসা প্রশ্ন</h2></div>
@@ -369,6 +397,12 @@ footer a{color:#7db9f5}
       <p class="center"><button class="btn tick-btn big-tick" id="submitTestBottom" type="button"><span class="tick">✓</span> জমা দিন / উত্তর দেখুন</button></p>
     </div>
     <div id="testResult" hidden></div>
+  </section>
+
+
+  <!-- QUESTION BANK -->
+  <section class="view" id="view-qbank" hidden>
+    <div id="qbBody"></div>
   </section>
 
   <!-- REPEATED -->
@@ -8195,8 +8229,95 @@ window.ZP_QUESTIONS = [
   $("#submitTest").onclick = () => submitTest(false);
   $("#submitTestBottom").onclick = () => submitTest(false);
 
+
+  /* ---------- প্রশ্নব্যাংক (question bank) ---------- */
+  const QB_CATS = [
+    { id: "bcs", icon: "🎓", name: "বিসিএস প্রশ্নব্যাংক", match: s => s.includes("বিসিএস") },
+    { id: "primary", icon: "🏫", name: "প্রাইমারি প্রশ্নব্যাংক", match: s => s.includes("প্রাথমিক") },
+    { id: "bank", icon: "🏦", name: "ব্যাংক প্রশ্নব্যাংক", match: s => s.includes("ব্যাংক") },
+    { id: "ntrca", icon: "📋", name: "এনটিআরসিএ প্রশ্নব্যাংক", match: s => s.includes("এনটিআরসিএ") },
+    { id: "other", icon: "💼", name: "অন্যান্য জব প্রশ্নব্যাংক",
+      match: s => !/বিসিএস|প্রাথমিক|ব্যাংক|এনটিআরসিএ/.test(s) }
+  ];
+  function qbSets(cat) {
+    const map = new Map();
+    QS.filter(q => cat.match(q.source || "")).forEach(q => {
+      if (!map.has(q.source)) map.set(q.source, []);
+      map.get(q.source).push(q);
+    });
+    return [...map.entries()].map(([name, qs]) => ({ name, qs }))
+      .sort((a, b) => b.name.localeCompare(a.name, "bn"));
+  }
+  let qbPage = 1;
+  function renderQBank() {
+    const body = $("#qbBody");
+    body.innerHTML = `<p class="crumb"><a href="#home">হোম</a> &gt; <b>প্রশ্নব্যাংক</b></p>
+      <div class="qb-grid">${QB_CATS.map(c => {
+        const n = qbSets(c).length;
+        return `<button class="qb-cat" data-cat="${c.id}">
+          <span class="tile">${c.icon}</span><h3>${c.name}</h3>
+          <p>${n ? "মোট " + bn(n) + "টি সেট" : "শীঘ্রই আসছে"}</p></button>`;
+      }).join("")}</div>`;
+    body.querySelectorAll(".qb-cat").forEach(b => b.onclick = () => {
+      qbPage = 1; renderQBSets(QB_CATS.find(c => c.id === b.dataset.cat));
+    });
+    window.scrollTo(0, 0);
+  }
+  function renderQBSets(cat) {
+    const sets = qbSets(cat), PER = 20, pages = Math.max(1, Math.ceil(sets.length / PER));
+    qbPage = Math.min(qbPage, pages);
+    const slice = sets.slice((qbPage - 1) * PER, qbPage * PER);
+    $("#qbBody").innerHTML = `<p class="crumb"><a href="#home">হোম</a> &gt;
+      <a href="#qbank" id="qbBack">প্রশ্নব্যাংক</a> &gt; <b>${cat.name}</b></p>
+      ${sets.length ? `<div class="qb-grid">${slice.map((s, i) => `
+        <button class="qb-set" data-i="${(qbPage - 1) * PER + i}">
+          <span class="cap">🎓</span><span><h3>${esc(s.name)}</h3>
+          <p>${bn(s.qs.length)}টি প্রশ্ন</p></span></button>`).join("")}</div>
+      <div class="qb-pager">
+        <button data-p="prev" ${qbPage === 1 ? "disabled" : ""}>‹</button>
+        ${Array.from({ length: pages }, (_, i) =>
+          `<button data-p="${i + 1}" class="${i + 1 === qbPage ? "active" : ""}">${bn(i + 1)}</button>`).join("")}
+        <button data-p="next" ${qbPage === pages ? "disabled" : ""}>›</button></div>`
+      : `<p class="muted">এই ক্যাটাগরিতে এখনো প্রশ্ন যোগ হয়নি — শীঘ্রই আসছে।</p>`}`;
+    $("#qbBack").onclick = e => { e.preventDefault(); renderQBank(); };
+    document.querySelectorAll(".qb-set").forEach(b =>
+      b.onclick = () => renderQBExam(cat, sets[+b.dataset.i]));
+    document.querySelectorAll(".qb-pager button").forEach(b => b.onclick = () => {
+      qbPage = b.dataset.p === "prev" ? qbPage - 1
+        : b.dataset.p === "next" ? qbPage + 1 : +b.dataset.p;
+      renderQBSets(cat);
+    });
+    window.scrollTo(0, 0);
+  }
+  function renderQBExam(cat, set) {
+    let showAns = false; const picked = {};
+    const draw = () => {
+      $("#qbBody").innerHTML = `<p class="crumb"><a href="#home">হোম</a> &gt;
+        <a href="#qbank" id="qbBack2">${cat.name}</a> &gt; <b>${esc(set.name)}</b></p>
+        <div class="qb-col">${set.qs.map((q, qi) => `
+          <div class="qb-q"><h4>${bn(qi + 1)}. ${esc(q.question)}</h4>
+          ${q.options.map((o, oi) => {
+            let cls = "qb-opt";
+            if (picked[qi] === oi) cls += " picked";
+            if (showAns && oi === q.answer) cls += " right";
+            if (showAns && picked[qi] === oi && oi !== q.answer) cls += " wrongpick";
+            return `<button class="${cls}" data-q="${qi}" data-o="${oi}">
+              <span class="radio"></span>${KEYS[oi]}. ${esc(o)}</button>`;
+          }).join("")}
+          ${showAns ? `<p class="muted">${esc(q.explanation || "")}</p>` : ""}
+          </div>`).join("")}</div>
+        <button class="qb-eye" id="qbEye" title="উত্তর দেখাও/লুকাও">${showAns ? "🙈" : "👁️"}</button>`;
+      $("#qbBack2").onclick = e => { e.preventDefault(); renderQBSets(cat); };
+      document.querySelectorAll(".qb-opt").forEach(b => b.onclick = () => {
+        picked[+b.dataset.q] = +b.dataset.o; draw();
+      });
+      $("#qbEye").onclick = () => { showAns = !showAns; draw(); };
+    };
+    draw(); window.scrollTo(0, 0);
+  }
+
   /* ---------- routing ---------- */
-  const VIEWS = ["home", "practice", "test", "repeated", "notebook"];
+  const VIEWS = ["home", "practice", "test", "qbank", "repeated", "notebook"];
   function route() {
     let view = location.hash.replace("#", "") || "home";
     if (!VIEWS.includes(view)) view = "home";
@@ -8206,6 +8327,7 @@ window.ZP_QUESTIONS = [
     $("#mainNav").classList.remove("open");
     if (view === "practice") renderPractice(false);
     else updateExamBar();
+    if (view === "qbank") renderQBank();
     if (view === "repeated") renderRepeated();
     if (view === "notebook") renderNotebook();
     if (view === "home") renderHome();
